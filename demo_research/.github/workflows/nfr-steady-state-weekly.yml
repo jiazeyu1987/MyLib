@@ -1,0 +1,96 @@
+name: nfr-steady-state-weekly
+
+on:
+  schedule:
+    - cron: "0 2 * * 0"
+  workflow_dispatch:
+    inputs:
+      duration_minutes:
+        description: "Steady-state duration in minutes"
+        required: false
+        default: "30"
+        type: string
+      deployment_profile:
+        description: "local / preprod"
+        required: false
+        default: "local"
+        type: string
+      preprod_base_url:
+        description: "Required when deployment_profile=preprod"
+        required: false
+        default: ""
+        type: string
+
+jobs:
+  nfr-steady-state:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install backend dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r backend/requirements.txt
+
+      - name: Resolve duration
+        id: input_vars
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "duration=${{ github.event.inputs.duration_minutes }}" >> "$GITHUB_OUTPUT"
+            echo "profile=${{ github.event.inputs.deployment_profile }}" >> "$GITHUB_OUTPUT"
+            echo "base_url=${{ github.event.inputs.preprod_base_url }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "duration=30" >> "$GITHUB_OUTPUT"
+            echo "profile=local" >> "$GITHUB_OUTPUT"
+            echo "base_url=" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Run steady-state benchmark
+        working-directory: backend
+        run: |
+          if [ "${{ steps.input_vars.outputs.profile }}" = "preprod" ]; then
+            python scripts/run_nfr_steady_state.py \
+              --duration-minutes "${{ steps.input_vars.outputs.duration }}" \
+              --transport http \
+              --base-url "${{ steps.input_vars.outputs.base_url }}" \
+              --concurrency 20 \
+              --query-requests-per-round 120 \
+              --trend-requests-per-round 60 \
+              --proposal-requests-per-round 20 \
+              --trend-batch-runs-per-round 2 \
+              --trend-batch-topics 100 \
+              --deployment-profile preprod \
+              --app-instances 2 \
+              --retrieval-instances 2 \
+              --strict \
+              --output "data/reports/nfr_steady_state_${GITHUB_RUN_ID}.json"
+          else
+            python scripts/run_nfr_steady_state.py \
+              --duration-minutes "${{ steps.input_vars.outputs.duration }}" \
+              --transport http_loopback \
+              --concurrency 20 \
+              --query-requests-per-round 120 \
+              --trend-requests-per-round 60 \
+              --proposal-requests-per-round 20 \
+              --trend-batch-runs-per-round 2 \
+              --trend-batch-topics 100 \
+              --deployment-profile local \
+              --app-instances 1 \
+              --retrieval-instances 1 \
+              --strict \
+              --output "data/reports/nfr_steady_state_${GITHUB_RUN_ID}.json"
+          fi
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: nfr-steady-state-${{ github.run_id }}
+          path: backend/data/reports/nfr_steady_state_*.json
+          if-no-files-found: error

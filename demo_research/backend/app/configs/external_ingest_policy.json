@@ -1,0 +1,40 @@
+{
+  "default": {
+    "time_window": "24m",
+    "limit_per_source": 24,
+    "max_items_per_run": 168,
+    "max_retries": 2
+  },
+  "enabled_sources": [
+    "paper",
+    "patent",
+    "competitor",
+    "peer",
+    "supply_chain",
+    "standard",
+    "market"
+  ],
+  "source_policies": {
+    "paper": {
+      "limit_per_source": 36
+    },
+    "patent": {
+      "limit_per_source": 30
+    },
+    "competitor": {
+      "limit_per_source": 25
+    },
+    "peer": {
+      "limit_per_source": 20
+    },
+    "supply_chain": {
+      "limit_per_source": 20
+    },
+    "standard": {
+      "limit_per_source": 18
+    },
+    "market": {
+      "limit_per_source": 19
+    }
+  }
+}

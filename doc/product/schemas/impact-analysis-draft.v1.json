@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Impact Analysis Draft v1",
+  "type": "object",
+  "required": ["version", "change_id", "generated_at", "status", "impacts"],
+  "properties": {
+    "version": { "type": "string", "const": "v1" },
+    "change_id": { "type": "string" },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "status": { "type": "string", "enum": ["draft", "signed"] },
+    "summary": {
+      "type": "object",
+      "properties": {
+        "risk_level": { "type": "string", "enum": ["low", "medium", "high", "unknown"] },
+        "impact_counts": { "type": "object", "additionalProperties": { "type": "integer", "minimum": 0 } }
+      },
+      "additionalProperties": true
+    },
+    "impacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["category", "item", "rationale", "confidence", "evidence"],
+        "properties": {
+          "category": {
+            "type": "string",
+            "enum": ["Documents", "Records", "Verification/Validation", "Training", "RA/Submission", "Suppliers", "Other"]
+          },
+          "item": { "type": "string" },
+          "rationale": { "type": "string" },
+          "confidence": { "type": "string", "enum": ["low", "medium", "high"] },
+          "owner_suggestion": { "type": "string" },
+          "approval_gate": { "type": "array", "items": { "type": "string" } },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["doc_id", "version", "status"],
+              "properties": {
+                "doc_id": { "type": "string" },
+                "version": { "type": "string" },
+                "status": { "type": "string", "enum": ["effective", "draft", "obsolete"] },
+                "anchor": { "type": "string" },
+                "source_uri": { "type": "string" }
+              },
+              "additionalProperties": true
+            }
+          },
+          "needs_more_info": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["field", "why"],
+              "properties": {
+                "field": { "type": "string" },
+                "why": { "type": "string" }
+              },
+              "additionalProperties": true
+            }
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "needs_more_info": {
+      "type": "array",
+      "description": "Missing inputs needed to complete the draft (top-level).",
+      "items": {
+        "type": "object",
+        "required": ["field", "why"],
+        "properties": {
+          "field": { "type": "string" },
+          "why": { "type": "string" }
+        },
+        "additionalProperties": true
+      }
+    },
+    "signing": {
+      "type": "object",
+      "description": "Present only if status is signed.",
+      "properties": {
+        "signed_at": { "type": "string", "format": "date-time" },
+        "signed_by": { "type": "string" },
+        "role": { "type": "string" }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,38 @@
+{
+  "version": "score-config-rollback-v-20260217165640",
+  "section_weights": {
+    "technical_feasibility": 0.01,
+    "manufacturability": 0.5247,
+    "cost_feasibility": 0.4453,
+    "differentiation": 0.01,
+    "strategic_fit": 0.01
+  },
+  "metric_weights": {
+    "technical_feasibility": {
+      "reproducibility_score": 0.4,
+      "trl_score": 0.35,
+      "technical_risk_score": 0.25
+    },
+    "manufacturability": {
+      "process_window_stability": 0.35,
+      "equipment_compatibility": 0.25,
+      "yield_forecast": 0.25,
+      "ramp_up_risk": 0.15
+    },
+    "cost_feasibility": {
+      "cost_target_achievement": 0.5,
+      "capex_fit": 0.3,
+      "supply_stability": 0.2
+    },
+    "differentiation": {
+      "performance_advantage": 0.4,
+      "ip_barrier": 0.3,
+      "substitutability_risk": 0.3
+    },
+    "strategic_fit": {
+      "strategy_alignment": 0.5,
+      "market_priority": 0.3,
+      "resource_fit": 0.2
+    }
+  }
+}

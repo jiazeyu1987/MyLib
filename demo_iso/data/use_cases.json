@@ -1,0 +1,72 @@
+[
+  {
+    "case_id": "use01",
+    "name": "01 受控证据缺失预警",
+    "expected": "严格模式下，未受控证据将导致缺失/GAP 产生。",
+    "flow_id": "demo01"
+  },
+  {
+    "case_id": "use02",
+    "name": "02 批准证据后覆盖提升",
+    "expected": "批准证据后复审，覆盖度提升，GAP 数减少。",
+    "flow_id": "demo02"
+  },
+  {
+    "case_id": "use03",
+    "name": "03 跨框架复用（EU MDR）",
+    "expected": "同一资料包切换框架，矩阵随检查点变化。",
+    "flow_id": "demo03"
+  },
+  {
+    "case_id": "use04",
+    "name": "04 辅助模式早期预审",
+    "expected": "辅助模式输出“不确定”并给补证建议。",
+    "flow_id": "demo04"
+  },
+  {
+    "case_id": "use05",
+    "name": "05 法规更新影响评估",
+    "expected": "拉取最新版要求库→待批准预审→批准后正式审阅。",
+    "flow_id": "demo05"
+  },
+  {
+    "case_id": "use06",
+    "name": "06 质量经理签发 + 审阅包导出",
+    "expected": "qa_manager 可签发并导出审阅包。",
+    "flow_id": "demo07"
+  },
+  {
+    "case_id": "use07",
+    "name": "07 证据回链与锚点核对",
+    "expected": "点击证据弹窗查看锚点/片段。",
+    "flow_id": "demo08"
+  },
+  {
+    "case_id": "use08",
+    "name": "08 租户映射兼容审阅",
+    "expected": "不同公司命名差异可通过映射识别证据类型。",
+    "flow_id": "demo09"
+  },
+  {
+    "case_id": "use09",
+    "name": "09 三框架对照（NMPA/FDA/EU MDR）",
+    "expected": "同一资料包在三框架下输出不同矩阵。",
+    "flow_id": "demo10"
+  },
+  {
+    "case_id": "use10",
+    "name": "10 审计抽样 + 证据链复核",
+    "expected": "生成审计抽样，并打开检查点证据链。",
+    "steps": [
+      { "action": "set_framework", "framework_id": "fda_demo" },
+      { "action": "set_package", "package_id": "pkg_catheter_demo" },
+      { "action": "set_role", "role": "ra_manager" },
+      { "action": "set_mode", "mode": "strict" },
+      { "action": "load_sample" },
+      { "action": "approve_all" },
+      { "action": "review" },
+      { "action": "audit_sample", "mode": "risk", "size": 6 },
+      { "action": "open_checkpoint_trace", "checkpoint_id": "CHK-001" }
+    ]
+  }
+]

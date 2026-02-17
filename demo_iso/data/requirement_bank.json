@@ -1,0 +1,83 @@
+{
+  "meta": {
+    "bank_id": "reqbank",
+    "versions": [
+      { "id": "2026.02", "published_at": "2026-02-01", "source": "internal-sync" },
+      { "id": "2026.03", "published_at": "2026-03-01", "source": "internal-sync" }
+    ]
+  },
+  "checkpoints": [
+    {
+      "checkpoint_id": "CHK-001",
+      "frameworks": ["nmpa_demo", "fda_demo", "eu_mdr_demo"],
+      "title": "预期用途/适应症描述清晰且一致",
+      "severity": "high",
+      "evidence_types": ["intended_use", "if_u"],
+      "version_introduced": "2026.02",
+      "checks": [
+        "预期用途、适应症、禁忌症在概述、IFU、风险文件中一致",
+        "关键声明不出现互相矛盾表述"
+      ]
+    },
+    {
+      "checkpoint_id": "CHK-002",
+      "frameworks": ["eu_mdr_demo", "iso13485_demo"],
+      "title": "风险管理文件齐全并与设计输出/验证一致（检查点库）",
+      "severity": "high",
+      "evidence_types": ["risk_mgmt", "vv_report"],
+      "version_introduced": "2026.02",
+      "checks": [
+        "风险控制措施在设计输出或工艺文件中可追溯",
+        "验证/确认覆盖关键风险控制点"
+      ]
+    },
+    {
+      "checkpoint_id": "CHK-003",
+      "frameworks": ["fda_demo", "eu_mdr_demo"],
+      "title": "标签/IFU：关键警示语、注意事项、符号一致且有依据",
+      "severity": "medium",
+      "evidence_types": ["if_u", "labeling"],
+      "version_introduced": "2026.02",
+      "checks": [
+        "警示语与风险文件一致",
+        "UDI/追溯信息位置与内容符合内部控制程序"
+      ]
+    },
+    {
+      "checkpoint_id": "CHK-004",
+      "frameworks": ["iso13485_demo"],
+      "title": "文件控制：版本/生效/作废状态明确，且引用不使用作废版本",
+      "severity": "high",
+      "evidence_types": ["doc_control"],
+      "version_introduced": "2026.02",
+      "checks": [
+        "受控文件具备版本号、生效日期、作废标识",
+        "引用链条不引用作废文件作为当前结论依据"
+      ]
+    },
+    {
+      "checkpoint_id": "CHK-005",
+      "frameworks": ["nmpa_demo", "fda_demo", "eu_mdr_demo"],
+      "title": "验证/确认：关键性能声明有对应试验报告支持",
+      "severity": "high",
+      "evidence_types": ["vv_report"],
+      "version_introduced": "2026.02",
+      "checks": [
+        "性能指标在概述与试验报告中一致",
+        "试验方法与判定标准明确"
+      ]
+    },
+    {
+      "checkpoint_id": "CHK-006",
+      "frameworks": ["fda_demo", "eu_mdr_demo"],
+      "title": "软件（如适用）：版本、变更记录与验证证据完整",
+      "severity": "medium",
+      "evidence_types": ["software_doc", "vv_report"],
+      "version_introduced": "2026.03",
+      "checks": [
+        "软件版本与发布记录一致",
+        "变更影响与验证范围一致"
+      ]
+    }
+  ]
+}

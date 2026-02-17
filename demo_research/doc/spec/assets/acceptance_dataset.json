@@ -1,0 +1,870 @@
+{
+  "ingest_cases": [
+    {
+      "source_type": "acceptance",
+      "documents": [
+        {
+          "source_format": "text",
+          "title": "Acceptance Ingest Thermal Composite 01",
+          "summary": "thermal composite filler optimization for better conductivity and process stability",
+          "content": "thermal composite filler optimization for better conductivity and process stability",
+          "url_or_ref": "https://example.com/acceptance/ingest/01"
+        },
+        {
+          "source_format": "text",
+          "title": "Acceptance Ingest Thermal Composite 02",
+          "summary": "manufacturing process window and yield forecast for thermal packaging",
+          "content": "manufacturing process window and yield forecast for thermal packaging",
+          "url_or_ref": "https://example.com/acceptance/ingest/02"
+        },
+        {
+          "source_format": "text",
+          "title": "Acceptance Ingest Thermal Composite 03",
+          "summary": "cost feasibility capex fit and supply stability evidence",
+          "content": "cost feasibility capex fit and supply stability evidence",
+          "url_or_ref": "https://example.com/acceptance/ingest/03"
+        },
+        {
+          "source_format": "text",
+          "title": "Acceptance Ingest Thermal Composite 04",
+          "summary": "strategy alignment and market priority for pilot launch",
+          "content": "strategy alignment and market priority for pilot launch",
+          "url_or_ref": "https://example.com/acceptance/ingest/04"
+        }
+      ]
+    },
+    {
+      "source_type": "acceptance",
+      "documents": [
+        {
+          "source_format": "text",
+          "title": "Acceptance Ingest Patent Landscape 01",
+          "summary": "ip barrier and differentiating claims on hybrid filler system",
+          "content": "ip barrier and differentiating claims on hybrid filler system",
+          "url_or_ref": "https://example.com/acceptance/ingest/05"
+        },
+        {
+          "source_format": "text",
+          "title": "Acceptance Ingest Patent Landscape 02",
+          "summary": "substitutability risk and freedom to operate analysis",
+          "content": "substitutability risk and freedom to operate analysis",
+          "url_or_ref": "https://example.com/acceptance/ingest/06"
+        },
+        {
+          "source_format": "text",
+          "title": "Acceptance Ingest Patent Landscape 03",
+          "summary": "competitive claims and legal status tracking",
+          "content": "competitive claims and legal status tracking",
+          "url_or_ref": "https://example.com/acceptance/ingest/07"
+        },
+        {
+          "source_format": "text",
+          "title": "Acceptance Ingest Patent Landscape 04",
+          "summary": "priority regions and prosecution trend review",
+          "content": "priority regions and prosecution trend review",
+          "url_or_ref": "https://example.com/acceptance/ingest/08"
+        }
+      ]
+    },
+    {
+      "source_type": "acceptance",
+      "documents": [
+        {
+          "source_format": "text",
+          "title": "Acceptance Ingest Competitor Intelligence 01",
+          "summary": "competitor product launch with lower cost and better manufacturability",
+          "content": "competitor product launch with lower cost and better manufacturability",
+          "url_or_ref": "https://example.com/acceptance/ingest/09"
+        },
+        {
+          "source_format": "text",
+          "title": "Acceptance Ingest Competitor Intelligence 02",
+          "summary": "peer company roadmap and market strategy update",
+          "content": "peer company roadmap and market strategy update",
+          "url_or_ref": "https://example.com/acceptance/ingest/10"
+        },
+        {
+          "source_format": "text",
+          "title": "Acceptance Ingest Competitor Intelligence 03",
+          "summary": "production capacity expansion and supply readiness signal",
+          "content": "production capacity expansion and supply readiness signal",
+          "url_or_ref": "https://example.com/acceptance/ingest/11"
+        },
+        {
+          "source_format": "text",
+          "title": "Acceptance Ingest Competitor Intelligence 04",
+          "summary": "teardown findings on module stackup and process margin",
+          "content": "teardown findings on module stackup and process margin",
+          "url_or_ref": "https://example.com/acceptance/ingest/12"
+        }
+      ]
+    }
+  ],
+  "query_cases": [
+    {
+      "query_text": "thermal conductivity composite",
+      "source_types": [
+        "paper",
+        "patent",
+        "competitor",
+        "peer"
+      ],
+      "time_window": "24m",
+      "top_k": 20,
+      "page_size": 5,
+      "expected_source_refs": [
+        "PAPER-001",
+        "PATENT-001"
+      ],
+      "filters": {
+        "source_refs": [
+          "COMP-001",
+          "PAPER-001",
+          "PATENT-001",
+          "PEER-001"
+        ]
+      }
+    },
+    {
+      "query_text": "existing production lines manufacturability",
+      "source_types": [
+        "competitor",
+        "peer"
+      ],
+      "time_window": "24m",
+      "top_k": 20,
+      "page_size": 5,
+      "expected_source_refs": [
+        "COMP-001"
+      ],
+      "filters": {
+        "source_refs": [
+          "COMP-001",
+          "PEER-001"
+        ]
+      }
+    },
+    {
+      "query_text": "high thermal conductivity composite packaging",
+      "source_types": [
+        "paper",
+        "patent"
+      ],
+      "time_window": "24m",
+      "top_k": 20,
+      "page_size": 5,
+      "expected_source_refs": [
+        "PAPER-001"
+      ],
+      "filters": {
+        "source_refs": [
+          "PAPER-001",
+          "PATENT-001"
+        ]
+      }
+    },
+    {
+      "query_text": "hybrid filler system patent process windows",
+      "source_types": [
+        "patent"
+      ],
+      "time_window": "24m",
+      "top_k": 20,
+      "page_size": 5,
+      "expected_source_refs": [
+        "PATENT-001"
+      ],
+      "filters": {
+        "source_refs": [
+          "PATENT-001"
+        ]
+      }
+    },
+    {
+      "query_text": "competitor launch lower cost manufacturability",
+      "source_types": [
+        "competitor"
+      ],
+      "time_window": "24m",
+      "top_k": 20,
+      "page_size": 5,
+      "expected_source_refs": [
+        "COMP-001"
+      ],
+      "filters": {
+        "source_refs": [
+          "COMP-001"
+        ]
+      }
+    },
+    {
+      "query_text": "peer r&d mixed filler approach and strategy",
+      "source_types": [
+        "peer"
+      ],
+      "time_window": "24m",
+      "top_k": 20,
+      "page_size": 5,
+      "expected_source_refs": [
+        "PEER-001"
+      ],
+      "filters": {
+        "source_refs": [
+          "PEER-001"
+        ]
+      }
+    },
+    {
+      "query_text": "thermal interface materials patent barrier",
+      "source_types": [
+        "patent",
+        "paper"
+      ],
+      "time_window": "24m",
+      "top_k": 20,
+      "page_size": 5,
+      "expected_source_refs": [
+        "PATENT-001"
+      ],
+      "filters": {
+        "source_refs": [
+          "PAPER-001",
+          "PATENT-001"
+        ]
+      }
+    },
+    {
+      "query_text": "packaging material process stability thermal performance",
+      "source_types": [
+        "paper",
+        "competitor"
+      ],
+      "time_window": "24m",
+      "top_k": 20,
+      "page_size": 5,
+      "expected_source_refs": [
+        "PAPER-001"
+      ],
+      "filters": {
+        "source_refs": [
+          "COMP-001",
+          "PAPER-001"
+        ]
+      }
+    },
+    {
+      "query_text": "competitor manufacturability and cost evidence",
+      "source_types": [
+        "competitor",
+        "peer"
+      ],
+      "time_window": "24m",
+      "top_k": 20,
+      "page_size": 5,
+      "expected_source_refs": [
+        "COMP-001"
+      ],
+      "filters": {
+        "source_refs": [
+          "COMP-001",
+          "PEER-001"
+        ]
+      }
+    },
+    {
+      "query_text": "peer companies thermal performance cost balance",
+      "source_types": [
+        "peer"
+      ],
+      "time_window": "24m",
+      "top_k": 20,
+      "page_size": 5,
+      "expected_source_refs": [
+        "PEER-001"
+      ],
+      "filters": {
+        "source_refs": [
+          "PEER-001"
+        ]
+      }
+    },
+    {
+      "query_text": "process windows stable mass production patent",
+      "source_types": [
+        "patent"
+      ],
+      "time_window": "24m",
+      "top_k": 20,
+      "page_size": 5,
+      "expected_source_refs": [
+        "PATENT-001"
+      ],
+      "filters": {
+        "source_refs": [
+          "PATENT-001"
+        ]
+      }
+    },
+    {
+      "query_text": "thermal composite roadmap manufacturability score",
+      "source_types": [
+        "paper",
+        "competitor",
+        "peer"
+      ],
+      "time_window": "24m",
+      "top_k": 20,
+      "page_size": 5,
+      "expected_source_refs": [
+        "PAPER-001",
+        "COMP-001"
+      ],
+      "filters": {
+        "source_refs": [
+          "COMP-001",
+          "PAPER-001",
+          "PEER-001"
+        ]
+      }
+    },
+    {
+      "query_text": "high conductivity filler optimization and stability",
+      "source_types": [
+        "paper"
+      ],
+      "time_window": "24m",
+      "top_k": 20,
+      "page_size": 5,
+      "expected_source_refs": [
+        "PAPER-001"
+      ],
+      "filters": {
+        "source_refs": [
+          "PAPER-001"
+        ]
+      }
+    },
+    {
+      "query_text": "hybrid filler architecture for stable mass production",
+      "source_types": [
+        "patent"
+      ],
+      "time_window": "24m",
+      "top_k": 20,
+      "page_size": 5,
+      "expected_source_refs": [
+        "PATENT-001"
+      ],
+      "filters": {
+        "source_refs": [
+          "PATENT-001"
+        ]
+      }
+    },
+    {
+      "query_text": "competitor product lower cost and manufacturability",
+      "source_types": [
+        "competitor"
+      ],
+      "time_window": "24m",
+      "top_k": 20,
+      "page_size": 5,
+      "expected_source_refs": [
+        "COMP-001"
+      ],
+      "filters": {
+        "source_refs": [
+          "COMP-001"
+        ]
+      }
+    },
+    {
+      "query_text": "peer mixed filler approach balance cost performance",
+      "source_types": [
+        "peer"
+      ],
+      "time_window": "24m",
+      "top_k": 20,
+      "page_size": 5,
+      "expected_source_refs": [
+        "PEER-001"
+      ],
+      "filters": {
+        "source_refs": [
+          "PEER-001"
+        ]
+      }
+    },
+    {
+      "query_text": "patent ip barrier and differentiation summary",
+      "source_types": [
+        "patent",
+        "peer"
+      ],
+      "time_window": "24m",
+      "top_k": 20,
+      "page_size": 5,
+      "expected_source_refs": [
+        "PATENT-001"
+      ],
+      "filters": {
+        "source_refs": [
+          "PATENT-001",
+          "PEER-001"
+        ]
+      }
+    },
+    {
+      "query_text": "thermal performance process stability packaging evidence",
+      "source_types": [
+        "paper",
+        "competitor"
+      ],
+      "time_window": "24m",
+      "top_k": 20,
+      "page_size": 5,
+      "expected_source_refs": [
+        "PAPER-001"
+      ],
+      "filters": {
+        "source_refs": [
+          "COMP-001",
+          "PAPER-001"
+        ]
+      }
+    },
+    {
+      "query_text": "market strategy and resource fit peer direction",
+      "source_types": [
+        "peer",
+        "competitor"
+      ],
+      "time_window": "24m",
+      "top_k": 20,
+      "page_size": 5,
+      "expected_source_refs": [
+        "PEER-001",
+        "COMP-001"
+      ],
+      "filters": {
+        "source_refs": [
+          "COMP-001",
+          "PEER-001"
+        ]
+      }
+    },
+    {
+      "query_text": "mass production process windows and patent claims",
+      "source_types": [
+        "patent",
+        "paper"
+      ],
+      "time_window": "24m",
+      "top_k": 20,
+      "page_size": 5,
+      "expected_source_refs": [
+        "PATENT-001",
+        "PAPER-001"
+      ],
+      "filters": {
+        "source_refs": [
+          "PAPER-001",
+          "PATENT-001"
+        ]
+      }
+    }
+  ],
+  "score_cases": [
+    {
+      "route_candidates": [
+        "Route A",
+        "Route B"
+      ],
+      "constraints": {
+        "target_unit_cost": 1.15
+      },
+      "evidence_bundle": [
+        {
+          "source_id": "PAPER-001",
+          "snippet": "thermal performance and process stability"
+        },
+        {
+          "source_id": "COMP-001",
+          "snippet": "manufacturing line compatibility and cost"
+        },
+        {
+          "source_id": "PATENT-001",
+          "snippet": "ip barrier and differentiation"
+        },
+        {
+          "source_id": "PEER-001",
+          "snippet": "market strategy and resource fit"
+        },
+        {
+          "source_id": "RPT-001",
+          "snippet": "yield and ramp up risk"
+        }
+      ],
+      "tolerance": 0.1,
+      "notes": "Acceptance score calibration case 01.",
+      "expected_total": 0.0
+    },
+    {
+      "route_candidates": [
+        "Route A",
+        "Route B"
+      ],
+      "constraints": {
+        "target_unit_cost": 1.15
+      },
+      "evidence_bundle": [
+        {
+          "source_id": "PAPER-001",
+          "snippet": "thermal performance and process stability"
+        },
+        {
+          "source_id": "COMP-001",
+          "snippet": "manufacturing line compatibility and cost"
+        },
+        {
+          "source_id": "PATENT-001",
+          "snippet": "ip barrier and differentiation"
+        },
+        {
+          "source_id": "PEER-001",
+          "snippet": "market strategy and resource fit"
+        },
+        {
+          "source_id": "RPT-002",
+          "snippet": "yield and ramp up risk"
+        }
+      ],
+      "tolerance": 0.1,
+      "notes": "Acceptance score calibration case 02.",
+      "expected_total": 0.0
+    },
+    {
+      "route_candidates": [
+        "Route B",
+        "Route C"
+      ],
+      "constraints": {
+        "target_unit_cost": 1.2
+      },
+      "evidence_bundle": [
+        {
+          "source_id": "PAPER-001",
+          "snippet": "performance advantage and reproducibility"
+        },
+        {
+          "source_id": "COMP-001",
+          "snippet": "process capability and capex fit"
+        },
+        {
+          "source_id": "PATENT-001",
+          "snippet": "patent barrier and substitutability risk"
+        },
+        {
+          "source_id": "PEER-001",
+          "snippet": "market priority and strategic alignment"
+        },
+        {
+          "source_id": "RPT-003",
+          "snippet": "yield forecast and ramp up risk"
+        }
+      ],
+      "tolerance": 0.1,
+      "notes": "Acceptance score calibration case 03.",
+      "expected_total": 0.0
+    },
+    {
+      "route_candidates": [
+        "Route C",
+        "Route D"
+      ],
+      "constraints": {
+        "target_unit_cost": 1.1
+      },
+      "evidence_bundle": [
+        {
+          "source_id": "PAPER-001",
+          "snippet": "technical feasibility and experiment reproducibility"
+        },
+        {
+          "source_id": "COMP-001",
+          "snippet": "manufacturing compatibility and process stability"
+        },
+        {
+          "source_id": "PATENT-001",
+          "snippet": "ip claims and freedom to operate"
+        },
+        {
+          "source_id": "PEER-001",
+          "snippet": "strategy and resource fit"
+        },
+        {
+          "source_id": "RPT-004",
+          "snippet": "supply stability and cost decomposition"
+        }
+      ],
+      "tolerance": 0.1,
+      "notes": "Acceptance score calibration case 04.",
+      "expected_total": 0.0
+    },
+    {
+      "route_candidates": [
+        "Route E",
+        "Route F"
+      ],
+      "constraints": {
+        "target_unit_cost": 1.0
+      },
+      "evidence_bundle": [
+        {
+          "source_id": "PAPER-001",
+          "snippet": "thermal conductivity advantage"
+        },
+        {
+          "source_id": "COMP-001",
+          "snippet": "cost benchmarking and manufacturability"
+        },
+        {
+          "source_id": "PATENT-001",
+          "snippet": "patent moat and differentiation"
+        },
+        {
+          "source_id": "PEER-001",
+          "snippet": "strategy alignment and market potential"
+        },
+        {
+          "source_id": "RPT-005",
+          "snippet": "ramp up risk and mitigation"
+        }
+      ],
+      "tolerance": 0.1,
+      "notes": "Acceptance score calibration case 05.",
+      "expected_total": 0.0
+    },
+    {
+      "route_candidates": [
+        "Route G",
+        "Route H"
+      ],
+      "constraints": {
+        "target_unit_cost": 1.25
+      },
+      "evidence_bundle": [
+        {
+          "source_id": "PAPER-001",
+          "snippet": "experiment repeatability and trl"
+        },
+        {
+          "source_id": "COMP-001",
+          "snippet": "equipment compatibility and yield"
+        },
+        {
+          "source_id": "PATENT-001",
+          "snippet": "ip barrier and legal status"
+        },
+        {
+          "source_id": "PEER-001",
+          "snippet": "market priority and strategic roadmap"
+        },
+        {
+          "source_id": "RPT-006",
+          "snippet": "supply chain stability and capex"
+        }
+      ],
+      "tolerance": 0.1,
+      "notes": "Acceptance score calibration case 06.",
+      "expected_total": 0.0
+    },
+    {
+      "route_candidates": [
+        "Route I",
+        "Route J"
+      ],
+      "constraints": {
+        "target_unit_cost": 1.3
+      },
+      "evidence_bundle": [
+        {
+          "source_id": "PAPER-001",
+          "snippet": "technical feasibility data and risks"
+        },
+        {
+          "source_id": "COMP-001",
+          "snippet": "line readiness and process risk"
+        },
+        {
+          "source_id": "PATENT-001",
+          "snippet": "differentiation and patent risk"
+        },
+        {
+          "source_id": "PEER-001",
+          "snippet": "resource fit and strategy alignment"
+        },
+        {
+          "source_id": "RPT-007",
+          "snippet": "cost target achievement and capex fit"
+        }
+      ],
+      "tolerance": 0.1,
+      "notes": "Acceptance score calibration case 07.",
+      "expected_total": 0.0
+    },
+    {
+      "route_candidates": [
+        "Route K",
+        "Route L"
+      ],
+      "constraints": {
+        "target_unit_cost": 1.05
+      },
+      "evidence_bundle": [
+        {
+          "source_id": "PAPER-001",
+          "snippet": "performance advantage and trl"
+        },
+        {
+          "source_id": "COMP-001",
+          "snippet": "manufacturability and yield ramp"
+        },
+        {
+          "source_id": "PATENT-001",
+          "snippet": "ip barrier and substitutability"
+        },
+        {
+          "source_id": "PEER-001",
+          "snippet": "strategic fit and market priority"
+        },
+        {
+          "source_id": "RPT-008",
+          "snippet": "supply stability and cost structure"
+        }
+      ],
+      "tolerance": 0.1,
+      "notes": "Acceptance score calibration case 08.",
+      "expected_total": 0.0
+    },
+    {
+      "route_candidates": [
+        "Route M",
+        "Route N"
+      ],
+      "constraints": {
+        "target_unit_cost": 1.18
+      },
+      "evidence_bundle": [
+        {
+          "source_id": "PAPER-001",
+          "snippet": "reproducibility and technical maturity"
+        },
+        {
+          "source_id": "COMP-001",
+          "snippet": "process compatibility and equipment fit"
+        },
+        {
+          "source_id": "PATENT-001",
+          "snippet": "patent cluster and legal risk"
+        },
+        {
+          "source_id": "PEER-001",
+          "snippet": "strategy and resource readiness"
+        },
+        {
+          "source_id": "RPT-009",
+          "snippet": "yield forecast and cost pressure"
+        }
+      ],
+      "tolerance": 0.1,
+      "notes": "Acceptance score calibration case 09.",
+      "expected_total": 0.0
+    },
+    {
+      "route_candidates": [
+        "Route O",
+        "Route P"
+      ],
+      "constraints": {
+        "target_unit_cost": 1.12
+      },
+      "evidence_bundle": [
+        {
+          "source_id": "PAPER-001",
+          "snippet": "technical feasibility and quality margin"
+        },
+        {
+          "source_id": "COMP-001",
+          "snippet": "manufacturing line fit and process stability"
+        },
+        {
+          "source_id": "PATENT-001",
+          "snippet": "ip barrier and differentiation strength"
+        },
+        {
+          "source_id": "PEER-001",
+          "snippet": "market strategy and execution fit"
+        },
+        {
+          "source_id": "RPT-010",
+          "snippet": "supply stability and capex feasibility"
+        }
+      ],
+      "tolerance": 0.1,
+      "notes": "Acceptance score calibration case 10.",
+      "expected_total": 0.0
+    }
+  ],
+  "kpi_measurements": [
+    {
+      "kpi_id": "K1",
+      "value": 5.7,
+      "sample_size": 18,
+      "source": "task_system",
+      "notes": "task system measured cycle from task_create to proposal_submit"
+    },
+    {
+      "kpi_id": "K2",
+      "value": 1.9,
+      "sample_size": 16,
+      "source": "task_system",
+      "notes": "task system measured cycle from material_ready to first_draft"
+    },
+    {
+      "kpi_id": "K3",
+      "value": 0.72,
+      "sample_size": 30,
+      "source": "review_system",
+      "notes": "review system first-pass rate"
+    },
+    {
+      "kpi_id": "K4",
+      "value": 0.19,
+      "sample_size": 14,
+      "source": "project_system",
+      "notes": "project system 3-month direction-change rate"
+    },
+    {
+      "kpi_id": "K5",
+      "value": 0.97,
+      "sample_size": 120,
+      "source": "review_system",
+      "notes": "review system evidence coverage count"
+    },
+    {
+      "kpi_id": "K6",
+      "value": 8.6,
+      "sample_size": 20,
+      "source": "review_system",
+      "notes": "expert blind-review score from review system"
+    },
+    {
+      "kpi_id": "K7",
+      "value": 0.68,
+      "sample_size": 19,
+      "source": "review_system",
+      "notes": "adoption rate from review outcomes"
+    }
+  ]
+}

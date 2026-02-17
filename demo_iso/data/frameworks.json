@@ -1,0 +1,26 @@
+[
+  {
+    "id": "nmpa_demo",
+    "name": "CFDA/NMPA（检查点库）",
+    "req_bank_versions": ["2026.02", "2026.03"],
+    "notes": "检查点库：用于内部审阅，不包含标准原文。"
+  },
+  {
+    "id": "fda_demo",
+    "name": "FDA（检查点库）",
+    "req_bank_versions": ["2026.02", "2026.03"],
+    "notes": "检查点库：用于内部审阅，不包含标准原文。"
+  },
+  {
+    "id": "eu_mdr_demo",
+    "name": "EU MDR/CE（检查点库）",
+    "req_bank_versions": ["2026.02", "2026.03"],
+    "notes": "检查点库：用于内部审阅，不包含标准原文。"
+  },
+  {
+    "id": "iso13485_demo",
+    "name": "ISO 13485（检查点库）",
+    "req_bank_versions": ["2026.02", "2026.03"],
+    "notes": "检查点库：不包含标准原文，仅包含检查点（避免版权问题）。"
+  }
+]

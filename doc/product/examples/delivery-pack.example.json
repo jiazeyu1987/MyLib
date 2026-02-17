@@ -1,0 +1,22 @@
+{
+  "version": "v1",
+  "integrity_sha256": "sha256:placeholder",
+  "pack": {
+    "exported_at": "2026-02-11T10:35:00Z",
+    "export_policy": { "content_mode": "redacted" },
+    "tenant": { "tenant_id": "int-medical-demo", "name": "Demo Medical Device Co." },
+    "subject": { "subject_type": "regulatory_review", "framework_id": "ISO13485-demo" },
+    "tenant_mapping": { "mapping_id": "map-demo", "version": "v1" },
+    "artifacts": {
+      "report_md": "# Regulatory Review Report\\n\\n(Placeholder)\\n",
+      "matrix_csv": "checkpoint_id,title,status\\nCP-001,Document control,gap\\n",
+      "actions_csv": "checkpoint_id,title,owner_role,status\\nCP-001,Update SOP,QA,open\\n",
+      "compat_csv": "tenant_id,framework_id,evidence_type,status\\nint-medical-demo,ISO13485-demo,SOP,ok\\n",
+      "result": { "review_id": "rev_demo", "status": "signed" },
+      "action_items": [{ "checkpoint_id": "CP-001", "status": "open", "owner_role": "QA" }],
+      "scan_findings": [{ "severity": "warn", "code": "MISSING_ANCHOR", "title": "Evidence anchor missing" }]
+    },
+    "support_meta": { "audit_chain_last_hash": "hash:placeholder", "notes": "Example delivery pack." }
+  }
+}
+

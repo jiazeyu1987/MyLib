@@ -1,0 +1,35 @@
+启动方式
+
+1. 演示模式（纯前端，无账号）
+- 进入目录：
+  cd demo_iso
+- 启动：
+  python -m http.server 8081
+- 访问：
+  http://localhost:8081
+
+2. 产品模式（推荐，带会话与持久化）
+- 进入目录：
+  cd demo_iso\server
+- 安装依赖：
+  npm install
+- 启动：
+  npm start
+- 访问：
+  http://localhost:8081
+
+3. 自动登录（已默认开启，便于演示）
+- 默认启用自动登录（admin）。如需关闭：
+  $env:DEMO_ISO_AUTO_LOGIN="0"
+  npm start
+- 指定自动登录用户/角色/租户：
+  $env:DEMO_ISO_AUTO_LOGIN_USER="admin"
+  $env:DEMO_ISO_AUTO_LOGIN_ROLES="ra_manager,qa_manager"
+  $env:DEMO_ISO_AUTO_LOGIN_TENANTS="*"
+
+4. 设置固定密码（产品模式）
+- 设置启动时管理员密码：
+  $env:DEMO_ISO_BOOTSTRAP_ADMIN_PASSWORD="YOUR_PASSWORD"
+  npm start
+- 或重置现有密码：
+  node .\bin\set-password.js admin "NEW_PASSWORD"

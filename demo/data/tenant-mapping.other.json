@@ -1,0 +1,84 @@
+{
+  "version": "v1",
+  "tenant": {
+    "company_id": "other-med-demo",
+    "name": "其他器械公司（示例租户）"
+  },
+  "field_mapping": {
+    "change.title": "subject",
+    "change.description": "details",
+    "change.change_type": "category",
+    "change.scope.products": "product",
+    "change.scope.processes": "process"
+  },
+  "term_mapping": {
+    "doc_type": {
+      "Procedure": "sop",
+      "Instruction": "work_instruction",
+      "TechFile": "dhf",
+      "MfgFile": "dmr",
+      "Form": "form_template",
+      "Record": "record",
+      "VnV": "validation",
+      "Training": "training",
+      "Regulatory": "ra_submission",
+      "Supplier": "supplier_eval"
+    },
+    "process_type": {
+      "R&D": "design",
+      "Manufacturing": "production",
+      "Quality": "qa",
+      "Regulatory": "ra",
+      "Supply": "supply"
+    },
+    "change_type": {
+      "Manufacturing": "process_change",
+      "Material": "material_change",
+      "Design": "design_change",
+      "Software": "software_change"
+    }
+  },
+  "role_mapping": {
+    "qa_manager": "Quality Owner",
+    "ra_manager": "Regulatory Owner",
+    "process_engineer": "Manufacturing Engineer",
+    "r_and_d_owner": "R&D Owner"
+  },
+  "impact_templates": [
+    {
+      "template_id": "v1.base",
+      "name": "Base Impact Rules (Alt Terms)",
+      "enabled": true,
+      "rules": [
+        {
+          "when": { "change_type": "process_change" },
+          "then": {
+            "impact_doc_types": ["sop", "work_instruction", "record", "validation"],
+            "approval_gates": ["qa_manager"]
+          }
+        },
+        {
+          "when": { "change_type": "design_change" },
+          "then": {
+            "impact_doc_types": ["dhf", "dmr", "validation", "training", "ra_submission"],
+            "approval_gates": ["qa_manager", "r_and_d_owner"]
+          }
+        },
+        {
+          "when": { "change_type": "material_change" },
+          "then": {
+            "impact_doc_types": ["sop", "record", "validation", "supplier_eval"],
+            "approval_gates": ["qa_manager"]
+          }
+        },
+        {
+          "when": { "change_type": "software_change" },
+          "then": {
+            "impact_doc_types": ["validation", "record", "training"],
+            "approval_gates": ["qa_manager", "ra_manager"]
+          }
+        }
+      ]
+    }
+  ]
+}

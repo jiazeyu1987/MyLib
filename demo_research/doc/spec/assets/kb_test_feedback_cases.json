@@ -1,0 +1,242 @@
+[
+  {
+    "case_id": "F-001",
+    "proposal_id": "KB-PROP-001",
+    "review_id": "KB-REV-001",
+    "adopted": false,
+    "reason": "need more process validation",
+    "stage_result": "pivot",
+    "metric_snapshot": {
+      "expert_score": 8.0,
+      "coverage_rate": 0.9
+    }
+  },
+  {
+    "case_id": "F-002",
+    "proposal_id": "KB-PROP-002",
+    "review_id": "KB-REV-002",
+    "adopted": true,
+    "reason": "evidence sufficient and manufacturability acceptable",
+    "stage_result": "approved",
+    "metric_snapshot": {
+      "expert_score": 8.2,
+      "coverage_rate": 0.92
+    }
+  },
+  {
+    "case_id": "F-003",
+    "proposal_id": "KB-PROP-003",
+    "review_id": "KB-REV-003",
+    "adopted": true,
+    "reason": "evidence sufficient and manufacturability acceptable",
+    "stage_result": "approved",
+    "metric_snapshot": {
+      "expert_score": 8.4,
+      "coverage_rate": 0.94
+    }
+  },
+  {
+    "case_id": "F-004",
+    "proposal_id": "KB-PROP-004",
+    "review_id": "KB-REV-004",
+    "adopted": false,
+    "reason": "need more process validation",
+    "stage_result": "pivot",
+    "metric_snapshot": {
+      "expert_score": 8.6,
+      "coverage_rate": 0.96
+    }
+  },
+  {
+    "case_id": "F-005",
+    "proposal_id": "KB-PROP-005",
+    "review_id": "KB-REV-005",
+    "adopted": true,
+    "reason": "evidence sufficient and manufacturability acceptable",
+    "stage_result": "approved",
+    "metric_snapshot": {
+      "expert_score": 8.8,
+      "coverage_rate": 0.9
+    }
+  },
+  {
+    "case_id": "F-006",
+    "proposal_id": "KB-PROP-006",
+    "review_id": "KB-REV-006",
+    "adopted": true,
+    "reason": "evidence sufficient and manufacturability acceptable",
+    "stage_result": "approved",
+    "metric_snapshot": {
+      "expert_score": 8.0,
+      "coverage_rate": 0.92
+    }
+  },
+  {
+    "case_id": "F-007",
+    "proposal_id": "KB-PROP-007",
+    "review_id": "KB-REV-007",
+    "adopted": false,
+    "reason": "need more process validation",
+    "stage_result": "pivot",
+    "metric_snapshot": {
+      "expert_score": 8.2,
+      "coverage_rate": 0.94
+    }
+  },
+  {
+    "case_id": "F-008",
+    "proposal_id": "KB-PROP-008",
+    "review_id": "KB-REV-008",
+    "adopted": true,
+    "reason": "evidence sufficient and manufacturability acceptable",
+    "stage_result": "approved",
+    "metric_snapshot": {
+      "expert_score": 8.4,
+      "coverage_rate": 0.96
+    }
+  },
+  {
+    "case_id": "F-009",
+    "proposal_id": "KB-PROP-009",
+    "review_id": "KB-REV-009",
+    "adopted": true,
+    "reason": "evidence sufficient and manufacturability acceptable",
+    "stage_result": "approved",
+    "metric_snapshot": {
+      "expert_score": 8.6,
+      "coverage_rate": 0.9
+    }
+  },
+  {
+    "case_id": "F-010",
+    "proposal_id": "KB-PROP-010",
+    "review_id": "KB-REV-010",
+    "adopted": false,
+    "reason": "need more process validation",
+    "stage_result": "pivot",
+    "metric_snapshot": {
+      "expert_score": 8.8,
+      "coverage_rate": 0.92
+    }
+  },
+  {
+    "case_id": "F-011",
+    "proposal_id": "KB-PROP-011",
+    "review_id": "KB-REV-011",
+    "adopted": true,
+    "reason": "evidence sufficient and manufacturability acceptable",
+    "stage_result": "approved",
+    "metric_snapshot": {
+      "expert_score": 8.0,
+      "coverage_rate": 0.94
+    }
+  },
+  {
+    "case_id": "F-012",
+    "proposal_id": "KB-PROP-012",
+    "review_id": "KB-REV-012",
+    "adopted": true,
+    "reason": "evidence sufficient and manufacturability acceptable",
+    "stage_result": "approved",
+    "metric_snapshot": {
+      "expert_score": 8.2,
+      "coverage_rate": 0.96
+    }
+  },
+  {
+    "case_id": "F-013",
+    "proposal_id": "KB-PROP-013",
+    "review_id": "KB-REV-013",
+    "adopted": false,
+    "reason": "need more process validation",
+    "stage_result": "pivot",
+    "metric_snapshot": {
+      "expert_score": 8.4,
+      "coverage_rate": 0.9
+    }
+  },
+  {
+    "case_id": "F-014",
+    "proposal_id": "KB-PROP-014",
+    "review_id": "KB-REV-014",
+    "adopted": true,
+    "reason": "evidence sufficient and manufacturability acceptable",
+    "stage_result": "approved",
+    "metric_snapshot": {
+      "expert_score": 8.6,
+      "coverage_rate": 0.92
+    }
+  },
+  {
+    "case_id": "F-015",
+    "proposal_id": "KB-PROP-015",
+    "review_id": "KB-REV-015",
+    "adopted": true,
+    "reason": "evidence sufficient and manufacturability acceptable",
+    "stage_result": "approved",
+    "metric_snapshot": {
+      "expert_score": 8.8,
+      "coverage_rate": 0.94
+    }
+  },
+  {
+    "case_id": "F-016",
+    "proposal_id": "KB-PROP-016",
+    "review_id": "KB-REV-016",
+    "adopted": false,
+    "reason": "need more process validation",
+    "stage_result": "pivot",
+    "metric_snapshot": {
+      "expert_score": 8.0,
+      "coverage_rate": 0.96
+    }
+  },
+  {
+    "case_id": "F-017",
+    "proposal_id": "KB-PROP-017",
+    "review_id": "KB-REV-017",
+    "adopted": true,
+    "reason": "evidence sufficient and manufacturability acceptable",
+    "stage_result": "approved",
+    "metric_snapshot": {
+      "expert_score": 8.2,
+      "coverage_rate": 0.9
+    }
+  },
+  {
+    "case_id": "F-018",
+    "proposal_id": "KB-PROP-018",
+    "review_id": "KB-REV-018",
+    "adopted": true,
+    "reason": "evidence sufficient and manufacturability acceptable",
+    "stage_result": "approved",
+    "metric_snapshot": {
+      "expert_score": 8.4,
+      "coverage_rate": 0.92
+    }
+  },
+  {
+    "case_id": "F-019",
+    "proposal_id": "KB-PROP-019",
+    "review_id": "KB-REV-019",
+    "adopted": false,
+    "reason": "need more process validation",
+    "stage_result": "pivot",
+    "metric_snapshot": {
+      "expert_score": 8.6,
+      "coverage_rate": 0.94
+    }
+  },
+  {
+    "case_id": "F-020",
+    "proposal_id": "KB-PROP-020",
+    "review_id": "KB-REV-020",
+    "adopted": true,
+    "reason": "evidence sufficient and manufacturability acceptable",
+    "stage_result": "approved",
+    "metric_snapshot": {
+      "expert_score": 8.8,
+      "coverage_rate": 0.96
+    }
+  }
+]

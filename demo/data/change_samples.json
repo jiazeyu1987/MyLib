@@ -1,0 +1,312 @@
+[
+  {
+    "sample_id": "sample_process_1",
+    "title": "导管组件装配工艺参数优化",
+    "change_type": "process_change",
+    "severity": "medium",
+    "products": [
+      "心血管介入"
+    ],
+    "processes": [
+      "生产",
+      "质量"
+    ],
+    "description": "拟将装配固化温度从 80℃ 调整为 78℃，固化时间从 30min 调整为 35min，以降低返工率。变更范围：A 线体与同类产品。",
+    "tenant_id": "int-medical-demo"
+  },
+  {
+    "sample_id": "sample_material_1",
+    "title": "关键胶黏剂供应商替代",
+    "change_type": "material_change",
+    "severity": "high",
+    "products": [
+      "心血管介入",
+      "外周血管"
+    ],
+    "processes": [
+      "供应链",
+      "生产",
+      "质量"
+    ],
+    "description": "原供应商交期不稳定，拟切换为备选供应商并调整来料检验项目。需要评估对工艺窗口、关键性能与注册资料的影响。",
+    "tenant_id": "int-medical-demo"
+  },
+  {
+    "sample_id": "sample_software_1",
+    "title": "生产测试软件版本升级",
+    "change_type": "software_change",
+    "severity": "medium",
+    "products": [
+      "心血管介入"
+    ],
+    "processes": [
+      "生产",
+      "质量",
+      "法规"
+    ],
+    "description": "测试软件从 v2.3 升级到 v2.5，新增自动判定逻辑与报表格式。需要确认验证、记录与对外技术文件更新要求。",
+    "tenant_id": "int-medical-demo"
+  },
+  {
+    "sample_id": "sample_design_1",
+    "title": "导管头端结构微调（设计变更）",
+    "change_type": "design_change",
+    "severity": "high",
+    "products": [
+      "DeviceFamily-A"
+    ],
+    "processes": [
+      "R&D",
+      "Quality",
+      "Regulatory"
+    ],
+    "description": "拟对导管头端结构进行微调以提升通过性。需要更新风险评估与验证方案，并评估技术文件更新与对外申报影响。",
+    "tenant_id": "other-med-demo"
+  },
+  {
+    "sample_id": "sample_ster_1",
+    "title": "灭菌装载方式调整（同批次装载密度变化）",
+    "change_type": "process_change",
+    "severity": "high",
+    "products": [
+      "心血管介入"
+    ],
+    "processes": [
+      "生产",
+      "质量"
+    ],
+    "description": "为提升产能，拟调整灭菌装载方式并增加装载密度。需要评估对灭菌参数、包装完整性与再验证范围的影响。",
+    "tenant_id": "int-medical-demo"
+  },
+  {
+    "sample_id": "sample_pack_1",
+    "title": "包装封口参数窗口调整",
+    "change_type": "process_change",
+    "severity": "medium",
+    "products": [
+      "心血管介入"
+    ],
+    "processes": [
+      "生产",
+      "质量"
+    ],
+    "description": "封口温度窗口拟从 180-190℃ 调整为 178-188℃，以降低封口褶皱。需要确认密封性与记录要求。",
+    "tenant_id": "int-medical-demo"
+  },
+  {
+    "sample_id": "sample_label_1",
+    "title": "外箱标签版式更新（新增警示语与UDI位置调整）",
+    "change_type": "material_change",
+    "severity": "medium",
+    "products": [
+      "心血管介入",
+      "外周血管"
+    ],
+    "processes": [
+      "质量",
+      "法规",
+      "生产"
+    ],
+    "description": "外箱标签版式更新，新增警示语并调整 UDI 信息位置。需要评估法规与客户要求、发布与培训记录。",
+    "tenant_id": "int-medical-demo"
+  },
+  {
+    "sample_id": "sample_insp_1",
+    "title": "来料检验方法调整（新增尺寸算法与抽样方案变更）",
+    "change_type": "material_change",
+    "severity": "high",
+    "products": [
+      "外周血管"
+    ],
+    "processes": [
+      "质量",
+      "供应链"
+    ],
+    "description": "关键物料新增尺寸判定算法并调整抽样方案。需要进行方法确认、更新检验指导书与记录表单并培训检验员。",
+    "tenant_id": "int-medical-demo"
+  },
+  {
+    "sample_id": "sample_eqp_1",
+    "title": "装配设备控制软件补丁升级",
+    "change_type": "software_change",
+    "severity": "medium",
+    "products": [
+      "DeviceFamily-A"
+    ],
+    "processes": [
+      "Manufacturing",
+      "Quality"
+    ],
+    "description": "装配设备控制软件打补丁并调整报警阈值。需要评估设备确认、校准复核与记录要求。",
+    "tenant_id": "other-med-demo"
+  },
+  {
+    "sample_id": "sample_form_1",
+    "title": "记录表单字段调整（首件确认增加关键参数栏位）",
+    "change_type": "process_change",
+    "severity": "low",
+    "products": [
+      "心血管介入"
+    ],
+    "processes": [
+      "质量",
+      "生产"
+    ],
+    "description": "首件确认记录表拟增加关键参数栏位，以增强追溯。需要评估引用该表单的SOP/WI，并明确是否追溯历史记录。",
+    "tenant_id": "int-medical-demo"
+  },
+  {
+    "sample_id": "sample_pack_material_2",
+    "title": "包装材料替代（内袋材料批次与供应商变更）",
+    "change_type": "material_change",
+    "severity": "high",
+    "products": [
+      "心血管介入"
+    ],
+    "processes": [
+      "供应链",
+      "生产",
+      "质量"
+    ],
+    "description": "内袋材料供应商更换并可能存在批次差异。需要评估对封口参数、包装完整性、灭菌适配性与放行标准的影响，并补充验证与记录。",
+    "tenant_id": "int-medical-demo"
+  },
+  {
+    "sample_id": "sample_gauge_1",
+    "title": "关键量具替换（更换测量设备型号）",
+    "change_type": "process_change",
+    "severity": "medium",
+    "products": [
+      "外周血管"
+    ],
+    "processes": [
+      "生产",
+      "质量"
+    ],
+    "description": "原量具停产，拟更换为新型号并调整测量方法。需要评估方法确认、校准与记录表单更新，并完成相关培训。",
+    "tenant_id": "int-medical-demo"
+  },
+  {
+    "sample_id": "sample_ifu_1",
+    "title": "说明书（IFU）内容更新（新增注意事项）",
+    "change_type": "material_change",
+    "severity": "medium",
+    "products": [
+      "心血管介入",
+      "外周血管"
+    ],
+    "processes": [
+      "法规",
+      "质量",
+      "生产"
+    ],
+    "description": "说明书新增注意事项并调整版式。需要评估法规要求、发布控制、生产放行与追溯信息一致性，并完成必要培训记录。",
+    "tenant_id": "int-medical-demo"
+  },
+  {
+    "sample_id": "sample_outsource_ster_1",
+    "title": "外协灭菌服务商切换",
+    "change_type": "material_change",
+    "severity": "high",
+    "products": [
+      "心血管介入"
+    ],
+    "processes": [
+      "供应链",
+      "生产",
+      "质量"
+    ],
+    "description": "拟切换外协灭菌服务商，灭菌参数与装载方式需重新确认。需要评估再验证范围、批次记录要求与放行依据。",
+    "tenant_id": "int-medical-demo"
+  },
+  {
+    "sample_id": "sample_fixture_1",
+    "title": "关键工装更换（装配治具升级）",
+    "change_type": "process_change",
+    "severity": "medium",
+    "products": [
+      "心血管介入"
+    ],
+    "processes": [
+      "生产",
+      "质量"
+    ],
+    "description": "装配治具升级以提升一致性。需要评估对关键参数、首件确认、再确认/再验证要求的影响，并更新相关WI/记录。",
+    "tenant_id": "int-medical-demo"
+  },
+  {
+    "sample_id": "sample_cleaning_1",
+    "title": "清洗工艺参数调整（超声时间与清洗液比例）",
+    "change_type": "process_change",
+    "severity": "high",
+    "products": [
+      "心血管介入"
+    ],
+    "processes": [
+      "生产",
+      "质量"
+    ],
+    "description": "拟调整超声清洗时间与清洗液配比以降低残留。需要评估清洗验证、过程记录、设备确认与培训要求。",
+    "tenant_id": "int-medical-demo"
+  },
+  {
+    "sample_id": "sample_env_1",
+    "title": "环境监测频次调整（洁净区采样计划变更）",
+    "change_type": "process_change",
+    "severity": "medium",
+    "products": [
+      "心血管介入"
+    ],
+    "processes": [
+      "质量",
+      "生产"
+    ],
+    "description": "洁净区环境监测采样频次与点位计划调整。需要评估程序文件、记录表单、趋势分析与培训要求。",
+    "tenant_id": "int-medical-demo"
+  },
+  {
+    "sample_id": "sample_report_1",
+    "title": "质量报表模板更新（自动生成逻辑调整）",
+    "change_type": "software_change",
+    "severity": "medium",
+    "products": [
+      "DeviceFamily-A"
+    ],
+    "processes": [
+      "Quality"
+    ],
+    "description": "质量统计报表新增字段并调整自动生成逻辑。需要评估软件验证、记录留存、审核取证与培训要求。",
+    "tenant_id": "other-med-demo"
+  },
+  {
+    "sample_id": "sample_dhf_tpl_1",
+    "title": "设计开发文件模板更新（DHF 模板调整）",
+    "change_type": "design_change",
+    "severity": "low",
+    "products": [
+      "DeviceFamily-A"
+    ],
+    "processes": [
+      "R&D",
+      "Quality"
+    ],
+    "description": "更新DHF模板结构与字段，以提升一致性与审计可读性。需要评估对在研项目文件、评审流程与培训的影响。",
+    "tenant_id": "other-med-demo"
+  },
+  {
+    "sample_id": "sample_dmr_route_1",
+    "title": "生产工艺路线调整（DMR/工艺文件更新）",
+    "change_type": "design_change",
+    "severity": "medium",
+    "products": [
+      "心血管介入"
+    ],
+    "processes": [
+      "设计开发",
+      "生产",
+      "质量"
+    ],
+    "description": "调整生产工艺路线与关键控制点描述，需要同步更新DMR相关工艺文件，并评估验证/确认与培训要求。",
+    "tenant_id": "int-medical-demo"
+  }
+]

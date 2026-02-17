@@ -1,0 +1,102 @@
+name: release-k8s-preprod
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Release tag to deploy"
+        required: true
+        type: string
+      namespace:
+        description: "K8s namespace"
+        required: false
+        default: "rnd-assistant"
+        type: string
+      deployment:
+        description: "K8s deployment name"
+        required: false
+        default: "rnd-assistant-api"
+        type: string
+      manifest_file:
+        description: "K8s manifest file path"
+        required: false
+        default: "../infra/k8s/release.yaml"
+        type: string
+
+jobs:
+  release-k8s:
+    runs-on: ubuntu-latest
+    env:
+      KUBECONFIG: /home/runner/.kube/config
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r backend/requirements.txt
+
+      - name: Prepare kubeconfig
+        run: |
+          mkdir -p "$(dirname "$KUBECONFIG")"
+          printf "%s" "${{ secrets.KUBE_CONFIG_B64 }}" | base64 -d > "$KUBECONFIG"
+          chmod 600 "$KUBECONFIG"
+
+      - name: Build bundle
+        run: |
+          mkdir -p release_bundle/backend release_bundle/frontend
+          cp -r backend/app release_bundle/backend/app
+          cp -r backend/scripts release_bundle/backend/scripts
+          cp backend/requirements.txt release_bundle/backend/requirements.txt
+          cp backend/run.py release_bundle/backend/run.py
+          cp -r frontend release_bundle/frontend/src
+          tar -czf "rnd-assistant-${{ github.event.inputs.release_tag }}.tar.gz" release_bundle
+
+      - name: Deploy k8s preprod
+        working-directory: backend
+        run: |
+          python scripts/deploy_release_bundle.py \
+            --bundle "../rnd-assistant-${{ github.event.inputs.release_tag }}.tar.gz" \
+            --target preprod \
+            --version "${{ github.event.inputs.release_tag }}" \
+            --mode k8s \
+            --k8s-manifest-file "${{ github.event.inputs.manifest_file }}" \
+            --k8s-namespace "${{ github.event.inputs.namespace }}" \
+            --k8s-deployment "${{ github.event.inputs.deployment }}" \
+            --strict \
+            --output "data/reports/deploy_k8s_preprod_${GITHUB_RUN_ID}.json"
+
+      - name: Rollback smoke
+        working-directory: backend
+        run: |
+          python scripts/rollback_release_bundle.py \
+            --target preprod \
+            --mode k8s \
+            --k8s-namespace "${{ github.event.inputs.namespace }}" \
+            --k8s-deployment "${{ github.event.inputs.deployment }}" \
+            --strict \
+            --output "data/reports/rollback_k8s_preprod_${GITHUB_RUN_ID}.json"
+
+      - name: Verify release evidence
+        working-directory: backend
+        run: |
+          python scripts/verify_k8s_release_evidence.py \
+            --deploy-report "data/reports/deploy_k8s_preprod_${GITHUB_RUN_ID}.json" \
+            --rollback-report "data/reports/rollback_k8s_preprod_${GITHUB_RUN_ID}.json" \
+            --strict \
+            --output "data/reports/release_k8s_evidence_${GITHUB_RUN_ID}.json"
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-k8s-preprod-${{ github.run_id }}
+          path: backend/data/reports/*k8s*_${{ github.run_id }}.json
+          if-no-files-found: error
+

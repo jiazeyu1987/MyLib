@@ -1,0 +1,48 @@
+name: historical-replay-weekly
+
+on:
+  schedule:
+    - cron: "0 4 * * 1"
+  workflow_dispatch:
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install backend dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r backend/requirements.txt
+
+      - name: Run historical replay from sample
+        working-directory: backend
+        run: |
+          python scripts/run_historical_replay.py \
+            --source-file ../case/assets/historical_replay_sample.csv \
+            --output "data/reports/historical_replay_${GITHUB_RUN_ID}.json" \
+            --strict
+
+      - name: Import blind-review sample
+        working-directory: backend
+        run: |
+          python scripts/import_blind_review_samples.py \
+            --input ../case/assets/blind_review_sample.csv \
+            --output "data/reports/blind_review_import_${GITHUB_RUN_ID}.json"
+
+      - name: Upload replay artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: historical-replay-${{ github.run_id }}
+          path: |
+            backend/data/reports/historical_replay_*.json
+            backend/data/reports/blind_review_import_*.json
+          if-no-files-found: error

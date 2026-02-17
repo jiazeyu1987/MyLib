@@ -1,0 +1,571 @@
+{
+  "run": {
+    "run_id": "case-20260217_112243",
+    "generated_at": "2026-02-17T11:22:46",
+    "database": "D:\\ProjectPackage\\MyLib\\demo_research\\backend\\data\\case-20260217_112243.db"
+  },
+  "counts": {
+    "seed_docs_input": 190,
+    "seed_db_docs": 175,
+    "external_fetched_total": 120,
+    "external_ingested_total": 120,
+    "final_db_docs": 295,
+    "by_source_type_seed": {
+      "paper": 40,
+      "patent": 30,
+      "competitor": 38,
+      "peer": 37,
+      "task_system": 20,
+      "review_system": 10
+    },
+    "by_source_type": {
+      "paper": 80,
+      "patent": 65,
+      "competitor": 63,
+      "peer": 57,
+      "task_system": 20,
+      "review_system": 10
+    }
+  },
+  "quality": {
+    "query_labeled_cases": 20,
+    "query_top5_hit_count": 7,
+    "query_top5_hit_rate": 0.35,
+    "evidence_coverage_avg": 1.0,
+    "trend_status": "success",
+    "route_count": 3,
+    "score_decision": "supplementary_validation",
+    "proposal_status": "success"
+  },
+  "assistive_rnd_judgement": {
+    "can_assist_rnd": false,
+    "checks": {
+      "data_volume_ready": true,
+      "core_source_coverage_ready": true,
+      "query_top5_ready": false,
+      "evidence_ready": true,
+      "trend_ready": true,
+      "score_ready": true,
+      "proposal_ready": true
+    },
+    "reasons": [
+      "Top5 命中率不足（当前 0.35）。"
+    ]
+  },
+  "artifacts": {
+    "seed_batch_reports": [
+      {
+        "job_id": "job-c649e25b3f8d",
+        "status": "completed",
+        "total_count": 20,
+        "success_count": 19,
+        "failed_count": 0,
+        "duplicate_count": 1,
+        "completeness_rate": 1.0,
+        "dedupe_accuracy": 1.0
+      },
+      {
+        "job_id": "job-30e4ccf1d827",
+        "status": "completed",
+        "total_count": 20,
+        "success_count": 20,
+        "failed_count": 0,
+        "duplicate_count": 0,
+        "completeness_rate": 1.0,
+        "dedupe_accuracy": 1.0
+      },
+      {
+        "job_id": "job-e8e2045d0cda",
+        "status": "completed",
+        "total_count": 20,
+        "success_count": 19,
+        "failed_count": 0,
+        "duplicate_count": 1,
+        "completeness_rate": 1.0,
+        "dedupe_accuracy": 1.0
+      },
+      {
+        "job_id": "job-43bbfec1e5a6",
+        "status": "completed",
+        "total_count": 20,
+        "success_count": 19,
+        "failed_count": 0,
+        "duplicate_count": 1,
+        "completeness_rate": 1.0,
+        "dedupe_accuracy": 1.0
+      },
+      {
+        "job_id": "job-4a2efe3d8f88",
+        "status": "completed",
+        "total_count": 20,
+        "success_count": 20,
+        "failed_count": 0,
+        "duplicate_count": 0,
+        "completeness_rate": 1.0,
+        "dedupe_accuracy": 1.0
+      },
+      {
+        "job_id": "job-43547f78a592",
+        "status": "completed",
+        "total_count": 20,
+        "success_count": 19,
+        "failed_count": 0,
+        "duplicate_count": 1,
+        "completeness_rate": 1.0,
+        "dedupe_accuracy": 1.0
+      },
+      {
+        "job_id": "job-29b93f785adb",
+        "status": "completed",
+        "total_count": 20,
+        "success_count": 20,
+        "failed_count": 0,
+        "duplicate_count": 0,
+        "completeness_rate": 1.0,
+        "dedupe_accuracy": 1.0
+      },
+      {
+        "job_id": "job-a598606e54d4",
+        "status": "completed",
+        "total_count": 20,
+        "success_count": 20,
+        "failed_count": 0,
+        "duplicate_count": 0,
+        "completeness_rate": 1.0,
+        "dedupe_accuracy": 1.0
+      },
+      {
+        "job_id": "job-c9200591b987",
+        "status": "completed",
+        "total_count": 20,
+        "success_count": 5,
+        "failed_count": 3,
+        "duplicate_count": 12,
+        "completeness_rate": 1.0,
+        "dedupe_accuracy": 1.0
+      },
+      {
+        "job_id": "job-f44b83efab5a",
+        "status": "completed",
+        "total_count": 10,
+        "success_count": 10,
+        "failed_count": 0,
+        "duplicate_count": 0,
+        "completeness_rate": 1.0,
+        "dedupe_accuracy": 1.0
+      }
+    ],
+    "external_ingest_report": {
+      "run_id": "ext-ingest-b33c3383b4",
+      "trigger_source": "case",
+      "status": "success",
+      "generated_at": "2026-02-17T03:22:44.564572Z",
+      "policy": {
+        "max_items_per_run": 120,
+        "selected_sources": [
+          "paper",
+          "patent",
+          "competitor",
+          "peer"
+        ],
+        "time_window": "24m"
+      },
+      "stats": {
+        "total_sources": 4,
+        "success_sources": 4,
+        "failed_sources": 0,
+        "total_fetched": 120,
+        "total_ingested": 120,
+        "total_failed": 0,
+        "retry_cases": 0,
+        "retry_successes": 0,
+        "latency_p95_ms": 0
+      },
+      "source_reports": [
+        {
+          "source_type": "paper",
+          "provider": "arxiv",
+          "status": "success",
+          "attempts": 1,
+          "retry_used": false,
+          "retry_success": false,
+          "limit_per_source": 40,
+          "time_window": "24m",
+          "fetched_count": 40,
+          "ingest_success_count": 40,
+          "ingest_failed_count": 0,
+          "duplicate_count": 0,
+          "latency_ms": 0,
+          "last_cursor": "40",
+          "last_published_at": "2026-02-16"
+        },
+        {
+          "source_type": "patent",
+          "provider": "patentscope",
+          "status": "success",
+          "attempts": 1,
+          "retry_used": false,
+          "retry_success": false,
+          "limit_per_source": 35,
+          "time_window": "24m",
+          "fetched_count": 35,
+          "ingest_success_count": 35,
+          "ingest_failed_count": 0,
+          "duplicate_count": 0,
+          "latency_ms": 0,
+          "last_cursor": "35",
+          "last_published_at": "2026-02-16"
+        },
+        {
+          "source_type": "competitor",
+          "provider": "competitor_feed",
+          "status": "success",
+          "attempts": 1,
+          "retry_used": false,
+          "retry_success": false,
+          "limit_per_source": 25,
+          "time_window": "24m",
+          "fetched_count": 25,
+          "ingest_success_count": 25,
+          "ingest_failed_count": 0,
+          "duplicate_count": 0,
+          "latency_ms": 0,
+          "last_cursor": "25",
+          "last_published_at": "2026-02-16"
+        },
+        {
+          "source_type": "peer",
+          "provider": "peer_feed",
+          "status": "success",
+          "attempts": 1,
+          "retry_used": false,
+          "retry_success": false,
+          "limit_per_source": 20,
+          "time_window": "24m",
+          "fetched_count": 20,
+          "ingest_success_count": 20,
+          "ingest_failed_count": 0,
+          "duplicate_count": 0,
+          "latency_ms": 0,
+          "last_cursor": "20",
+          "last_published_at": "2026-02-16"
+        }
+      ]
+    },
+    "query_case_reports": [
+      {
+        "case_id": "Q-001",
+        "status_code": 200,
+        "top5_refs": [
+          "PAPER-001",
+          "PAPER-009",
+          "PATENT-009",
+          "PAPER-017",
+          "PATENT-017"
+        ],
+        "expected_refs": [
+          "PAPER-001",
+          "PATENT-001"
+        ],
+        "top5_hit": true
+      },
+      {
+        "case_id": "Q-002",
+        "status_code": 200,
+        "top5_refs": [
+          "COMP-002",
+          "PEER-002",
+          "COMP-018",
+          "PEER-018",
+          "COMP-026"
+        ],
+        "expected_refs": [
+          "COMP-001",
+          "PEER-001"
+        ],
+        "top5_hit": false
+      },
+      {
+        "case_id": "Q-003",
+        "status_code": 200,
+        "top5_refs": [
+          "TASK-003",
+          "TASK-019",
+          "TASK-011",
+          "TASK-018",
+          "TASK-004"
+        ],
+        "expected_refs": [
+          "TASK-001",
+          "PROJECT-001"
+        ],
+        "top5_hit": false
+      },
+      {
+        "case_id": "Q-004",
+        "status_code": 200,
+        "top5_refs": [
+          "PATENT-004",
+          "PATENT-007",
+          "PATENT-EXT-000004",
+          "PATENT-015",
+          "PATENT-023"
+        ],
+        "expected_refs": [
+          "PATENT-002"
+        ],
+        "top5_hit": false
+      },
+      {
+        "case_id": "Q-005",
+        "status_code": 200,
+        "top5_refs": [
+          "REVIEW-007",
+          "REVIEW-005",
+          "REVIEW-009",
+          "REVIEW-004",
+          "REVIEW-008"
+        ],
+        "expected_refs": [
+          "REVIEW-001"
+        ],
+        "top5_hit": false
+      },
+      {
+        "case_id": "Q-006",
+        "status_code": 200,
+        "top5_refs": [
+          "PAPER-001",
+          "PAPER-009",
+          "PATENT-009",
+          "PAPER-017",
+          "PATENT-017"
+        ],
+        "expected_refs": [
+          "PAPER-001",
+          "PATENT-001"
+        ],
+        "top5_hit": true
+      },
+      {
+        "case_id": "Q-007",
+        "status_code": 200,
+        "top5_refs": [
+          "COMP-018",
+          "PEER-018",
+          "COMP-026",
+          "PEER-026",
+          "COMP-002"
+        ],
+        "expected_refs": [
+          "COMP-001",
+          "PEER-001"
+        ],
+        "top5_hit": false
+      },
+      {
+        "case_id": "Q-008",
+        "status_code": 200,
+        "top5_refs": [
+          "TASK-019",
+          "TASK-003",
+          "TASK-011",
+          "TASK-008",
+          "TASK-018"
+        ],
+        "expected_refs": [
+          "TASK-001",
+          "PROJECT-001"
+        ],
+        "top5_hit": false
+      },
+      {
+        "case_id": "Q-009",
+        "status_code": 200,
+        "top5_refs": [
+          "PATENT-009",
+          "PATENT-EXT-000009",
+          "PATENT-007",
+          "PATENT-015",
+          "PATENT-023"
+        ],
+        "expected_refs": [
+          "PATENT-002"
+        ],
+        "top5_hit": false
+      },
+      {
+        "case_id": "Q-010",
+        "status_code": 200,
+        "top5_refs": [
+          "REVIEW-007",
+          "REVIEW-009",
+          "REVIEW-010",
+          "REVIEW-001",
+          "REVIEW-004"
+        ],
+        "expected_refs": [
+          "REVIEW-001"
+        ],
+        "top5_hit": true
+      },
+      {
+        "case_id": "Q-011",
+        "status_code": 200,
+        "top5_refs": [
+          "PAPER-001",
+          "PAPER-009",
+          "PATENT-009",
+          "PAPER-017",
+          "PATENT-017"
+        ],
+        "expected_refs": [
+          "PAPER-001",
+          "PATENT-001"
+        ],
+        "top5_hit": true
+      },
+      {
+        "case_id": "Q-012",
+        "status_code": 200,
+        "top5_refs": [
+          "COMP-018",
+          "PEER-018",
+          "COMP-026",
+          "PEER-026",
+          "COMP-002"
+        ],
+        "expected_refs": [
+          "COMP-001",
+          "PEER-001"
+        ],
+        "top5_hit": false
+      },
+      {
+        "case_id": "Q-013",
+        "status_code": 200,
+        "top5_refs": [
+          "TASK-019",
+          "TASK-003",
+          "TASK-011",
+          "TASK-013",
+          "TASK-004"
+        ],
+        "expected_refs": [
+          "TASK-001",
+          "PROJECT-001"
+        ],
+        "top5_hit": false
+      },
+      {
+        "case_id": "Q-014",
+        "status_code": 200,
+        "top5_refs": [
+          "PATENT-007",
+          "PATENT-015",
+          "PATENT-EXT-000014",
+          "PATENT-014",
+          "PATENT-023"
+        ],
+        "expected_refs": [
+          "PATENT-002"
+        ],
+        "top5_hit": false
+      },
+      {
+        "case_id": "Q-015",
+        "status_code": 200,
+        "top5_refs": [
+          "REVIEW-007",
+          "REVIEW-009",
+          "REVIEW-004",
+          "REVIEW-008",
+          "REVIEW-001"
+        ],
+        "expected_refs": [
+          "REVIEW-001"
+        ],
+        "top5_hit": true
+      },
+      {
+        "case_id": "Q-016",
+        "status_code": 200,
+        "top5_refs": [
+          "PAPER-001",
+          "PAPER-009",
+          "PATENT-009",
+          "PAPER-017",
+          "PATENT-017"
+        ],
+        "expected_refs": [
+          "PAPER-001",
+          "PATENT-001"
+        ],
+        "top5_hit": true
+      },
+      {
+        "case_id": "Q-017",
+        "status_code": 200,
+        "top5_refs": [
+          "PEER-018",
+          "COMP-018",
+          "COMP-026",
+          "PEER-026",
+          "COMP-002"
+        ],
+        "expected_refs": [
+          "COMP-001",
+          "PEER-001"
+        ],
+        "top5_hit": false
+      },
+      {
+        "case_id": "Q-018",
+        "status_code": 200,
+        "top5_refs": [
+          "TASK-018",
+          "TASK-003",
+          "TASK-019",
+          "TASK-011",
+          "TASK-004"
+        ],
+        "expected_refs": [
+          "TASK-001",
+          "PROJECT-001"
+        ],
+        "top5_hit": false
+      },
+      {
+        "case_id": "Q-019",
+        "status_code": 200,
+        "top5_refs": [
+          "PATENT-EXT-000019",
+          "PATENT-019",
+          "PATENT-007",
+          "PATENT-015",
+          "PATENT-023"
+        ],
+        "expected_refs": [
+          "PATENT-002"
+        ],
+        "top5_hit": false
+      },
+      {
+        "case_id": "Q-020",
+        "status_code": 200,
+        "top5_refs": [
+          "REVIEW-007",
+          "REVIEW-009",
+          "REVIEW-004",
+          "REVIEW-001",
+          "REVIEW-008"
+        ],
+        "expected_refs": [
+          "REVIEW-001"
+        ],
+        "top5_hit": true
+      }
+    ],
+    "proposal_id": "CASE-PROP-32c3f047"
+  }
+}

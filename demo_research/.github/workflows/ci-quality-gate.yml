@@ -1,0 +1,229 @@
+name: ci-quality-gate
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+  actions: read
+  issues: write
+
+jobs:
+  quality-gate:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: rnd
+          POSTGRES_PASSWORD: rnd
+          POSTGRES_DB: rnd_assistant_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U rnd -d rnd_assistant_ci"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+      qdrant:
+        image: qdrant/qdrant:v1.12.5
+        ports:
+          - 6333:6333
+      minio:
+        image: bitnami/minio:latest
+        env:
+          MINIO_ROOT_USER: minioadmin
+          MINIO_ROOT_PASSWORD: minioadmin
+          MINIO_DEFAULT_BUCKETS: rnd-artifacts
+        ports:
+          - 9000:9000
+        options: >-
+          --health-cmd "curl -f http://localhost:9000/minio/health/live || exit 1"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      DATABASE_URL: postgresql+psycopg2://rnd:rnd@127.0.0.1:5432/rnd_assistant_ci
+      TEST_DATABASE_URL: postgresql+psycopg2://rnd:rnd@127.0.0.1:5432/rnd_assistant_ci
+      VECTOR_BACKEND: qdrant
+      QDRANT_URL: http://127.0.0.1:6333
+      VECTOR_DB_URL: http://127.0.0.1:6333
+      OBJECT_STORE_ENDPOINT: http://127.0.0.1:9000
+      OBJECT_STORE_BUCKET: rnd-artifacts
+      OBJECT_STORE_ACCESS_KEY: minioadmin
+      OBJECT_STORE_SECRET_KEY: minioadmin
+      OBJECT_STORE_VERIFY_SSL: "0"
+      EXTERNAL_CONNECTOR_MODE: hybrid
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install backend dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r backend/requirements.txt
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: npm ci
+
+      - name: Wait for infra dependencies
+        run: |
+          python - <<'PY'
+          import socket, time
+          targets = [("127.0.0.1", 5432), ("127.0.0.1", 6333), ("127.0.0.1", 9000)]
+          deadline = time.time() + 90
+          for host, port in targets:
+              while True:
+                  try:
+                      with socket.create_connection((host, port), timeout=2):
+                          break
+                  except Exception:
+                      if time.time() > deadline:
+                          raise SystemExit(f"timeout waiting {host}:{port}")
+                      time.sleep(1)
+          print("infra dependencies ready")
+          PY
+
+      - name: Run static checks
+        working-directory: backend
+        run: |
+          python scripts/run_static_checks.py \
+            --strict \
+            --output "data/reports/static_checks_${GITHUB_RUN_ID}.json"
+
+      - name: Run unified fullstack gate
+        working-directory: backend
+        run: |
+          python scripts/run_fullstack_test_suite.py \
+            --strict \
+            --frontend-install never \
+            --output "data/reports/fullstack_test_report_ci_${GITHUB_RUN_ID}.json" \
+            --md-output "data/reports/fullstack_test_report_ci_${GITHUB_RUN_ID}.md"
+
+      - name: Run frontend coverage gate
+        working-directory: frontend
+        run: |
+          npm run test:coverage
+          cp coverage/coverage-summary.json "../backend/data/reports/frontend_coverage_summary_${GITHUB_RUN_ID}.json"
+          cp coverage/lcov.info "../backend/data/reports/frontend_coverage_lcov_${GITHUB_RUN_ID}.info"
+
+      - name: Migration smoke test
+        working-directory: backend
+        run: |
+          alembic upgrade head
+          alembic downgrade base
+          alembic upgrade head
+
+      - name: Run regression round report
+        working-directory: backend
+        run: |
+          python scripts/run_regression_round.py --strict --output "data/reports/regression_ci_${GITHUB_RUN_ID}.json"
+          python scripts/generate_test_matrix_report.py --round-id "ci-${GITHUB_RUN_ID}" --output "data/reports/test_matrix_ci_${GITHUB_RUN_ID}.json"
+
+      - name: Run acceptance pipeline (artifact)
+        working-directory: backend
+        run: |
+          python scripts/run_acceptance.py \
+            --days 30 \
+            --triggered-by ci \
+            --environment ci \
+            --app-version "${GITHUB_SHA}" \
+            --dataset-snapshot-id "ci-${GITHUB_RUN_ID}" \
+            --output "data/reports/acceptance_ci_${GITHUB_RUN_ID}.json"
+
+      - name: Run FR6 batch validation gate
+        working-directory: backend
+        run: |
+          python scripts/run_fr6_batch_validation.py \
+            --samples 20 \
+            --strict \
+            --output "data/reports/fr6_batch_ci_${GITHUB_RUN_ID}.json"
+
+      - name: Run NFR benchmark gate
+        working-directory: backend
+        run: |
+          python scripts/run_nfr_benchmark.py \
+            --transport http_loopback \
+            --query-requests 80 \
+            --trend-requests 40 \
+            --proposal-requests 20 \
+            --trend-batch-runs 2 \
+            --trend-batch-topics 100 \
+            --concurrency 20 \
+            --strict \
+            --output "data/reports/nfr_ci_${GITHUB_RUN_ID}.json"
+
+      - name: Run Go/No-Go gate
+        working-directory: backend
+        run: |
+          python scripts/run_go_no_go.py \
+            --report-id "gonogo-ci-${GITHUB_RUN_ID}" \
+            --window-days 90 \
+            --hard-gate-ok \
+            --signoff "business_owner=1,rnd_owner=1,process_owner=1" \
+            --strict \
+            --output "data/reports/go_no_go_ci_${GITHUB_RUN_ID}.json"
+
+      - name: Generate structured quality gate report
+        working-directory: backend
+        run: |
+          python scripts/generate_quality_gate_report.py \
+            --run-id "ci-${GITHUB_RUN_ID}" \
+            --strict \
+            --static-report "data/reports/static_checks_${GITHUB_RUN_ID}.json" \
+            --regression-report "data/reports/regression_ci_${GITHUB_RUN_ID}.json" \
+            --matrix-report "data/reports/test_matrix_ci_${GITHUB_RUN_ID}.json" \
+            --acceptance-report "data/reports/acceptance_ci_${GITHUB_RUN_ID}.json" \
+            --nfr-report "data/reports/nfr_ci_${GITHUB_RUN_ID}.json" \
+            --gonogo-report "data/reports/go_no_go_ci_${GITHUB_RUN_ID}.json" \
+            --output "data/reports/quality_gate_ci_${GITHUB_RUN_ID}.json"
+
+      - name: Escalate on continuous failures
+        if: ${{ always() }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DEFECT_TRIAGE_DEFAULT_ASSIGNEES: ${{ vars.DEFECT_TRIAGE_DEFAULT_ASSIGNEES || github.actor }}
+          DEFECT_TRIAGE_ASSIGNEES_CI_QUALITY_GATE: ${{ vars.DEFECT_TRIAGE_ASSIGNEES_CI_QUALITY_GATE }}
+        working-directory: backend
+        run: |
+          INCLUDE_CURRENT=""
+          if [ "${{ job.status }}" != "success" ]; then
+            INCLUDE_CURRENT="--include-current-failure"
+          fi
+          python scripts/check_workflow_failure_streak.py \
+            --repo "${GITHUB_REPOSITORY}" \
+            --workflow-name "ci-quality-gate" \
+            --branch "${GITHUB_REF_NAME}" \
+            --threshold 2 \
+            --run-id "${GITHUB_RUN_ID}" \
+            --run-url "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}" \
+            --report-ref "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}#artifacts" \
+            --auto-ticket \
+            $INCLUDE_CURRENT \
+            --output "data/reports/workflow_failure_streak_ci_${GITHUB_RUN_ID}.json"
+
+      - name: Upload acceptance reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: quality-reports-ci
+          path: |
+            backend/data/reports/*.json
+            backend/data/reports/*.md
+            backend/data/reports/*.xml
+            backend/data/reports/*.log
+            backend/data/reports/*.info
+            backend/data/notifications/*.jsonl
+          if-no-files-found: warn

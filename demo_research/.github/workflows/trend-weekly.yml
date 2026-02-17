@@ -1,0 +1,70 @@
+name: trend-weekly
+
+on:
+  schedule:
+    - cron: "30 1 * * *"
+  workflow_dispatch:
+    inputs:
+      topics:
+        description: "Comma-separated topics"
+        required: false
+        default: "thermal,battery,packaging"
+        type: string
+      strict:
+        description: "Fail workflow when trend job status is partial"
+        required: false
+        default: "false"
+        type: choice
+        options:
+          - "false"
+          - "true"
+
+jobs:
+  trend-aggregation:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install backend dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r backend/requirements.txt
+
+      - name: Resolve topics
+        id: topic_vars
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "topics=${{ github.event.inputs.topics }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "topics=thermal,battery,packaging" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Run weekly trend job
+        working-directory: backend
+        run: |
+          STRICT_FLAG=""
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ github.event.inputs.strict }}" = "true" ]; then
+            STRICT_FLAG="--strict"
+          fi
+          python scripts/run_weekly_trend.py \
+            --topics "${{ steps.topic_vars.outputs.topics }}" \
+            --time-window "12m" \
+            --source "ci-schedule" \
+            --via-queue \
+            $STRICT_FLAG \
+            --output "data/trend_snapshots/weekly_trend_${GITHUB_RUN_ID}.json"
+
+      - name: Upload trend artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: trend-weekly-${{ github.run_id }}
+          path: |
+            backend/data/trend_snapshots/*.json
+          if-no-files-found: error

@@ -1,0 +1,85 @@
+name: frontend-weekly-regression
+
+on:
+  schedule:
+    - cron: "0 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+  issues: write
+
+jobs:
+  frontend-regression:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install backend dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r backend/requirements.txt
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: npm ci
+
+      - name: Install Playwright browser
+        working-directory: frontend
+        run: npx playwright install --with-deps chromium
+
+      - name: Run frontend unit tests
+        working-directory: frontend
+        run: npm run test:ci
+
+      - name: Run frontend e2e tests
+        working-directory: frontend
+        run: npm run test:e2e:ci
+
+      - name: Escalate on continuous failures
+        if: ${{ always() }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DEFECT_TRIAGE_DEFAULT_ASSIGNEES: ${{ vars.DEFECT_TRIAGE_DEFAULT_ASSIGNEES || github.actor }}
+          DEFECT_TRIAGE_ASSIGNEES_FRONTEND_WEEKLY_REGRESSION: ${{ vars.DEFECT_TRIAGE_ASSIGNEES_FRONTEND_WEEKLY_REGRESSION }}
+        working-directory: backend
+        run: |
+          INCLUDE_CURRENT=""
+          if [ "${{ job.status }}" != "success" ]; then
+            INCLUDE_CURRENT="--include-current-failure"
+          fi
+          python scripts/check_workflow_failure_streak.py \
+            --repo "${GITHUB_REPOSITORY}" \
+            --workflow-name "frontend-weekly-regression" \
+            --branch "${GITHUB_REF_NAME}" \
+            --threshold 2 \
+            --run-id "${GITHUB_RUN_ID}" \
+            --run-url "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}" \
+            --report-ref "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}#artifacts" \
+            --auto-ticket \
+            $INCLUDE_CURRENT \
+            --output "data/reports/workflow_failure_streak_frontend_weekly_${GITHUB_RUN_ID}.json"
+
+      - name: Upload frontend weekly artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-weekly-regression-${{ github.run_id }}
+          path: |
+            backend/data/reports/frontend_*.xml
+            backend/data/reports/workflow_failure_streak_frontend_weekly_*.json
+            backend/data/notifications/*.jsonl
+            frontend/playwright-report/**
+          if-no-files-found: error

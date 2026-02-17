@@ -1,0 +1,71 @@
+name: external-ingest-stability-weekly
+
+on:
+  schedule:
+    - cron: "45 2 * * 1"
+  workflow_dispatch:
+    inputs:
+      days:
+        description: "Rolling window days"
+        required: false
+        default: "7"
+        type: string
+      min_runs:
+        description: "Minimum runs expected in the window"
+        required: false
+        default: "24"
+        type: string
+      success_rate_threshold:
+        description: "Acquisition success threshold"
+        required: false
+        default: "0.95"
+        type: string
+
+jobs:
+  external-stability:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install backend dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r backend/requirements.txt
+
+      - name: Resolve inputs
+        id: vars
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "days=${{ github.event.inputs.days }}" >> "$GITHUB_OUTPUT"
+            echo "min_runs=${{ github.event.inputs.min_runs }}" >> "$GITHUB_OUTPUT"
+            echo "success_rate_threshold=${{ github.event.inputs.success_rate_threshold }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "days=7" >> "$GITHUB_OUTPUT"
+            echo "min_runs=24" >> "$GITHUB_OUTPUT"
+            echo "success_rate_threshold=0.95" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Generate stability report
+        working-directory: backend
+        run: |
+          python scripts/generate_external_stability_report.py \
+            --days "${{ steps.vars.outputs.days }}" \
+            --min-runs "${{ steps.vars.outputs.min_runs }}" \
+            --success-rate-threshold "${{ steps.vars.outputs.success_rate_threshold }}" \
+            --strict \
+            --output "data/reports/external_stability_${GITHUB_RUN_ID}.json"
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: external-ingest-stability-${{ github.run_id }}
+          path: backend/data/reports/external_stability_*.json
+          if-no-files-found: error
+

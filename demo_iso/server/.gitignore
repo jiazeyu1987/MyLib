@@ -1,0 +1,7 @@
+storage/
+sessions/
+users.json
+config.json
+node_modules/
+npm-debug.log
+run.pid

@@ -1,0 +1,109 @@
+{
+  "dataset_id": "dedupe-eval-v1",
+  "pairs": [
+    {
+      "left": {
+        "title": "Thermal Packaging Roadmap 2026",
+        "summary": "Focus on high conductivity filler and curing profile optimization.",
+        "published_at": "2026-01-02T00:00:00"
+      },
+      "right": {
+        "title": "Thermal Packaging Roadmap 2026",
+        "summary": "Focus on high conductivity filler and curing profile optimization.",
+        "published_at": "2026-01-02T00:00:00"
+      },
+      "is_duplicate": true
+    },
+    {
+      "left": {
+        "title": "Battery Sealing Process Update",
+        "summary": "Improve adhesive stability and reduce void ratio in pilot line.",
+        "published_at": "2026-01-10T00:00:00"
+      },
+      "right": {
+        "title": "Battery Sealing Process Update",
+        "summary": "Improve adhesive stability and reduce void ratio in pilot line.",
+        "published_at": "2026-01-10T00:00:00"
+      },
+      "is_duplicate": true
+    },
+    {
+      "left": {
+        "title": "Patent Scan on Interface Materials",
+        "summary": "Top assignees and novelty cluster in thermal interface material.",
+        "published_at": "2026-01-20T00:00:00"
+      },
+      "right": {
+        "title": "Competitor Module Teardown",
+        "summary": "Reverse analysis of module stackup and process margin.",
+        "published_at": "2026-01-20T00:00:00"
+      },
+      "is_duplicate": false
+    },
+    {
+      "left": {
+        "title": "Manufacturing Yield Weekly Report",
+        "summary": "Yield improved to 97.2 percent after process tuning.",
+        "published_at": "2026-01-25T00:00:00"
+      },
+      "right": {
+        "title": "Manufacturing Yield Weekly Report",
+        "summary": "Yield improved to 97.2 percent after process tuning.",
+        "published_at": "2026-01-25T00:00:00"
+      },
+      "is_duplicate": true
+    },
+    {
+      "left": {
+        "title": "Supplier Risk Briefing",
+        "summary": "Raw material lead time increased in Q1.",
+        "published_at": "2026-01-30T00:00:00"
+      },
+      "right": {
+        "title": "Supplier Capacity Update",
+        "summary": "Capacity expansion planned by key supplier in Q2.",
+        "published_at": "2026-01-30T00:00:00"
+      },
+      "is_duplicate": false
+    },
+    {
+      "left": {
+        "title": "Thermal Interface Experiment Log",
+        "summary": "DOE results show improved conductivity under controlled cure window.",
+        "published_at": "2026-02-02T00:00:00"
+      },
+      "right": {
+        "title": "Thermal Interface Experiment Log",
+        "summary": "DOE results show improved conductivity under controlled cure window.",
+        "published_at": "2026-02-02T00:00:00"
+      },
+      "is_duplicate": true
+    },
+    {
+      "left": {
+        "title": "Peer Lab Publication Tracking",
+        "summary": "New preprint reports nano-filler orientation control.",
+        "published_at": "2026-02-05T00:00:00"
+      },
+      "right": {
+        "title": "Peer Lab Publication Tracking",
+        "summary": "New preprint reports nano-filler orientation control in polymer matrix.",
+        "published_at": "2026-02-05T00:00:00"
+      },
+      "is_duplicate": true
+    },
+    {
+      "left": {
+        "title": "Quarterly Project Review",
+        "summary": "Route B requires one more manufacturability validation cycle.",
+        "published_at": "2026-02-08T00:00:00"
+      },
+      "right": {
+        "title": "Quarterly Project Review",
+        "summary": "Route C is pending patent clearance and supplier readiness check.",
+        "published_at": "2026-02-08T00:00:00"
+      },
+      "is_duplicate": false
+    }
+  ]
+}

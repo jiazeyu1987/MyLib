@@ -1,0 +1,5 @@
+kpi_id,value,sample_size,unit,notes
+K3,0.71,28,,review system first-pass approval rate
+K5,0.96,140,,review system citation evidence coverage
+K6,8.5,19,,review system blind expert score
+K7,0.66,18,,review system recommendation adoption rate

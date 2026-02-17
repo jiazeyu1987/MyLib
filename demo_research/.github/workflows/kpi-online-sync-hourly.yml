@@ -1,0 +1,54 @@
+name: kpi-online-sync-hourly
+
+on:
+  schedule:
+    - cron: "20 * * * *"
+  workflow_dispatch:
+    inputs:
+      sources:
+        description: "Comma-separated sources, default all"
+        required: false
+        default: "task_system,review_system,project_system"
+        type: string
+
+jobs:
+  kpi-sync:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install backend dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r backend/requirements.txt
+
+      - name: Resolve inputs
+        id: input_vars
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "sources=${{ github.event.inputs.sources }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "sources=task_system,review_system,project_system" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Run KPI online sync
+        working-directory: backend
+        run: |
+          python scripts/sync_kpi_online.py \
+            --sources "${{ steps.input_vars.outputs.sources }}" \
+            --strict \
+            --output "data/reports/kpi_online_sync_${GITHUB_RUN_ID}.json"
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: kpi-online-sync-${{ github.run_id }}
+          path: backend/data/reports/kpi_online_sync_*.json
+          if-no-files-found: error

@@ -1,0 +1,53 @@
+name: stability-monthly-real
+
+on:
+  schedule:
+    - cron: "30 2 1 * *"
+  workflow_dispatch:
+    inputs:
+      min_real_requests:
+        description: "Minimum real observed requests in window"
+        required: false
+        default: "500"
+        type: string
+
+jobs:
+  stability-audit:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install backend dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r backend/requirements.txt
+
+      - name: Run real-only stability audit
+        working-directory: backend
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            MIN_REAL="${{ github.event.inputs.min_real_requests }}"
+          else
+            MIN_REAL="500"
+          fi
+          python scripts/run_real_stability_audit.py \
+            --days 30 \
+            --consecutive-failure-threshold 3 \
+            --min-real-requests "${MIN_REAL}" \
+            --availability-threshold 0.99 \
+            --output "data/reports/stability_real_monthly_${GITHUB_RUN_ID}.json" \
+            --strict
+
+      - name: Upload stability audit artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: stability-monthly-real-${{ github.run_id }}
+          path: backend/data/reports/stability_real_monthly_*.json
+          if-no-files-found: error

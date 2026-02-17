@@ -1,0 +1,28 @@
+{
+  "host": "0.0.0.0",
+  "port": 8081,
+  "authEnabled": "1",
+  "autoLoginEnabled": "1",
+  "autoLoginUser": "admin",
+  "autoLoginRoles": "ra_manager,qa_manager",
+  "autoLoginTenants": "*",
+  "sessionSecret": "CHANGE_ME",
+  "productName": "法规符合性审阅助手",
+  "allowOrigins": [],
+  "tenantsFile": "data/tenants.json",
+  "storageDir": "storage",
+  "sessionsDir": "sessions",
+  "usersFile": "users.json",
+  "serverAuditMaxBytes": 10485760,
+  "serverAuditMaxFiles": 8,
+  "autoBackupEnabled": "1",
+  "autoBackupIntervalMinutes": 60,
+  "autoBackupMaxFiles": 24,
+  "llm": {
+    "mode": "mock",
+    "endpoint": "http://127.0.0.1:11434/v1/chat/completions",
+    "model": "local-model",
+    "apiKey": "",
+    "timeoutMs": 30000
+  }
+}

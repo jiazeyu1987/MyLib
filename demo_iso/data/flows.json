@@ -1,0 +1,312 @@
+[
+  {
+    "flow_id": "demo01",
+    "kind": "demo",
+    "name": "01 严格模式：未批准证据 → GAP",
+    "expected": "严格模式下，除受控文件外，其它证据为 draft，会导致多个检查点缺失。",
+    "steps": [
+      { "action": "set_framework", "framework_id": "iso13485_demo" },
+      { "action": "set_package", "package_id": "pkg_catheter_demo" },
+      { "action": "set_role", "role": "ra_manager" },
+      { "action": "set_mode", "mode": "strict" },
+      { "action": "load_sample" },
+      { "action": "scan" },
+      { "action": "review" }
+    ]
+  },
+  {
+    "flow_id": "demo02",
+    "kind": "demo",
+    "name": "02 批准证据后复审 → GAP 减少",
+    "expected": "批准全部证据后再次审阅，覆盖度提升，GAP 数量下降；“本次审阅变化”展示差距变化。",
+    "steps": [
+      { "action": "set_framework", "framework_id": "iso13485_demo" },
+      { "action": "set_package", "package_id": "pkg_catheter_demo" },
+      { "action": "set_mode", "mode": "strict" },
+      { "action": "load_sample" },
+      { "action": "approve_all" },
+      { "action": "review" }
+    ]
+  },
+  {
+    "flow_id": "demo03",
+    "kind": "demo",
+    "name": "03 切换框架：同一资料包复用到 EU MDR",
+    "expected": "框架切换后，要求库过滤不同检查点；输出矩阵随框架变化。",
+    "steps": [
+      { "action": "set_package", "package_id": "pkg_catheter_demo" },
+      { "action": "set_mode", "mode": "strict" },
+      { "action": "load_sample" },
+      { "action": "approve_all" },
+      { "action": "set_framework", "framework_id": "eu_mdr_demo" },
+      { "action": "review" }
+    ]
+  },
+  {
+    "flow_id": "demo04",
+    "kind": "demo",
+    "name": "04 辅助模式：允许建议但标注不确定",
+    "expected": "辅助模式下，未找到证据的检查点会标注“不确定”，并给出补证建议。",
+    "steps": [
+      { "action": "set_framework", "framework_id": "fda_demo" },
+      { "action": "set_package", "package_id": "pkg_catheter_demo" },
+      { "action": "set_mode", "mode": "assistive" },
+      { "action": "load_sample" },
+      { "action": "review" }
+    ]
+  },
+  {
+    "flow_id": "demo05",
+    "kind": "demo",
+    "name": "05 拉取最新版→待批准预审→批准后再审",
+    "expected": "先拉取最新版形成“待批准版本”，用待批准版本做预审（辅助模式）；批准后用已批准版本正式审阅。",
+    "steps": [
+      { "action": "set_framework", "framework_id": "fda_demo" },
+      { "action": "set_package", "package_id": "pkg_infusion_pump_demo" },
+      { "action": "set_mode", "mode": "strict" },
+      { "action": "load_sample" },
+      { "action": "approve_all" },
+      { "action": "review" },
+      { "action": "sync_latest" },
+      { "action": "set_req_mode", "mode": "staged" },
+      { "action": "set_mode", "mode": "assistive" },
+      { "action": "review" },
+      { "action": "set_role", "role": "qa_manager" },
+      { "action": "approve_req" },
+      { "action": "set_req_mode", "mode": "approved" },
+      { "action": "review" }
+    ]
+  },
+  {
+    "flow_id": "demo06",
+    "kind": "demo",
+    "name": "06 角色控制：工程师不可签发",
+    "expected": "engineer 角色无法签发审阅结果。",
+    "steps": [
+      { "action": "set_framework", "framework_id": "iso13485_demo" },
+      { "action": "set_package", "package_id": "pkg_infusion_pump_demo" },
+      { "action": "set_role", "role": "engineer" },
+      { "action": "set_mode", "mode": "strict" },
+      { "action": "load_sample" },
+      { "action": "approve_all" },
+      { "action": "review" },
+      { "action": "sign" }
+    ]
+  },
+  {
+    "flow_id": "demo07",
+    "kind": "demo",
+    "name": "07 质量经理签发 → 导出审阅包",
+    "expected": "qa_manager 可签发，并导出包含审计链哈希与完整内容的审阅包。",
+    "steps": [
+      { "action": "set_framework", "framework_id": "iso13485_demo" },
+      { "action": "set_package", "package_id": "pkg_infusion_pump_demo" },
+      { "action": "set_role", "role": "qa_manager" },
+      { "action": "set_mode", "mode": "strict" },
+      { "action": "load_sample" },
+      { "action": "approve_all" },
+      { "action": "review" },
+      { "action": "sign" },
+      { "action": "export" }
+    ]
+  },
+  {
+    "flow_id": "demo08",
+    "kind": "demo",
+    "name": "08 证据回链：打开关键证据片段",
+    "expected": "矩阵/证据区点击证据按钮，弹窗展示片段与锚点提示，并写入审计日志。",
+    "steps": [
+      { "action": "set_framework", "framework_id": "iso13485_demo" },
+      { "action": "set_package", "package_id": "pkg_catheter_demo" },
+      { "action": "set_mode", "mode": "strict" },
+      { "action": "load_sample" },
+      { "action": "approve_all" },
+      { "action": "review" },
+      { "action": "open_evidence", "doc_id": "DOC-IFU-002" }
+    ]
+  },
+  {
+    "flow_id": "demo09",
+    "kind": "demo",
+    "name": "09 租户映射：命名差异也能审",
+    "expected": "切换到另一个租户后使用不同doc_type命名的资料包，审阅仍可通过映射匹配证据类型并输出矩阵/GAP。",
+    "steps": [
+      { "action": "set_tenant", "tenant_id": "other_deviceco_demo" },
+      { "action": "set_framework", "framework_id": "fda_demo" },
+      { "action": "set_mode", "mode": "strict" },
+      { "action": "set_package", "package_id": "pkg_infusion_pump_other_demo" },
+      { "action": "load_sample" },
+      { "action": "approve_all" },
+      { "action": "sync_latest" },
+      { "action": "review" }
+    ]
+  },
+  {
+    "flow_id": "demo10",
+    "kind": "demo",
+    "name": "10 三框架对照：NMPA / FDA / EU MDR",
+    "expected": "同一资料包在不同框架下，检查点集合不同；输出可用于对外申报策略评估。",
+    "steps": [
+      { "action": "set_package", "package_id": "pkg_infusion_pump_demo" },
+      { "action": "set_mode", "mode": "strict" },
+      { "action": "load_sample" },
+      { "action": "approve_all" },
+      { "action": "set_framework", "framework_id": "nmpa_demo" },
+      { "action": "review" },
+      { "action": "set_framework", "framework_id": "fda_demo" },
+      { "action": "review" },
+      { "action": "set_framework", "framework_id": "eu_mdr_demo" },
+      { "action": "review" }
+    ]
+  },
+  {
+    "flow_id": "ops11",
+    "kind": "common",
+    "name": "11 常用：新增/更新 IFU 后快速复审",
+    "expected": "模拟 IFU 版本更新后触发复审，输出新的 GAP 与证据回链。",
+    "steps": [
+      { "action": "set_framework", "framework_id": "eu_mdr_demo" },
+      { "action": "set_package", "package_id": "pkg_catheter_demo" },
+      { "action": "set_mode", "mode": "strict" },
+      { "action": "load_sample" },
+      { "action": "approve_all" },
+      { "action": "mutate", "op": "bump_doc_version", "doc_id": "DOC-IFU-002", "new_version": "A.1" },
+      { "action": "review" }
+    ]
+  },
+  {
+    "flow_id": "ops12",
+    "kind": "common",
+    "name": "12 常用：风险文件更新后检查一致性",
+    "expected": "模拟风险文件更新但未同步到 IFU/概述，检查点会提示不一致风险（通过 GAP/建议体现）。",
+    "steps": [
+      { "action": "set_framework", "framework_id": "iso13485_demo" },
+      { "action": "set_package", "package_id": "pkg_catheter_demo" },
+      { "action": "set_mode", "mode": "assistive" },
+      { "action": "load_sample" },
+      { "action": "approve_all" },
+      { "action": "mutate", "op": "append_excerpt", "doc_id": "DOC-RM-003", "text": "\\n（演示）新增：把“长期植入”纳入适用范围。" },
+      { "action": "review" }
+    ]
+  },
+  {
+    "flow_id": "ops13",
+    "kind": "common",
+    "name": "13 常用：缺少标签证据 → 生成补证行动项",
+    "expected": "缺少 labeling 证据时，相关检查点会进入 GAP 清单并给出补证建议。",
+    "steps": [
+      { "action": "set_framework", "framework_id": "fda_demo" },
+      { "action": "set_package", "package_id": "pkg_catheter_demo" },
+      { "action": "set_mode", "mode": "strict" },
+      { "action": "load_sample" },
+      { "action": "approve_all" },
+      { "action": "review" }
+    ]
+  },
+  {
+    "flow_id": "ops14",
+    "kind": "common",
+    "name": "14 常用：软件版本更新 → 对照验证范围",
+    "expected": "同步到最新要求库后，软件检查点出现；如缺证据将进入 GAP。",
+    "steps": [
+      { "action": "set_framework", "framework_id": "fda_demo" },
+      { "action": "set_package", "package_id": "pkg_infusion_pump_demo" },
+      { "action": "set_mode", "mode": "strict" },
+      { "action": "load_sample" },
+      { "action": "approve_all" },
+      { "action": "sync_latest" },
+      { "action": "review" }
+    ]
+  },
+  {
+    "flow_id": "ops15",
+    "kind": "common",
+    "name": "15 常用：证据未受控（draft） → 严格模式阻断结论",
+    "expected": "严格模式下 draft 证据不纳入结论，矩阵将显示“缺失”。",
+    "steps": [
+      { "action": "set_framework", "framework_id": "iso13485_demo" },
+      { "action": "set_package", "package_id": "pkg_infusion_pump_demo" },
+      { "action": "set_mode", "mode": "strict" },
+      { "action": "load_sample" },
+      { "action": "review" }
+    ]
+  },
+  {
+    "flow_id": "ops16",
+    "kind": "common",
+    "name": "16 常用：补齐标签证据后复审",
+    "expected": "模拟补齐/批准标签证据后复审，相关检查点从 GAP 中移除或转为覆盖。",
+    "steps": [
+      { "action": "set_framework", "framework_id": "fda_demo" },
+      { "action": "set_package", "package_id": "pkg_infusion_pump_demo" },
+      { "action": "set_mode", "mode": "strict" },
+      { "action": "load_sample" },
+      { "action": "approve_all" },
+      { "action": "review" }
+    ]
+  },
+  {
+    "flow_id": "ops17",
+    "kind": "common",
+    "name": "17 常用：审阅前快速自查（辅助模式）",
+    "expected": "辅助模式适用于“早期草稿”，快速发现可能的缺证据点与补证方向。",
+    "steps": [
+      { "action": "set_framework", "framework_id": "eu_mdr_demo" },
+      { "action": "set_package", "package_id": "pkg_infusion_pump_demo" },
+      { "action": "set_mode", "mode": "assistive" },
+      { "action": "load_sample" },
+      { "action": "review" }
+    ]
+  },
+  {
+    "flow_id": "ops18",
+    "kind": "common",
+    "name": "18 常用：法规经理签发前复核 → QA 签发",
+    "expected": "先由 RA 生成草稿，再切换 QA 复核签发，体现跨部门协作流程。",
+    "steps": [
+      { "action": "set_framework", "framework_id": "iso13485_demo" },
+      { "action": "set_package", "package_id": "pkg_infusion_pump_demo" },
+      { "action": "set_mode", "mode": "strict" },
+      { "action": "set_role", "role": "ra_manager" },
+      { "action": "load_sample" },
+      { "action": "approve_all" },
+      { "action": "review" },
+      { "action": "set_role", "role": "qa_manager" },
+      { "action": "sign" }
+    ]
+  },
+  {
+    "flow_id": "ops19",
+    "kind": "common",
+    "name": "19 常用：查看单个检查点详情（要求+证据）",
+    "expected": "打开检查点详情，查看其检查项与证据类型需求；再打开证据片段回链。",
+    "steps": [
+      { "action": "set_framework", "framework_id": "fda_demo" },
+      { "action": "set_package", "package_id": "pkg_infusion_pump_demo" },
+      { "action": "set_mode", "mode": "strict" },
+      { "action": "load_sample" },
+      { "action": "approve_all" },
+      { "action": "sync_latest" },
+      { "action": "review" },
+      { "action": "open_requirement", "checkpoint_id": "CHK-006" },
+      { "action": "open_evidence", "doc_id": "PUMP-SW-006" }
+    ]
+  },
+  {
+    "flow_id": "ops20",
+    "kind": "common",
+    "name": "20 常用：稽核准备 → 签发并导出审阅包",
+    "expected": "签发后导出审阅包，用于稽核留存（含审计链哈希与完整矩阵/GAP）。",
+    "steps": [
+      { "action": "set_framework", "framework_id": "eu_mdr_demo" },
+      { "action": "set_package", "package_id": "pkg_infusion_pump_demo" },
+      { "action": "set_role", "role": "qa_manager" },
+      { "action": "set_mode", "mode": "strict" },
+      { "action": "load_sample" },
+      { "action": "approve_all" },
+      { "action": "review" },
+      { "action": "sign" },
+      { "action": "export" }
+    ]
+  }
+]

@@ -1,0 +1,5 @@
+﻿source_type,provider,status,fetched_count,ingest_success_count,ingest_failed_count,duplicate_count,limit_per_source,time_window,latency_ms,last_cursor,last_published_at
+paper,arxiv,success,40,40,0,0,40,24m,0,40,2026-02-16
+patent,google_news_patent,success,35,35,0,0,35,24m,0,35,2026-02-16
+competitor,google_news_competitor,success,25,25,0,0,25,24m,0,25,2026-02-16
+peer,google_news_peer,success,20,20,0,0,20,24m,0,20,2026-02-16

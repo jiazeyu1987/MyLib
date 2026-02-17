@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Tenant Mapping v1",
+  "type": "object",
+  "required": ["version", "tenant", "field_mapping", "term_mapping", "role_mapping", "impact_templates"],
+  "properties": {
+    "version": { "type": "string", "const": "v1" },
+    "tenant": {
+      "type": "object",
+      "required": ["company_id", "name"],
+      "properties": {
+        "company_id": { "type": "string" },
+        "name": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "field_mapping": {
+      "type": "object",
+      "description": "Map customer change-form fields to common Change fields.",
+      "additionalProperties": { "type": "string" }
+    },
+    "term_mapping": {
+      "type": "object",
+      "description": "Map customer terms to common enums.",
+      "properties": {
+        "doc_type": { "type": "object", "additionalProperties": { "type": "string" } },
+        "process_type": { "type": "object", "additionalProperties": { "type": "string" } },
+        "change_type": { "type": "object", "additionalProperties": { "type": "string" } }
+      },
+      "additionalProperties": false
+    },
+    "role_mapping": {
+      "type": "object",
+      "description": "Map customer roles/groups to common roles used in owner_suggestion and approval_gate.",
+      "additionalProperties": { "type": "string" }
+    },
+    "impact_templates": {
+      "type": "array",
+      "description": "Impact rule templates that can be enabled per tenant.",
+      "items": {
+        "type": "object",
+        "required": ["template_id", "name", "enabled", "rules"],
+        "properties": {
+          "template_id": { "type": "string" },
+          "name": { "type": "string" },
+          "enabled": { "type": "boolean" },
+          "rules": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["when", "then"],
+              "properties": {
+                "when": {
+                  "type": "object",
+                  "description": "Match conditions from Change and metadata.",
+                  "additionalProperties": true
+                },
+                "then": {
+                  "type": "object",
+                  "description": "Impact actions to suggest (doc types, processes, approvals).",
+                  "properties": {
+                    "impact_doc_types": { "type": "array", "items": { "type": "string" } },
+                    "impact_categories": { "type": "array", "items": { "type": "string" } },
+                    "owner_suggestion": { "type": "string" },
+                    "training_required": { "type": "boolean" },
+                    "approval_gates": { "type": "array", "items": { "type": "string" } },
+                    "evidence_requirements": {
+                      "type": "object",
+                      "description": "Evidence gates for 'no evidence, no conclusion' and strict-mode behavior.",
+                      "properties": {
+                        "min_evidence_types": { "type": "array", "items": { "type": "string" } },
+                        "min_effective_evidence_count": { "type": "integer", "minimum": 0 },
+                        "require_effective": { "type": "boolean" },
+                        "allow_obsolete": { "type": "boolean" },
+                        "require_anchor": { "type": "boolean" }
+                      },
+                      "additionalProperties": true
+                    }
+                  },
+                  "additionalProperties": true
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

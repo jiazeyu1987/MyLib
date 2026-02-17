@@ -1,0 +1,244 @@
+{
+  "run_id": "case-20260217_120140",
+  "database": "D:\\ProjectPackage\\MyLib\\demo_research\\backend\\data\\case-20260217_120140.db",
+  "counts": {
+    "paper": 80,
+    "patent": 65,
+    "competitor": 63,
+    "peer": 57
+  },
+  "samples": {
+    "paper": [
+      {
+        "source_id": "PAPER-EXT-000001",
+        "title": "paper external signal 1",
+        "published_at": "2026-02-16 00:00:00.000000",
+        "confidence": 0.71,
+        "url_or_ref": "https://external.mock/paper/1"
+      },
+      {
+        "source_id": "PAPER-EXT-000002",
+        "title": "paper external signal 2",
+        "published_at": "2026-02-15 00:00:00.000000",
+        "confidence": 0.72,
+        "url_or_ref": "https://external.mock/paper/2"
+      },
+      {
+        "source_id": "PAPER-EXT-000003",
+        "title": "paper external signal 3",
+        "published_at": "2026-02-14 00:00:00.000000",
+        "confidence": 0.73,
+        "url_or_ref": "https://external.mock/paper/3"
+      },
+      {
+        "source_id": "PAPER-EXT-000004",
+        "title": "paper external signal 4",
+        "published_at": "2026-02-13 00:00:00.000000",
+        "confidence": 0.74,
+        "url_or_ref": "https://external.mock/paper/4"
+      },
+      {
+        "source_id": "PAPER-EXT-000005",
+        "title": "paper external signal 5",
+        "published_at": "2026-02-12 00:00:00.000000",
+        "confidence": 0.75,
+        "url_or_ref": "https://external.mock/paper/5"
+      },
+      {
+        "source_id": "PAPER-EXT-000006",
+        "title": "paper external signal 6",
+        "published_at": "2026-02-11 00:00:00.000000",
+        "confidence": 0.76,
+        "url_or_ref": "https://external.mock/paper/6"
+      },
+      {
+        "source_id": "PAPER-EXT-000007",
+        "title": "paper external signal 7",
+        "published_at": "2026-02-10 00:00:00.000000",
+        "confidence": 0.77,
+        "url_or_ref": "https://external.mock/paper/7"
+      },
+      {
+        "source_id": "PAPER-EXT-000008",
+        "title": "paper external signal 8",
+        "published_at": "2026-02-09 00:00:00.000000",
+        "confidence": 0.78,
+        "url_or_ref": "https://external.mock/paper/8"
+      }
+    ],
+    "patent": [
+      {
+        "source_id": "PATENT-EXT-000001",
+        "title": "patent external signal 1",
+        "published_at": "2026-02-16 00:00:00.000000",
+        "confidence": 0.71,
+        "url_or_ref": "https://external.mock/patent/1"
+      },
+      {
+        "source_id": "PATENT-EXT-000002",
+        "title": "patent external signal 2",
+        "published_at": "2026-02-15 00:00:00.000000",
+        "confidence": 0.72,
+        "url_or_ref": "https://external.mock/patent/2"
+      },
+      {
+        "source_id": "PATENT-EXT-000003",
+        "title": "patent external signal 3",
+        "published_at": "2026-02-14 00:00:00.000000",
+        "confidence": 0.73,
+        "url_or_ref": "https://external.mock/patent/3"
+      },
+      {
+        "source_id": "PATENT-EXT-000004",
+        "title": "patent external signal 4",
+        "published_at": "2026-02-13 00:00:00.000000",
+        "confidence": 0.74,
+        "url_or_ref": "https://external.mock/patent/4"
+      },
+      {
+        "source_id": "PATENT-EXT-000005",
+        "title": "patent external signal 5",
+        "published_at": "2026-02-12 00:00:00.000000",
+        "confidence": 0.75,
+        "url_or_ref": "https://external.mock/patent/5"
+      },
+      {
+        "source_id": "PATENT-EXT-000006",
+        "title": "patent external signal 6",
+        "published_at": "2026-02-11 00:00:00.000000",
+        "confidence": 0.76,
+        "url_or_ref": "https://external.mock/patent/6"
+      },
+      {
+        "source_id": "PATENT-EXT-000007",
+        "title": "patent external signal 7",
+        "published_at": "2026-02-10 00:00:00.000000",
+        "confidence": 0.77,
+        "url_or_ref": "https://external.mock/patent/7"
+      },
+      {
+        "source_id": "PATENT-EXT-000008",
+        "title": "patent external signal 8",
+        "published_at": "2026-02-09 00:00:00.000000",
+        "confidence": 0.78,
+        "url_or_ref": "https://external.mock/patent/8"
+      }
+    ],
+    "competitor": [
+      {
+        "source_id": "COMP-EXT-000001",
+        "title": "competitor external signal 1",
+        "published_at": "2026-02-16 00:00:00.000000",
+        "confidence": 0.71,
+        "url_or_ref": "https://external.mock/competitor/1"
+      },
+      {
+        "source_id": "COMP-EXT-000002",
+        "title": "competitor external signal 2",
+        "published_at": "2026-02-15 00:00:00.000000",
+        "confidence": 0.72,
+        "url_or_ref": "https://external.mock/competitor/2"
+      },
+      {
+        "source_id": "COMP-EXT-000003",
+        "title": "competitor external signal 3",
+        "published_at": "2026-02-14 00:00:00.000000",
+        "confidence": 0.73,
+        "url_or_ref": "https://external.mock/competitor/3"
+      },
+      {
+        "source_id": "COMP-EXT-000004",
+        "title": "competitor external signal 4",
+        "published_at": "2026-02-13 00:00:00.000000",
+        "confidence": 0.74,
+        "url_or_ref": "https://external.mock/competitor/4"
+      },
+      {
+        "source_id": "COMP-EXT-000005",
+        "title": "competitor external signal 5",
+        "published_at": "2026-02-12 00:00:00.000000",
+        "confidence": 0.75,
+        "url_or_ref": "https://external.mock/competitor/5"
+      },
+      {
+        "source_id": "COMP-EXT-000006",
+        "title": "competitor external signal 6",
+        "published_at": "2026-02-11 00:00:00.000000",
+        "confidence": 0.76,
+        "url_or_ref": "https://external.mock/competitor/6"
+      },
+      {
+        "source_id": "COMP-EXT-000007",
+        "title": "competitor external signal 7",
+        "published_at": "2026-02-10 00:00:00.000000",
+        "confidence": 0.77,
+        "url_or_ref": "https://external.mock/competitor/7"
+      },
+      {
+        "source_id": "COMP-EXT-000008",
+        "title": "competitor external signal 8",
+        "published_at": "2026-02-09 00:00:00.000000",
+        "confidence": 0.78,
+        "url_or_ref": "https://external.mock/competitor/8"
+      }
+    ],
+    "peer": [
+      {
+        "source_id": "PEER-EXT-000001",
+        "title": "peer external signal 1",
+        "published_at": "2026-02-16 00:00:00.000000",
+        "confidence": 0.71,
+        "url_or_ref": "https://external.mock/peer/1"
+      },
+      {
+        "source_id": "PEER-EXT-000002",
+        "title": "peer external signal 2",
+        "published_at": "2026-02-15 00:00:00.000000",
+        "confidence": 0.72,
+        "url_or_ref": "https://external.mock/peer/2"
+      },
+      {
+        "source_id": "PEER-EXT-000003",
+        "title": "peer external signal 3",
+        "published_at": "2026-02-14 00:00:00.000000",
+        "confidence": 0.73,
+        "url_or_ref": "https://external.mock/peer/3"
+      },
+      {
+        "source_id": "PEER-EXT-000004",
+        "title": "peer external signal 4",
+        "published_at": "2026-02-13 00:00:00.000000",
+        "confidence": 0.74,
+        "url_or_ref": "https://external.mock/peer/4"
+      },
+      {
+        "source_id": "PEER-EXT-000005",
+        "title": "peer external signal 5",
+        "published_at": "2026-02-12 00:00:00.000000",
+        "confidence": 0.75,
+        "url_or_ref": "https://external.mock/peer/5"
+      },
+      {
+        "source_id": "PEER-EXT-000006",
+        "title": "peer external signal 6",
+        "published_at": "2026-02-11 00:00:00.000000",
+        "confidence": 0.76,
+        "url_or_ref": "https://external.mock/peer/6"
+      },
+      {
+        "source_id": "PEER-EXT-000007",
+        "title": "peer external signal 7",
+        "published_at": "2026-02-10 00:00:00.000000",
+        "confidence": 0.77,
+        "url_or_ref": "https://external.mock/peer/7"
+      },
+      {
+        "source_id": "PEER-EXT-000008",
+        "title": "peer external signal 8",
+        "published_at": "2026-02-09 00:00:00.000000",
+        "confidence": 0.78,
+        "url_or_ref": "https://external.mock/peer/8"
+      }
+    ]
+  }
+}

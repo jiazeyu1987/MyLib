@@ -1,0 +1,111 @@
+name: external-ingest-hourly
+
+on:
+  schedule:
+    - cron: "15 * * * *"
+  workflow_dispatch:
+    inputs:
+      sources:
+        description: "Comma-separated source types"
+        required: false
+        default: "paper,patent,competitor,peer,supply_chain,standard,market"
+        type: string
+      time_window:
+        description: "Data time window"
+        required: false
+        default: "24m"
+        type: string
+      limit_per_source:
+        description: "Per-source limit override (for audit only)"
+        required: false
+        default: "policy_default"
+        type: string
+      max_items_per_run:
+        description: "Run budget override (for audit only)"
+        required: false
+        default: "policy_default"
+        type: string
+      connector_mode:
+        description: "Connector mode: mock / hybrid / live"
+        required: false
+        default: "hybrid"
+        type: string
+
+jobs:
+  external-ingest:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install backend dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r backend/requirements.txt
+
+      - name: Resolve inputs
+        id: input_vars
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "sources=${{ github.event.inputs.sources }}" >> "$GITHUB_OUTPUT"
+            echo "time_window=${{ github.event.inputs.time_window }}" >> "$GITHUB_OUTPUT"
+            echo "limit_per_source=${{ github.event.inputs.limit_per_source }}" >> "$GITHUB_OUTPUT"
+            echo "max_items_per_run=${{ github.event.inputs.max_items_per_run }}" >> "$GITHUB_OUTPUT"
+            echo "connector_mode=${{ github.event.inputs.connector_mode }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "sources=paper,patent,competitor,peer,supply_chain,standard,market" >> "$GITHUB_OUTPUT"
+            echo "time_window=24m" >> "$GITHUB_OUTPUT"
+            echo "limit_per_source=policy_default" >> "$GITHUB_OUTPUT"
+            echo "max_items_per_run=policy_default" >> "$GITHUB_OUTPUT"
+            echo "connector_mode=${EXTERNAL_CONNECTOR_MODE:-hybrid}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Run external ingest
+        working-directory: backend
+        run: |
+          python scripts/run_external_ingest.py \
+            --sources "${{ steps.input_vars.outputs.sources }}" \
+            --time-window "${{ steps.input_vars.outputs.time_window }}" \
+            --trigger-source "ci-schedule" \
+            --connector-mode "${{ steps.input_vars.outputs.connector_mode }}" \
+            --via-queue \
+            --output "data/reports/external_ingest_${GITHUB_RUN_ID}.json"
+
+      - name: Export external ingest summary
+        working-directory: backend
+        run: |
+          python - <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+          sys.path.insert(0, str(Path.cwd()))
+          from app import create_app
+          from app.services.external_ingest_service import get_external_ingest_summary
+          app = create_app()
+          with app.app_context():
+              summary = get_external_ingest_summary(window_days=7)
+          out = {
+              "window_days": 7,
+              "summary": summary,
+              "limit_per_source": "${{ steps.input_vars.outputs.limit_per_source }}",
+              "max_items_per_run": "${{ steps.input_vars.outputs.max_items_per_run }}",
+              "connector_mode": "${{ steps.input_vars.outputs.connector_mode }}"
+          }
+          p = Path("data/reports/external_ingest_summary_${GITHUB_RUN_ID}.json")
+          p.parent.mkdir(parents=True, exist_ok=True)
+          p.write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          print(json.dumps(out, ensure_ascii=False))
+          PY
+
+      - name: Upload external ingest artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: external-ingest-hourly-${{ github.run_id }}
+          path: backend/data/reports/external_ingest*.json
+          if-no-files-found: error

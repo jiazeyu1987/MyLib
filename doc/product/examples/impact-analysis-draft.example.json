@@ -1,0 +1,37 @@
+{
+  "version": "v1",
+  "change_id": "CHG-2026-0012",
+  "generated_at": "2026-02-11T10:00:00Z",
+  "status": "draft",
+  "summary": {
+    "risk_level": "medium",
+    "impact_counts": { "Documents": 3, "Verification/Validation": 2, "Training": 1 }
+  },
+  "impacts": [
+    {
+      "category": "Documents",
+      "item": "WI-Assembly-001",
+      "rationale": "Change involves assembly torque parameter; update work instruction and inspection points.",
+      "confidence": "high",
+      "evidence": [
+        { "doc_id": "WI-Assembly-001", "version": "v5.2", "status": "effective", "anchor": "3.2/Torque" },
+        { "doc_id": "SOP-DocControl-002", "version": "v3.0", "status": "effective", "anchor": "4.1/Controlled update" }
+      ],
+      "owner_suggestion": "QA_DOC_CONTROL",
+      "approval_gate": ["QA_REVIEW", "ENG_REVIEW"]
+    },
+    {
+      "category": "Verification/Validation",
+      "item": "Process Re-Validation",
+      "rationale": "Critical process parameter changed; evaluate impact to existing validation conclusion.",
+      "confidence": "medium",
+      "evidence": [{ "doc_id": "SOP-ProcessVal-010", "version": "v2.1", "status": "effective", "anchor": "5.3/Re-validation triggers" }],
+      "owner_suggestion": "ENG_VALIDATION",
+      "approval_gate": ["QA_REVIEW"]
+    }
+  ],
+  "needs_more_info": [
+    { "field": "affected_products", "why": "Missing product/project scope; cannot determine training and RA scope." }
+  ]
+}
+

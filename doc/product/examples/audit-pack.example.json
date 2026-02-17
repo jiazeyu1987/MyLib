@@ -1,0 +1,53 @@
+{
+  "version": "v1",
+  "integrity_sha256": "sha256:placeholder",
+  "pack": {
+    "exported_at": "2026-02-11T10:30:00Z",
+    "export_policy": { "content_mode": "metadata", "note": "Example audit pack for QA review." },
+    "tenant": { "tenant_id": "int-medical-demo", "name": "Demo Medical Device Co." },
+    "subject": {
+      "subject_type": "change_impact",
+      "change_id": "CHG-2026-0012",
+      "requirement_bank": { "id": "reqbank-demo", "version": "2026.02" }
+    },
+    "result": {
+      "version": "v1",
+      "change_id": "CHG-2026-0012",
+      "generated_at": "2026-02-11T10:00:00Z",
+      "status": "draft",
+      "impacts": [
+        {
+          "category": "Documents",
+          "item": "WI-Assembly-001",
+          "rationale": "Update work instruction due to torque parameter change.",
+          "confidence": "high",
+          "evidence": [{ "doc_id": "WI-Assembly-001", "version": "v5.2", "status": "effective", "anchor": "3.2/Torque" }]
+        }
+      ]
+    },
+    "action_items": [
+      { "id": "AI-001", "title": "Update WI-Assembly-001", "owner_role": "QA_DOC_CONTROL", "status": "open" }
+    ],
+    "audit": [
+      {
+        "ts": "2026-02-11T10:00:05Z",
+        "event": "draft_generated",
+        "actor": "qa_engineer",
+        "payload": { "change_id": "CHG-2026-0012", "ruleset_version": "v1.base" },
+        "chain_prev": null,
+        "chain_hash": "hash:placeholder"
+      },
+      {
+        "ts": "2026-02-11T10:05:00Z",
+        "event": "exported",
+        "actor": "qa_engineer",
+        "payload": { "pack_type": "audit_pack" },
+        "chain_prev": "hash:placeholder",
+        "chain_hash": "hash:placeholder2"
+      }
+    ],
+    "audit_chain_last_hash": "hash:placeholder2",
+    "build_meta": { "demo": true, "model": "local-llm", "prompt_version": "v1" }
+  }
+}
+

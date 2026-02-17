@@ -1,0 +1,52 @@
+name: baseline-freeze-monthly
+
+on:
+  schedule:
+    - cron: "0 3 1 * *"
+  workflow_dispatch:
+    inputs:
+      approved_by:
+        description: "Comma-separated owners (example: pm,de)"
+        required: false
+        default: "pm,de"
+        type: string
+
+jobs:
+  freeze-baseline:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install backend dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r backend/requirements.txt
+
+      - name: Freeze baseline snapshot
+        working-directory: backend
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            APPROVED_BY="${{ github.event.inputs.approved_by }}"
+          else
+            APPROVED_BY="pm,de"
+          fi
+          python scripts/freeze_baseline.py \
+            --snapshot-id "baseline-${GITHUB_RUN_ID}" \
+            --name "monthly-baseline" \
+            --approved-by "${APPROVED_BY}" \
+            --window-days 90 \
+            --output "data/reports/baseline_${GITHUB_RUN_ID}.json"
+
+      - name: Upload baseline artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: baseline-freeze-${{ github.run_id }}
+          path: backend/data/reports/baseline_*.json
+          if-no-files-found: error

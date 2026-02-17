@@ -1,0 +1,13 @@
+[
+  {
+    "company_id": "int-medical-demo",
+    "name": "瑛泰（示例租户）",
+    "mapping_path": "./data/tenant-mapping.int.json"
+  },
+  {
+    "company_id": "other-med-demo",
+    "name": "其他器械公司（示例租户）",
+    "mapping_path": "./data/tenant-mapping.other.json"
+  }
+]
+
