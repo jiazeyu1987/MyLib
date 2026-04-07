@@ -1,3 +1,0 @@
-kpi_id,value,sample_size,unit,notes
-K1,5.8,16,,task system cycle from task_create to proposal_submit
-K2,1.9,14,,task system cycle from material_ready to first_draft

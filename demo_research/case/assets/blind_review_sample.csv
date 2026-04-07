@@ -1,7 +1,0 @@
-proposal_id,reviewer_id,blind_score,decision,comment,review_date
-P-R1,E-001,8.6,approve,Evidence chain complete and actionable,2026-02-10
-P-R2,E-002,8.1,approve,Strong manufacturability rationale,2026-02-10
-P-R3,E-003,7.2,hold,Need additional cost sensitivity test,2026-02-11
-P-R4,E-004,8.4,approve,Patent risk coverage is sufficient,2026-02-11
-P-R5,E-005,7.8,hold,Timeline assumptions need more proof,2026-02-12
-P-R6,E-006,8.7,approve,Route comparison is clear and traceable,2026-02-12
