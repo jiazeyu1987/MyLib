@@ -1,0 +1,383 @@
+{
+  "generated_at": "2026-04-07T22:50:25",
+  "source_root": "D:\\ProjectPackage\\RagInt",
+  "dest_root": "D:\\ProjectPackage\\MyLib\\RagIntTTS",
+  "selection_method": "explicit TTS file list plus required local dependency files and matching tests",
+  "files": [
+    {
+      "source_rel_path": "backend/__init__.py",
+      "dest_rel_path": "backend/__init__.py",
+      "category": "backend_code",
+      "sha256": "8973ae9b6afc9f80a8bc89e1067f5f97c34a02eb30d00bfe5b9ed690f41882fd",
+      "size_bytes": 331
+    },
+    {
+      "source_rel_path": "backend/api/__init__.py",
+      "dest_rel_path": "backend/api/__init__.py",
+      "category": "backend_code",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "size_bytes": 1
+    },
+    {
+      "source_rel_path": "backend/api/ragflow_config_cache.py",
+      "dest_rel_path": "backend/api/ragflow_config_cache.py",
+      "category": "backend_code",
+      "sha256": "44e76135a20fd552f4974424848ffdfedc1f14147289542e910fa3b718220f5f",
+      "size_bytes": 1412
+    },
+    {
+      "source_rel_path": "backend/api/request_context.py",
+      "dest_rel_path": "backend/api/request_context.py",
+      "category": "backend_code",
+      "sha256": "bf9c74504b9621dbda1ecc0d7d63c468678378e8277280648ec6e2100b35372a",
+      "size_bytes": 1874
+    },
+    {
+      "source_rel_path": "backend/api/request_validators.py",
+      "dest_rel_path": "backend/api/request_validators.py",
+      "category": "backend_code",
+      "sha256": "48a9955baf04f840de2cd9bce7505d900279cad31a80c6eb942047ed62e195ac",
+      "size_bytes": 558
+    },
+    {
+      "source_rel_path": "backend/api/tts.py",
+      "dest_rel_path": "backend/api/tts.py",
+      "category": "backend_code",
+      "sha256": "08d5a148359d50857487bd5252964c013491f40a4f6f796689d6560f877e85d3",
+      "size_bytes": 7048
+    },
+    {
+      "source_rel_path": "backend/api/tts_nonstream.py",
+      "dest_rel_path": "backend/api/tts_nonstream.py",
+      "category": "backend_code",
+      "sha256": "3555b225962ab77cb7e17cc88d8c3278b530785747dc83b3980c25fa989c1a25",
+      "size_bytes": 2862
+    },
+    {
+      "source_rel_path": "backend/api/tts_recording.py",
+      "dest_rel_path": "backend/api/tts_recording.py",
+      "category": "backend_code",
+      "sha256": "894010a826cf9f42078660f193c91caa8c2ecb76174b9bf3287cac091e7678e2",
+      "size_bytes": 3353
+    },
+    {
+      "source_rel_path": "backend/api/tts_stream_request.py",
+      "dest_rel_path": "backend/api/tts_stream_request.py",
+      "category": "backend_code",
+      "sha256": "1c702fbc27f560c90240e3bfc812728b91dcad2c984196ec96f9a7d229822d27",
+      "size_bytes": 1945
+    },
+    {
+      "source_rel_path": "backend/api/tts_streaming.py",
+      "dest_rel_path": "backend/api/tts_streaming.py",
+      "category": "backend_code",
+      "sha256": "1e6e3d99640843ad4d9d34702d148f5c68ae4c3e050429babde29c91d40fa76c",
+      "size_bytes": 11443
+    },
+    {
+      "source_rel_path": "backend/config/__init__.py",
+      "dest_rel_path": "backend/config/__init__.py",
+      "category": "backend_code",
+      "sha256": "08e2663def6cda68fff6817c02475db4d095109bc3148e0da10c7ce1c734744c",
+      "size_bytes": 341
+    },
+    {
+      "source_rel_path": "backend/config/env.py",
+      "dest_rel_path": "backend/config/env.py",
+      "category": "backend_code",
+      "sha256": "d6cb6338bf098ef53cdd7d0193401851a5661f8307be139becda7766117870f5",
+      "size_bytes": 1118
+    },
+    {
+      "source_rel_path": "backend/config/ragflow_app_config.py",
+      "dest_rel_path": "backend/config/ragflow_app_config.py",
+      "category": "backend_code",
+      "sha256": "0def495ed302f6da05724d2ff50815cc5c974320839968e17119989a86c47304",
+      "size_bytes": 6202
+    },
+    {
+      "source_rel_path": "backend/config/tts_resolver.py",
+      "dest_rel_path": "backend/config/tts_resolver.py",
+      "category": "backend_code",
+      "sha256": "30e312f805663f168294ed977d210a358e7c2253c63e69dfda5f40722320afbd",
+      "size_bytes": 6223
+    },
+    {
+      "source_rel_path": "backend/services/__init__.py",
+      "dest_rel_path": "backend/services/__init__.py",
+      "category": "backend_code",
+      "sha256": "8ccd10ff6ae2d5c6fc2d18a20b1fa7512aab957b91c1fe5aebc791196b8f16ef",
+      "size_bytes": 52
+    },
+    {
+      "source_rel_path": "backend/services/config_utils.py",
+      "dest_rel_path": "backend/services/config_utils.py",
+      "category": "backend_code",
+      "sha256": "674713706f97fdd6aa2326f0b410e2b5d823fdfe54dd5301bfd6896a928b615d",
+      "size_bytes": 253
+    },
+    {
+      "source_rel_path": "backend/services/edge_tts_service.py",
+      "dest_rel_path": "backend/services/edge_tts_service.py",
+      "category": "backend_code",
+      "sha256": "948f25995699f675e31d09a573c84d94ab45fb7ae8451c954156207efcd46f73",
+      "size_bytes": 3917
+    },
+    {
+      "source_rel_path": "backend/services/sapi_tts.py",
+      "dest_rel_path": "backend/services/sapi_tts.py",
+      "category": "backend_code",
+      "sha256": "368eaafd7eb8757be221cd1ffdb52c2d1936bc05546e223be71efb7809ff03f6",
+      "size_bytes": 3211
+    },
+    {
+      "source_rel_path": "backend/services/tts/__init__.py",
+      "dest_rel_path": "backend/services/tts/__init__.py",
+      "category": "backend_code",
+      "sha256": "3c78788ea0fb8b468bf16f215d385ccca713e31b0d6625da9c1c4e1f920e5b92",
+      "size_bytes": 36
+    },
+    {
+      "source_rel_path": "backend/services/tts/registry.py",
+      "dest_rel_path": "backend/services/tts/registry.py",
+      "category": "backend_code",
+      "sha256": "54b45a2530a6527e2ffe289729a81aa98160300adab4879480f58474fad52776",
+      "size_bytes": 6501
+    },
+    {
+      "source_rel_path": "backend/services/tts_service.py",
+      "dest_rel_path": "backend/services/tts_service.py",
+      "category": "backend_code",
+      "sha256": "c58fc8ca577e164e55a61eb2eef18d592f78035a1656db866ff8ecf7094c94ea",
+      "size_bytes": 6149
+    },
+    {
+      "source_rel_path": "backend/services/tts/providers/__init__.py",
+      "dest_rel_path": "backend/services/tts/providers/__init__.py",
+      "category": "backend_code",
+      "sha256": "3c78788ea0fb8b468bf16f215d385ccca713e31b0d6625da9c1c4e1f920e5b92",
+      "size_bytes": 36
+    },
+    {
+      "source_rel_path": "backend/services/tts/providers/bailian.py",
+      "dest_rel_path": "backend/services/tts/providers/bailian.py",
+      "category": "backend_code",
+      "sha256": "a618aebc6ef6b795a7737e6193ee6dede7e4f0ca21e0dae8baf606636ae824cc",
+      "size_bytes": 21776
+    },
+    {
+      "source_rel_path": "backend/services/tts/providers/edge.py",
+      "dest_rel_path": "backend/services/tts/providers/edge.py",
+      "category": "backend_code",
+      "sha256": "fe188d9a57df1e9d6d8a541604a0d4b4c50cbd6f1c19f6feef49bb4e90741155",
+      "size_bytes": 387
+    },
+    {
+      "source_rel_path": "backend/services/tts/providers/local_gpt_sovits.py",
+      "dest_rel_path": "backend/services/tts/providers/local_gpt_sovits.py",
+      "category": "backend_code",
+      "sha256": "47f06e230f5e5246a94bb54edcbaf2890cbfd72af7ee1b5fa6f29e907be18ae4",
+      "size_bytes": 6080
+    },
+    {
+      "source_rel_path": "backend/services/tts/providers/sapi.py",
+      "dest_rel_path": "backend/services/tts/providers/sapi.py",
+      "category": "backend_code",
+      "sha256": "4af72243d5f6087bd9d0fa46ec0c19435c12f14f7304582e985df2e65627f9b1",
+      "size_bytes": 375
+    },
+    {
+      "source_rel_path": "backend/tests/test_tts_api_blueprint_unit.py",
+      "dest_rel_path": "backend/tests/test_tts_api_blueprint_unit.py",
+      "category": "backend_test",
+      "sha256": "d148ea9bac99a31b2b6760afed30cec1b77bb9d9b3bcc422e18476e980774737",
+      "size_bytes": 2963
+    },
+    {
+      "source_rel_path": "backend/tests/test_tts_nonstream.py",
+      "dest_rel_path": "backend/tests/test_tts_nonstream.py",
+      "category": "backend_test",
+      "sha256": "3cd8fa8379e7b709e7b558f0db76f68720471a188b1178a42358dc76ef577bd7",
+      "size_bytes": 3291
+    },
+    {
+      "source_rel_path": "backend/tests/test_tts_recording.py",
+      "dest_rel_path": "backend/tests/test_tts_recording.py",
+      "category": "backend_test",
+      "sha256": "87298063239fc6ff239eb048fe2acfc3b70109d57e50376ddd49ac0850d2a39b",
+      "size_bytes": 1967
+    },
+    {
+      "source_rel_path": "backend/tests/test_tts_registry_fallback.py",
+      "dest_rel_path": "backend/tests/test_tts_registry_fallback.py",
+      "category": "backend_test",
+      "sha256": "ac0f3be05fd0e03f0fdda4866cfaeb00a89136c2d35aab8d5f78597c6da9e3ed",
+      "size_bytes": 3621
+    },
+    {
+      "source_rel_path": "backend/tests/test_tts_resolver.py",
+      "dest_rel_path": "backend/tests/test_tts_resolver.py",
+      "category": "backend_test",
+      "sha256": "b1f71c30d1e8f2d99bef122bb20546b775667aee0379b9b78e5ba4f89f69fd8c",
+      "size_bytes": 2895
+    },
+    {
+      "source_rel_path": "backend/tests/test_tts_speed_override.py",
+      "dest_rel_path": "backend/tests/test_tts_speed_override.py",
+      "category": "backend_test",
+      "sha256": "2ed0d5e87dd2bc3249d1d2bab2fe50df2e01c76d0a02251a146ac755c9be32bf",
+      "size_bytes": 1215
+    },
+    {
+      "source_rel_path": "backend/tests/test_tts_stream_request.py",
+      "dest_rel_path": "backend/tests/test_tts_stream_request.py",
+      "category": "backend_test",
+      "sha256": "5dc322c734555dc211fc9789a5ff2e970a3379975a28546b4a32952cab41fe1b",
+      "size_bytes": 2320
+    },
+    {
+      "source_rel_path": "backend/tests/test_tts_streaming.py",
+      "dest_rel_path": "backend/tests/test_tts_streaming.py",
+      "category": "backend_test",
+      "sha256": "1edc838be96a599b1f4cd939065c0d0f248f3369c168d16ba64cca1ad62ea60f",
+      "size_bytes": 5258
+    },
+    {
+      "source_rel_path": "backend/requirements.txt",
+      "dest_rel_path": "backend/requirements.txt",
+      "category": "metadata",
+      "sha256": "04a7de8660e1264afa152c9c3791a695742f71dc5ad945f6da03a81cdc922c25",
+      "size_bytes": 206
+    },
+    {
+      "source_rel_path": "backend/requirements-dev.txt",
+      "dest_rel_path": "backend/requirements-dev.txt",
+      "category": "metadata",
+      "sha256": "ebd981353e1031ad7da6ed4fb839915c2fde9c5288cdac76a6c24679165bce96",
+      "size_bytes": 15
+    },
+    {
+      "source_rel_path": "fronted/package.json",
+      "dest_rel_path": "fronted/package.json",
+      "category": "metadata",
+      "sha256": "16efff04d4a97c03b3ee8b7174d27122d2f99336fd7d811697f131b3a71c08dc",
+      "size_bytes": 988
+    },
+    {
+      "source_rel_path": "fronted/src/audio/ttsAudio.js",
+      "dest_rel_path": "fronted/src/audio/ttsAudio.js",
+      "category": "frontend_code",
+      "sha256": "014d82ce32e81e427571e139378e310d36eb9a82a0ab8a9376b34f366dd41202",
+      "size_bytes": 28417
+    },
+    {
+      "source_rel_path": "fronted/src/audio/ttsAudio.test.js",
+      "dest_rel_path": "fronted/src/audio/ttsAudio.test.js",
+      "category": "frontend_test",
+      "sha256": "a9db9868ef80cfb458da716295a97706c041abfb472cde0f29be4661ce4f017f",
+      "size_bytes": 3191
+    },
+    {
+      "source_rel_path": "fronted/src/hooks/useTtsUiSync.js",
+      "dest_rel_path": "fronted/src/hooks/useTtsUiSync.js",
+      "category": "frontend_code",
+      "sha256": "3e678806d27cd3445c14c9e72393d0b721cd35f15dcdec7072ade16042410196",
+      "size_bytes": 2084
+    },
+    {
+      "source_rel_path": "fronted/src/hooks/useTtsUiSync.test.js",
+      "dest_rel_path": "fronted/src/hooks/useTtsUiSync.test.js",
+      "category": "frontend_test",
+      "sha256": "d363cd0960c2b439f90149d6142f833cbb33635b5b0837ee7b883bf6b484cc26",
+      "size_bytes": 1655
+    },
+    {
+      "source_rel_path": "fronted/src/managers/LocalSpeechTtsManager.js",
+      "dest_rel_path": "fronted/src/managers/LocalSpeechTtsManager.js",
+      "category": "frontend_code",
+      "sha256": "56b77392e21998590caaccbf2bc2d05acf3a50901c10f936ab5a1b22f89ed064",
+      "size_bytes": 8541
+    },
+    {
+      "source_rel_path": "fronted/src/managers/LocalSpeechTtsManager.test.js",
+      "dest_rel_path": "fronted/src/managers/LocalSpeechTtsManager.test.js",
+      "category": "frontend_test",
+      "sha256": "ff22cf51461d6f174872454295daf560d8e9bb8d8faf2286df90717a51d841ab",
+      "size_bytes": 3637
+    },
+    {
+      "source_rel_path": "fronted/src/managers/TourStateMachine.js",
+      "dest_rel_path": "fronted/src/managers/TourStateMachine.js",
+      "category": "frontend_code",
+      "sha256": "fc45ad6d871d88ce1b88e60d17b56e088835b9d229ffcadc50eea20c9620dd16",
+      "size_bytes": 1628
+    },
+    {
+      "source_rel_path": "fronted/src/managers/TtsBroadcastManager.js",
+      "dest_rel_path": "fronted/src/managers/TtsBroadcastManager.js",
+      "category": "frontend_code",
+      "sha256": "9c4a05cdd80141ff5abf8cb7fad1d2450b24eca55bb77073e522ba7f611681a1",
+      "size_bytes": 3866
+    },
+    {
+      "source_rel_path": "fronted/src/managers/TtsBroadcastManager.test.js",
+      "dest_rel_path": "fronted/src/managers/TtsBroadcastManager.test.js",
+      "category": "frontend_test",
+      "sha256": "d5959d735dc9c34b252dbd14e6eb89d86dd71cd7948b7a1272ef714a37f43784",
+      "size_bytes": 2893
+    },
+    {
+      "source_rel_path": "fronted/src/managers/TtsQueueManager.js",
+      "dest_rel_path": "fronted/src/managers/TtsQueueManager.js",
+      "category": "frontend_code",
+      "sha256": "d228849ec9388d1e2191fce4d7080ad9e764a7c60ba3e01ca092e67d4dbed929",
+      "size_bytes": 25122
+    },
+    {
+      "source_rel_path": "fronted/src/managers/TtsQueueManager.test.js",
+      "dest_rel_path": "fronted/src/managers/TtsQueueManager.test.js",
+      "category": "frontend_test",
+      "sha256": "20ff364bfd392860a8fce8506e7c36dfb1eee8ed5568f97ac6e301c4617bb0ec",
+      "size_bytes": 5460
+    },
+    {
+      "source_rel_path": "fronted/src/managers/createTtsManager.js",
+      "dest_rel_path": "fronted/src/managers/createTtsManager.js",
+      "category": "frontend_code",
+      "sha256": "0c4723c011db15e34ae4273da32980681fab048dae09c3a0f54b8dddd6440e33",
+      "size_bytes": 3198
+    },
+    {
+      "source_rel_path": "fronted/src/managers/createTtsManager.test.js",
+      "dest_rel_path": "fronted/src/managers/createTtsManager.test.js",
+      "category": "frontend_test",
+      "sha256": "f67c9802e2cb7121bca923ac8d8ae5d8f9498bdc771ee0f017e0374f533099e6",
+      "size_bytes": 2895
+    },
+    {
+      "source_rel_path": "fronted/src/managers/createTtsOnStopIndexChange.js",
+      "dest_rel_path": "fronted/src/managers/createTtsOnStopIndexChange.js",
+      "category": "frontend_code",
+      "sha256": "2f061bb053036eec82a3b9a7184510407c7e1f78b4d88f533ccc69a836a46ab0",
+      "size_bytes": 3203
+    },
+    {
+      "source_rel_path": "fronted/src/managers/createTtsOnStopIndexChange.test.js",
+      "dest_rel_path": "fronted/src/managers/createTtsOnStopIndexChange.test.js",
+      "category": "frontend_test",
+      "sha256": "03d805aa6ca7c1b7b8694ac9a9079c460ea150fea8f9c09e28b7304b928537c2",
+      "size_bytes": 4044
+    }
+  ],
+  "counts_by_category": {
+    "backend_code": 26,
+    "backend_test": 8,
+    "metadata": 3,
+    "frontend_code": 8,
+    "frontend_test": 7
+  },
+  "generated_files": [
+    "README.md",
+    "tools/verify_extraction.py"
+  ]
+}

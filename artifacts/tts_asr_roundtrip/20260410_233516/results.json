@@ -1,0 +1,402 @@
+{
+  "run_id": "20260410_233516",
+  "status": "completed",
+  "chain": {
+    "requested_tts_provider": "current",
+    "tts_provider": "modelscope",
+    "tts_voice": "",
+    "tts_playback_speed": 1.0,
+    "tts_send_speed": false,
+    "requested_asr_provider": "current",
+    "asr_provider": "sauc_ws"
+  },
+  "base_url": "http://127.0.0.1:60248",
+  "artifacts_dir": "D:\\ProjectPackage\\MyLib\\artifacts\\tts_asr_roundtrip\\20260410_233516",
+  "dependency_actions": [],
+  "settings_summary": {
+    "ttsMode": "modelscope",
+    "modelscopeVoice": "",
+    "ttsSpeed": 1.0,
+    "ttsFetchConcurrency": 4,
+    "asrProviderType": "sauc_ws",
+    "asrMinRecordMs": 900,
+    "asrStopGraceMs": 480,
+    "asrFinalWaitMs": 1500,
+    "asrFinalTimeoutStrategy": "keep_partial",
+    "saucWsUrl": "wss://openspeech.bytedance.com/api/v3/sauc/bigmodel",
+    "saucResourceId": "volc.bigasr.sauc.duration",
+    "saucAppKey_present": true,
+    "saucAccessKey_present": true,
+    "saucAppKey_masked": "584***819",
+    "saucAccessKey_masked": "UQO***3w1",
+    "saucModelName": "bigmodel",
+    "saucSegmentDurationMs": 200,
+    "saucChunkMs": 200,
+    "saucEnableItn": true,
+    "saucEnablePunc": true,
+    "saucEnableDdc": true,
+    "saucShowUtterances": true,
+    "saucEnableNonstream": false,
+    "ttsBailianApiKeyPresent": false,
+    "ttsBailianApiKeyMasked": "",
+    "ttsBailianVoice": "",
+    "ttsBailianModel": "",
+    "ttsBailianSpeechRate": 1.0,
+    "edgeTtsAvailable": true,
+    "dashscopeSdkAvailable": true,
+    "edgeVoice": "",
+    "edgeOutputFormat": ""
+  },
+  "health_summary": {
+    "aiohttp_available": true,
+    "event_history": [],
+    "flask_debug": false,
+    "flask_sock_available": true,
+    "flask_sock_version": "",
+    "flask_version": "3.0.3",
+    "last_event": {},
+    "python_version": "3.12.10",
+    "receive_timeout_supported": true,
+    "registered": true,
+    "server_software": "Werkzeug/3.1.6",
+    "simple_websocket_available": true,
+    "simple_websocket_version": "",
+    "werkzeug_version": ""
+  },
+  "tts_log_summary": {
+    "backend_log_present": true,
+    "observed_provider_counts": {
+      "edge": 10
+    },
+    "observed_fallback_counts": {
+      "edge": 10
+    },
+    "issue_counts": {
+      "modelscope_unavailable": 10
+    }
+  },
+  "blocked_reason": null,
+  "cases": [
+    {
+      "index": 1,
+      "sentence": "你好。",
+      "normalized_source_text": "你好",
+      "request_id": "roundtrip_01_1775835318341",
+      "tts_requested_provider": "modelscope",
+      "tts_requested_voice": "",
+      "tts_observed_provider": "edge",
+      "tts_observed_fallback_provider": "edge",
+      "tts_log_notes": [
+        "modelscope_unavailable"
+      ],
+      "tts_raw_audio_spec": null,
+      "normalized_audio_spec": null,
+      "asr_raw_text": "",
+      "asr_normalized_text": "",
+      "raw_exact_match": false,
+      "normalized_exact_match": false,
+      "levenshtein_distance": 2,
+      "levenshtein_char_accuracy": 0.0,
+      "diff_tags": [
+        "empty_asr"
+      ],
+      "tts_elapsed_s": 1.8709,
+      "asr_final_elapsed_s": null,
+      "raw_tts_wav_path": "D:\\ProjectPackage\\MyLib\\artifacts\\tts_asr_roundtrip\\20260410_233516\\01_tts_raw.wav",
+      "normalized_wav_path": null,
+      "asr_events": [],
+      "status": "failed",
+      "error": "file does not start with RIFF id"
+    },
+    {
+      "index": 2,
+      "sentence": "请开始讲解下一站。",
+      "normalized_source_text": "请开始讲解下一站",
+      "request_id": "roundtrip_02_1775835320212",
+      "tts_requested_provider": "modelscope",
+      "tts_requested_voice": "",
+      "tts_observed_provider": "edge",
+      "tts_observed_fallback_provider": "edge",
+      "tts_log_notes": [
+        "modelscope_unavailable"
+      ],
+      "tts_raw_audio_spec": null,
+      "normalized_audio_spec": null,
+      "asr_raw_text": "",
+      "asr_normalized_text": "",
+      "raw_exact_match": false,
+      "normalized_exact_match": false,
+      "levenshtein_distance": 8,
+      "levenshtein_char_accuracy": 0.0,
+      "diff_tags": [
+        "empty_asr"
+      ],
+      "tts_elapsed_s": 2.4955,
+      "asr_final_elapsed_s": null,
+      "raw_tts_wav_path": "D:\\ProjectPackage\\MyLib\\artifacts\\tts_asr_roundtrip\\20260410_233516\\02_tts_raw.wav",
+      "normalized_wav_path": null,
+      "asr_events": [],
+      "status": "failed",
+      "error": "file does not start with RIFF id"
+    },
+    {
+      "index": 3,
+      "sentence": "今天的温度是二十三点五摄氏度。",
+      "normalized_source_text": "今天的温度是二十三点五摄氏度",
+      "request_id": "roundtrip_03_1775835322708",
+      "tts_requested_provider": "modelscope",
+      "tts_requested_voice": "",
+      "tts_observed_provider": "edge",
+      "tts_observed_fallback_provider": "edge",
+      "tts_log_notes": [
+        "modelscope_unavailable"
+      ],
+      "tts_raw_audio_spec": null,
+      "normalized_audio_spec": null,
+      "asr_raw_text": "",
+      "asr_normalized_text": "",
+      "raw_exact_match": false,
+      "normalized_exact_match": false,
+      "levenshtein_distance": 14,
+      "levenshtein_char_accuracy": 0.0,
+      "diff_tags": [
+        "empty_asr"
+      ],
+      "tts_elapsed_s": 1.3504,
+      "asr_final_elapsed_s": null,
+      "raw_tts_wav_path": "D:\\ProjectPackage\\MyLib\\artifacts\\tts_asr_roundtrip\\20260410_233516\\03_tts_raw.wav",
+      "normalized_wav_path": null,
+      "asr_events": [],
+      "status": "failed",
+      "error": "file does not start with RIFF id"
+    },
+    {
+      "index": 4,
+      "sentence": "请把CPU、GPU和AI模型的区别简单说明一下。",
+      "normalized_source_text": "请把cpu、gpu和ai模型的区别简单说明一下",
+      "request_id": "roundtrip_04_1775835324060",
+      "tts_requested_provider": "modelscope",
+      "tts_requested_voice": "",
+      "tts_observed_provider": "edge",
+      "tts_observed_fallback_provider": "edge",
+      "tts_log_notes": [
+        "modelscope_unavailable"
+      ],
+      "tts_raw_audio_spec": null,
+      "normalized_audio_spec": null,
+      "asr_raw_text": "",
+      "asr_normalized_text": "",
+      "raw_exact_match": false,
+      "normalized_exact_match": false,
+      "levenshtein_distance": 23,
+      "levenshtein_char_accuracy": 0.0,
+      "diff_tags": [
+        "empty_asr"
+      ],
+      "tts_elapsed_s": 0.8671,
+      "asr_final_elapsed_s": null,
+      "raw_tts_wav_path": "D:\\ProjectPackage\\MyLib\\artifacts\\tts_asr_roundtrip\\20260410_233516\\04_tts_raw.wav",
+      "normalized_wav_path": null,
+      "asr_events": [],
+      "status": "failed",
+      "error": "file does not start with RIFF id"
+    },
+    {
+      "index": 5,
+      "sentence": "我想了解北京中轴线和上海外滩在城市文化展示上的不同。",
+      "normalized_source_text": "我想了解北京中轴线和上海外滩在城市文化展示上的不同",
+      "request_id": "roundtrip_05_1775835324927",
+      "tts_requested_provider": "modelscope",
+      "tts_requested_voice": "",
+      "tts_observed_provider": "edge",
+      "tts_observed_fallback_provider": "edge",
+      "tts_log_notes": [
+        "modelscope_unavailable"
+      ],
+      "tts_raw_audio_spec": null,
+      "normalized_audio_spec": null,
+      "asr_raw_text": "",
+      "asr_normalized_text": "",
+      "raw_exact_match": false,
+      "normalized_exact_match": false,
+      "levenshtein_distance": 25,
+      "levenshtein_char_accuracy": 0.0,
+      "diff_tags": [
+        "empty_asr"
+      ],
+      "tts_elapsed_s": 1.154,
+      "asr_final_elapsed_s": null,
+      "raw_tts_wav_path": "D:\\ProjectPackage\\MyLib\\artifacts\\tts_asr_roundtrip\\20260410_233516\\05_tts_raw.wav",
+      "normalized_wav_path": null,
+      "asr_events": [],
+      "status": "failed",
+      "error": "file does not start with RIFF id"
+    },
+    {
+      "index": 6,
+      "sentence": "如果观众临时打断讲解并提出新的问题，系统应该先暂停当前播报，再继续处理新的语音输入。",
+      "normalized_source_text": "如果观众临时打断讲解并提出新的问题,系统应该先暂停当前播报,再继续处理新的语音输入",
+      "request_id": "roundtrip_06_1775835326082",
+      "tts_requested_provider": "modelscope",
+      "tts_requested_voice": "",
+      "tts_observed_provider": "edge",
+      "tts_observed_fallback_provider": "edge",
+      "tts_log_notes": [
+        "modelscope_unavailable"
+      ],
+      "tts_raw_audio_spec": null,
+      "normalized_audio_spec": null,
+      "asr_raw_text": "",
+      "asr_normalized_text": "",
+      "raw_exact_match": false,
+      "normalized_exact_match": false,
+      "levenshtein_distance": 41,
+      "levenshtein_char_accuracy": 0.0,
+      "diff_tags": [
+        "empty_asr"
+      ],
+      "tts_elapsed_s": 1.2172,
+      "asr_final_elapsed_s": null,
+      "raw_tts_wav_path": "D:\\ProjectPackage\\MyLib\\artifacts\\tts_asr_roundtrip\\20260410_233516\\06_tts_raw.wav",
+      "normalized_wav_path": null,
+      "asr_events": [],
+      "status": "failed",
+      "error": "file does not start with RIFF id"
+    },
+    {
+      "index": 7,
+      "sentence": "这套设备支持连续工作八小时，推荐电压为二百二十伏，异常情况下请在三分钟内完成断电检查。",
+      "normalized_source_text": "这套设备支持连续工作八小时,推荐电压为二百二十伏,异常情况下请在三分钟内完成断电检查",
+      "request_id": "roundtrip_07_1775835327301",
+      "tts_requested_provider": "modelscope",
+      "tts_requested_voice": "",
+      "tts_observed_provider": "edge",
+      "tts_observed_fallback_provider": "edge",
+      "tts_log_notes": [
+        "modelscope_unavailable"
+      ],
+      "tts_raw_audio_spec": null,
+      "normalized_audio_spec": null,
+      "asr_raw_text": "",
+      "asr_normalized_text": "",
+      "raw_exact_match": false,
+      "normalized_exact_match": false,
+      "levenshtein_distance": 42,
+      "levenshtein_char_accuracy": 0.0,
+      "diff_tags": [
+        "empty_asr"
+      ],
+      "tts_elapsed_s": 1.8546,
+      "asr_final_elapsed_s": null,
+      "raw_tts_wav_path": "D:\\ProjectPackage\\MyLib\\artifacts\\tts_asr_roundtrip\\20260410_233516\\07_tts_raw.wav",
+      "normalized_wav_path": null,
+      "asr_events": [],
+      "status": "failed",
+      "error": "file does not start with RIFF id"
+    },
+    {
+      "index": 8,
+      "sentence": "展台左侧的白色样机是二零二四年发布的工程版，右侧黑色样机是面向量产验证的第二代原型机。",
+      "normalized_source_text": "展台左侧的白色样机是二零二四年发布的工程版,右侧黑色样机是面向量产验证的第二代原型机",
+      "request_id": "roundtrip_08_1775835329156",
+      "tts_requested_provider": "modelscope",
+      "tts_requested_voice": "",
+      "tts_observed_provider": "edge",
+      "tts_observed_fallback_provider": "edge",
+      "tts_log_notes": [
+        "modelscope_unavailable"
+      ],
+      "tts_raw_audio_spec": null,
+      "normalized_audio_spec": null,
+      "asr_raw_text": "",
+      "asr_normalized_text": "",
+      "raw_exact_match": false,
+      "normalized_exact_match": false,
+      "levenshtein_distance": 42,
+      "levenshtein_char_accuracy": 0.0,
+      "diff_tags": [
+        "empty_asr"
+      ],
+      "tts_elapsed_s": 1.9405,
+      "asr_final_elapsed_s": null,
+      "raw_tts_wav_path": "D:\\ProjectPackage\\MyLib\\artifacts\\tts_asr_roundtrip\\20260410_233516\\08_tts_raw.wav",
+      "normalized_wav_path": null,
+      "asr_events": [],
+      "status": "failed",
+      "error": "file does not start with RIFF id"
+    },
+    {
+      "index": 9,
+      "sentence": "请记录一下，订单编号ABC12345，预计到货时间是四月二十五日下午三点半。",
+      "normalized_source_text": "请记录一下,订单编号abc12345,预计到货时间是四月二十五日下午三点半",
+      "request_id": "roundtrip_09_1775835331096",
+      "tts_requested_provider": "modelscope",
+      "tts_requested_voice": "",
+      "tts_observed_provider": "edge",
+      "tts_observed_fallback_provider": "edge",
+      "tts_log_notes": [
+        "modelscope_unavailable"
+      ],
+      "tts_raw_audio_spec": null,
+      "normalized_audio_spec": null,
+      "asr_raw_text": "",
+      "asr_normalized_text": "",
+      "raw_exact_match": false,
+      "normalized_exact_match": false,
+      "levenshtein_distance": 37,
+      "levenshtein_char_accuracy": 0.0,
+      "diff_tags": [
+        "empty_asr"
+      ],
+      "tts_elapsed_s": 1.759,
+      "asr_final_elapsed_s": null,
+      "raw_tts_wav_path": "D:\\ProjectPackage\\MyLib\\artifacts\\tts_asr_roundtrip\\20260410_233516\\09_tts_raw.wav",
+      "normalized_wav_path": null,
+      "asr_events": [],
+      "status": "failed",
+      "error": "file does not start with RIFF id"
+    },
+    {
+      "index": 10,
+      "sentence": "如果我们把语音合成的结果重新送回语音识别，理想情况下应该尽量保持原句含义、数字和专有名词不发生明显漂移。",
+      "normalized_source_text": "如果我们把语音合成的结果重新送回语音识别,理想情况下应该尽量保持原句含义、数字和专有名词不发生明显漂移",
+      "request_id": "roundtrip_10_1775835332856",
+      "tts_requested_provider": "modelscope",
+      "tts_requested_voice": "",
+      "tts_observed_provider": "edge",
+      "tts_observed_fallback_provider": "edge",
+      "tts_log_notes": [
+        "modelscope_unavailable"
+      ],
+      "tts_raw_audio_spec": null,
+      "normalized_audio_spec": null,
+      "asr_raw_text": "",
+      "asr_normalized_text": "",
+      "raw_exact_match": false,
+      "normalized_exact_match": false,
+      "levenshtein_distance": 51,
+      "levenshtein_char_accuracy": 0.0,
+      "diff_tags": [
+        "empty_asr"
+      ],
+      "tts_elapsed_s": 1.8828,
+      "asr_final_elapsed_s": null,
+      "raw_tts_wav_path": "D:\\ProjectPackage\\MyLib\\artifacts\\tts_asr_roundtrip\\20260410_233516\\10_tts_raw.wav",
+      "normalized_wav_path": null,
+      "asr_events": [],
+      "status": "failed",
+      "error": "file does not start with RIFF id"
+    }
+  ],
+  "summary": {
+    "total_cases": 10,
+    "ok_cases": 0,
+    "failed_cases": 10,
+    "raw_exact_matches": 0,
+    "normalized_exact_matches": 0,
+    "average_char_accuracy": 0.0,
+    "difference_tag_counts": {
+      "empty_asr": 10
+    }
+  }
+}

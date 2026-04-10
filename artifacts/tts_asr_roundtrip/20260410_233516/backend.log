@@ -1,0 +1,217 @@
+C:\Users\BJB110\AppData\Local\Programs\Python\Python312\Lib\site-packages\requests\__init__.py:113: RequestsDependencyWarning: urllib3 (2.6.3) or chardet (6.0.0.post1)/charset_normalizer (3.4.4) doesn't match a supported version!
+  warnings.warn(
+2026-04-10 23:35:17,709 - ERROR - RAGFlow初始化失败: Duplicated chat name in creating chat.
+Traceback (most recent call last):
+  File "D:\ProjectPackage\RagInt\backend\bootstrap.py", line 176, in init_ragflow
+    ok = deps.ragflow_service.init()
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ProjectPackage\RagInt\backend\services\ragflow_service.py", line 314, in init
+    sess = self.get_session(conversation_name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ProjectPackage\RagInt\backend\services\ragflow_service.py", line 378, in get_session
+    chat = self.client.create_chat(name=name, dataset_ids=[self.dataset_id] if self.dataset_id else [])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<@beartype(ragflow_sdk.ragflow.RAGFlow.create_chat) at 0x24977802d40>", line 94, in create_chat
+  File "C:\Users\BJB110\AppData\Local\Programs\Python\Python312\Lib\site-packages\ragflow_sdk\ragflow.py", line 163, in create_chat
+    raise Exception(res["message"])
+Exception: Duplicated chat name in creating chat.
+2026-04-10 23:35:17,756 - WARNING - VoiceKit backend package is not installed. Install it with: pip install asr-voicekit (or install the built wheel). Original error: No module named 'asr_voicekit'; continuing without /voicekit/ws/asr (set RAGINT_REQUIRE_VOICEKIT=1 to fail fast).
+2026-04-10 23:35:17,805 - INFO - SAUC websocket proxy initialized dedicated Sock extension
+2026-04-10 23:35:17,806 - INFO - SAUC proxy registered: /api/asr/sauc/ws
+2026-04-10 23:35:17,806 - INFO - 启动语音问答后端服务
+ * Serving Flask app 'app'
+ * Debug mode: off
+2026-04-10 23:35:17,813 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:60248
+2026-04-10 23:35:17,813 - INFO - [33mPress CTRL+C to quit[0m
+2026-04-10 23:35:18,323 - INFO - 127.0.0.1 - - [10/Apr/2026 23:35:18] "GET /api/app_settings HTTP/1.1" 200 -
+2026-04-10 23:35:18,336 - INFO - 127.0.0.1 - - [10/Apr/2026 23:35:18] "GET /api/app_settings HTTP/1.1" 200 -
+2026-04-10 23:35:18,339 - INFO - 127.0.0.1 - - [10/Apr/2026 23:35:18] "GET /api/asr/sauc/health HTTP/1.1" 200 -
+2026-04-10 23:35:18,365 - INFO - 收到流式TTS请求
+2026-04-10 23:35:18,366 - INFO - 流式TTS请求数据(POST): {'text': '你好。', 'request_id': 'roundtrip_01_1775835318341', 'client_id': 'tts_asr_roundtrip_harness', 'tts_provider': 'modelscope'}
+2026-04-10 23:35:18,366 - INFO - [roundtrip_01_1775835318341] tts_request_received endpoint=/api/text_to_speech_stream method=POST chars=3 seg=None preview='你好。'
+2026-04-10 23:35:18,367 - INFO - [roundtrip_01_1775835318341] tts_request_seen endpoint=/api/text_to_speech_stream provider=modelscope seg=None count=1
+2026-04-10 23:35:18,367 - INFO - [roundtrip_01_1775835318341] tts_provider=modelscope response_mimetype=audio/wav remote=127.0.0.1 ua='Python-urllib/3.12'
+2026-04-10 23:35:18,367 - INFO - [roundtrip_01_1775835318341] tts_stream_start provider=modelscope
+2026-04-10 23:35:18,367 - INFO - [roundtrip_01_1775835318341] tts_provider_attempt provider=modelscope attempt=1
+2026-04-10 23:35:18,367 - INFO - [roundtrip_01_1775835318341] tts_request_seen endpoint=/api/text_to_speech_stream provider=modelscope seg=None count=2
+2026-04-10 23:35:18,367 - INFO - [roundtrip_01_1775835318341] tts_provider_select provider=modelscope(mapped_to=bailian)
+2026-04-10 23:35:18,367 - WARNING - [roundtrip_01_1775835318341] modelscope_unavailable_fallback err=tts.bailian.api_key is required for bailian dashscope mode
+2026-04-10 23:35:18,367 - WARNING - [roundtrip_01_1775835318341] modelscope_unavailable -> fallback_to=edge
+2026-04-10 23:35:18,368 - INFO - [roundtrip_01_1775835318341] edge_tts_request voice='zh-CN-XiaoxiaoNeural' format=riff-16khz-16bit-mono-pcm rate='+0%' volume='+0%' timeout_s=30.0
+2026-04-10 23:35:19,879 - INFO - [roundtrip_01_1775835318341] tts_first_audio_chunk dt=1.513s bytes=720 provider=modelscope
+2026-04-10 23:35:19,879 - INFO - 127.0.0.1 - - [10/Apr/2026 23:35:19] "POST /api/text_to_speech_stream HTTP/1.1" 200 -
+2026-04-10 23:35:19,880 - INFO - [roundtrip_01_1775835318341] tts_chunk #1 bytes=720 provider=modelscope
+2026-04-10 23:35:19,880 - INFO - [roundtrip_01_1775835318341] tts_chunk #2 bytes=720 provider=modelscope
+2026-04-10 23:35:19,880 - INFO - [roundtrip_01_1775835318341] tts_chunk #3 bytes=720 provider=modelscope
+2026-04-10 23:35:20,211 - INFO - [roundtrip_01_1775835318341] tts_stream_done total_dt=1.846s bytes=7200 chunks=10 provider=modelscope
+2026-04-10 23:35:20,213 - INFO - 收到流式TTS请求
+2026-04-10 23:35:20,213 - INFO - 流式TTS请求数据(POST): {'text': '请开始讲解下一站。', 'request_id': 'roundtrip_02_1775835320212', 'client_id': 'tts_asr_roundtrip_harness', 'tts_provider': 'modelscope'}
+2026-04-10 23:35:20,214 - INFO - [roundtrip_02_1775835320212] tts_request_received endpoint=/api/text_to_speech_stream method=POST chars=9 seg=None preview='请开始讲解下一站。'
+2026-04-10 23:35:20,215 - INFO - [roundtrip_02_1775835320212] tts_request_seen endpoint=/api/text_to_speech_stream provider=modelscope seg=None count=1
+2026-04-10 23:35:20,215 - INFO - [roundtrip_02_1775835320212] tts_provider=modelscope response_mimetype=audio/wav remote=127.0.0.1 ua='Python-urllib/3.12'
+2026-04-10 23:35:20,216 - INFO - [roundtrip_02_1775835320212] tts_stream_start provider=modelscope
+2026-04-10 23:35:20,216 - INFO - [roundtrip_02_1775835320212] tts_provider_attempt provider=modelscope attempt=1
+2026-04-10 23:35:20,216 - INFO - [roundtrip_02_1775835320212] tts_request_seen endpoint=/api/text_to_speech_stream provider=modelscope seg=None count=2
+2026-04-10 23:35:20,216 - INFO - [roundtrip_02_1775835320212] tts_provider_select provider=modelscope(mapped_to=bailian)
+2026-04-10 23:35:20,216 - WARNING - [roundtrip_02_1775835320212] modelscope_unavailable_fallback err=tts.bailian.api_key is required for bailian dashscope mode
+2026-04-10 23:35:20,216 - WARNING - [roundtrip_02_1775835320212] modelscope_unavailable -> fallback_to=edge
+2026-04-10 23:35:20,216 - INFO - [roundtrip_02_1775835320212] edge_tts_request voice='zh-CN-XiaoxiaoNeural' format=riff-16khz-16bit-mono-pcm rate='+0%' volume='+0%' timeout_s=30.0
+2026-04-10 23:35:21,513 - INFO - [roundtrip_02_1775835320212] tts_first_audio_chunk dt=1.300s bytes=720 provider=modelscope
+2026-04-10 23:35:21,513 - INFO - 127.0.0.1 - - [10/Apr/2026 23:35:21] "POST /api/text_to_speech_stream HTTP/1.1" 200 -
+2026-04-10 23:35:21,513 - INFO - [roundtrip_02_1775835320212] tts_chunk #1 bytes=720 provider=modelscope
+2026-04-10 23:35:21,523 - INFO - [roundtrip_02_1775835320212] tts_chunk #2 bytes=720 provider=modelscope
+2026-04-10 23:35:21,525 - INFO - [roundtrip_02_1775835320212] tts_chunk #3 bytes=720 provider=modelscope
+2026-04-10 23:35:22,708 - INFO - [roundtrip_02_1775835320212] tts_stream_done total_dt=2.494s bytes=13392 chunks=19 provider=modelscope
+2026-04-10 23:35:22,710 - INFO - 收到流式TTS请求
+2026-04-10 23:35:22,710 - INFO - 流式TTS请求数据(POST): {'text': '今天的温度是二十三点五摄氏度。', 'request_id': 'roundtrip_03_1775835322708', 'client_id': 'tts_asr_roundtrip_harness', 'tts_provider': 'modelscope'}
+2026-04-10 23:35:22,710 - INFO - [roundtrip_03_1775835322708] tts_request_received endpoint=/api/text_to_speech_stream method=POST chars=15 seg=None preview='今天的温度是二十三点五摄氏度。'
+2026-04-10 23:35:22,711 - INFO - [roundtrip_03_1775835322708] tts_request_seen endpoint=/api/text_to_speech_stream provider=modelscope seg=None count=1
+2026-04-10 23:35:22,711 - INFO - [roundtrip_03_1775835322708] tts_provider=modelscope response_mimetype=audio/wav remote=127.0.0.1 ua='Python-urllib/3.12'
+2026-04-10 23:35:22,711 - INFO - [roundtrip_03_1775835322708] tts_stream_start provider=modelscope
+2026-04-10 23:35:22,711 - INFO - [roundtrip_03_1775835322708] tts_provider_attempt provider=modelscope attempt=1
+2026-04-10 23:35:22,711 - INFO - [roundtrip_03_1775835322708] tts_request_seen endpoint=/api/text_to_speech_stream provider=modelscope seg=None count=2
+2026-04-10 23:35:22,711 - INFO - [roundtrip_03_1775835322708] tts_provider_select provider=modelscope(mapped_to=bailian)
+2026-04-10 23:35:22,711 - WARNING - [roundtrip_03_1775835322708] modelscope_unavailable_fallback err=tts.bailian.api_key is required for bailian dashscope mode
+2026-04-10 23:35:22,711 - WARNING - [roundtrip_03_1775835322708] modelscope_unavailable -> fallback_to=edge
+2026-04-10 23:35:22,712 - INFO - [roundtrip_03_1775835322708] edge_tts_request voice='zh-CN-XiaoxiaoNeural' format=riff-16khz-16bit-mono-pcm rate='+0%' volume='+0%' timeout_s=30.0
+2026-04-10 23:35:23,940 - INFO - [roundtrip_03_1775835322708] tts_first_audio_chunk dt=1.230s bytes=720 provider=modelscope
+2026-04-10 23:35:23,940 - INFO - 127.0.0.1 - - [10/Apr/2026 23:35:23] "POST /api/text_to_speech_stream HTTP/1.1" 200 -
+2026-04-10 23:35:23,940 - INFO - [roundtrip_03_1775835322708] tts_chunk #1 bytes=720 provider=modelscope
+2026-04-10 23:35:23,955 - INFO - [roundtrip_03_1775835322708] tts_chunk #2 bytes=720 provider=modelscope
+2026-04-10 23:35:23,955 - INFO - [roundtrip_03_1775835322708] tts_chunk #3 bytes=720 provider=modelscope
+2026-04-10 23:35:24,058 - INFO - [roundtrip_03_1775835322708] tts_stream_done total_dt=1.349s bytes=19872 chunks=28 provider=modelscope
+2026-04-10 23:35:24,061 - INFO - 收到流式TTS请求
+2026-04-10 23:35:24,061 - INFO - 流式TTS请求数据(POST): {'text': '请把CPU、GPU和AI模型的区别简单说明一下。', 'request_id': 'roundtrip_04_1775835324060', 'client_id': 'tts_asr_roundtrip_harness', 'tts_provider': 'modelscope'}
+2026-04-10 23:35:24,061 - INFO - [roundtrip_04_1775835324060] tts_request_received endpoint=/api/text_to_speech_stream method=POST chars=24 seg=None preview='请把CPU、GPU和AI模型的区别简单说明一下。'
+2026-04-10 23:35:24,062 - INFO - [roundtrip_04_1775835324060] tts_request_seen endpoint=/api/text_to_speech_stream provider=modelscope seg=None count=1
+2026-04-10 23:35:24,062 - INFO - [roundtrip_04_1775835324060] tts_provider=modelscope response_mimetype=audio/wav remote=127.0.0.1 ua='Python-urllib/3.12'
+2026-04-10 23:35:24,063 - INFO - [roundtrip_04_1775835324060] tts_stream_start provider=modelscope
+2026-04-10 23:35:24,063 - INFO - [roundtrip_04_1775835324060] tts_provider_attempt provider=modelscope attempt=1
+2026-04-10 23:35:24,063 - INFO - [roundtrip_04_1775835324060] tts_request_seen endpoint=/api/text_to_speech_stream provider=modelscope seg=None count=2
+2026-04-10 23:35:24,063 - INFO - [roundtrip_04_1775835324060] tts_provider_select provider=modelscope(mapped_to=bailian)
+2026-04-10 23:35:24,063 - WARNING - [roundtrip_04_1775835324060] modelscope_unavailable_fallback err=tts.bailian.api_key is required for bailian dashscope mode
+2026-04-10 23:35:24,063 - WARNING - [roundtrip_04_1775835324060] modelscope_unavailable -> fallback_to=edge
+2026-04-10 23:35:24,063 - INFO - [roundtrip_04_1775835324060] edge_tts_request voice='zh-CN-XiaoxiaoNeural' format=riff-16khz-16bit-mono-pcm rate='+0%' volume='+0%' timeout_s=30.0
+2026-04-10 23:35:24,734 - INFO - [roundtrip_04_1775835324060] tts_first_audio_chunk dt=0.673s bytes=720 provider=modelscope
+2026-04-10 23:35:24,734 - INFO - 127.0.0.1 - - [10/Apr/2026 23:35:24] "POST /api/text_to_speech_stream HTTP/1.1" 200 -
+2026-04-10 23:35:24,734 - INFO - [roundtrip_04_1775835324060] tts_chunk #1 bytes=720 provider=modelscope
+2026-04-10 23:35:24,748 - INFO - [roundtrip_04_1775835324060] tts_chunk #2 bytes=720 provider=modelscope
+2026-04-10 23:35:24,749 - INFO - [roundtrip_04_1775835324060] tts_chunk #3 bytes=720 provider=modelscope
+2026-04-10 23:35:24,926 - INFO - [roundtrip_04_1775835324060] tts_stream_done total_dt=0.866s bytes=31824 chunks=45 provider=modelscope
+2026-04-10 23:35:24,928 - INFO - 收到流式TTS请求
+2026-04-10 23:35:24,929 - INFO - 流式TTS请求数据(POST): {'text': '我想了解北京中轴线和上海外滩在城市文化展示上的不同。', 'request_id': 'roundtrip_05_1775835324927', 'client_id': 'tts_asr_roundtrip_harness', 'tts_provider': 'modelscope'}
+2026-04-10 23:35:24,929 - INFO - [roundtrip_05_1775835324927] tts_request_received endpoint=/api/text_to_speech_stream method=POST chars=26 seg=None preview='我想了解北京中轴线和上海外滩在城市文化展示上的不同。'
+2026-04-10 23:35:24,930 - INFO - [roundtrip_05_1775835324927] tts_request_seen endpoint=/api/text_to_speech_stream provider=modelscope seg=None count=1
+2026-04-10 23:35:24,930 - INFO - [roundtrip_05_1775835324927] tts_provider=modelscope response_mimetype=audio/wav remote=127.0.0.1 ua='Python-urllib/3.12'
+2026-04-10 23:35:24,930 - INFO - [roundtrip_05_1775835324927] tts_stream_start provider=modelscope
+2026-04-10 23:35:24,930 - INFO - [roundtrip_05_1775835324927] tts_provider_attempt provider=modelscope attempt=1
+2026-04-10 23:35:24,930 - INFO - [roundtrip_05_1775835324927] tts_request_seen endpoint=/api/text_to_speech_stream provider=modelscope seg=None count=2
+2026-04-10 23:35:24,931 - INFO - [roundtrip_05_1775835324927] tts_provider_select provider=modelscope(mapped_to=bailian)
+2026-04-10 23:35:24,931 - WARNING - [roundtrip_05_1775835324927] modelscope_unavailable_fallback err=tts.bailian.api_key is required for bailian dashscope mode
+2026-04-10 23:35:24,931 - WARNING - [roundtrip_05_1775835324927] modelscope_unavailable -> fallback_to=edge
+2026-04-10 23:35:24,931 - INFO - [roundtrip_05_1775835324927] edge_tts_request voice='zh-CN-XiaoxiaoNeural' format=riff-16khz-16bit-mono-pcm rate='+0%' volume='+0%' timeout_s=30.0
+2026-04-10 23:35:25,823 - INFO - [roundtrip_05_1775835324927] tts_first_audio_chunk dt=0.895s bytes=720 provider=modelscope
+2026-04-10 23:35:25,823 - INFO - 127.0.0.1 - - [10/Apr/2026 23:35:25] "POST /api/text_to_speech_stream HTTP/1.1" 200 -
+2026-04-10 23:35:25,824 - INFO - [roundtrip_05_1775835324927] tts_chunk #1 bytes=720 provider=modelscope
+2026-04-10 23:35:25,845 - INFO - [roundtrip_05_1775835324927] tts_chunk #2 bytes=720 provider=modelscope
+2026-04-10 23:35:25,845 - INFO - [roundtrip_05_1775835324927] tts_chunk #3 bytes=720 provider=modelscope
+2026-04-10 23:35:26,081 - INFO - [roundtrip_05_1775835324927] tts_stream_done total_dt=1.153s bytes=36720 chunks=51 provider=modelscope
+2026-04-10 23:35:26,083 - INFO - 收到流式TTS请求
+2026-04-10 23:35:26,083 - INFO - 流式TTS请求数据(POST): {'text': '如果观众临时打断讲解并提出新的问题，系统应该先暂停当前播报，再继续处理新的语音输入。', 'request_id': 'roundtrip_06_1775835326082', 'client_id': 'tts_asr_roundtrip_harness', 'tts_provider': 'modelscope'}
+2026-04-10 23:35:26,083 - INFO - [roundtrip_06_1775835326082] tts_request_received endpoint=/api/text_to_speech_stream method=POST chars=42 seg=None preview='如果观众临时打断讲解并提出新的问题，系统应该先暂停当前播报，再继续处理新的语音输入。'
+2026-04-10 23:35:26,085 - INFO - [roundtrip_06_1775835326082] tts_request_seen endpoint=/api/text_to_speech_stream provider=modelscope seg=None count=1
+2026-04-10 23:35:26,085 - INFO - [roundtrip_06_1775835326082] tts_provider=modelscope response_mimetype=audio/wav remote=127.0.0.1 ua='Python-urllib/3.12'
+2026-04-10 23:35:26,085 - INFO - [roundtrip_06_1775835326082] tts_stream_start provider=modelscope
+2026-04-10 23:35:26,085 - INFO - [roundtrip_06_1775835326082] tts_provider_attempt provider=modelscope attempt=1
+2026-04-10 23:35:26,085 - INFO - [roundtrip_06_1775835326082] tts_request_seen endpoint=/api/text_to_speech_stream provider=modelscope seg=None count=2
+2026-04-10 23:35:26,085 - INFO - [roundtrip_06_1775835326082] tts_provider_select provider=modelscope(mapped_to=bailian)
+2026-04-10 23:35:26,085 - WARNING - [roundtrip_06_1775835326082] modelscope_unavailable_fallback err=tts.bailian.api_key is required for bailian dashscope mode
+2026-04-10 23:35:26,085 - WARNING - [roundtrip_06_1775835326082] modelscope_unavailable -> fallback_to=edge
+2026-04-10 23:35:26,085 - INFO - [roundtrip_06_1775835326082] edge_tts_request voice='zh-CN-XiaoxiaoNeural' format=riff-16khz-16bit-mono-pcm rate='+0%' volume='+0%' timeout_s=30.0
+2026-04-10 23:35:26,897 - INFO - [roundtrip_06_1775835326082] tts_first_audio_chunk dt=0.814s bytes=720 provider=modelscope
+2026-04-10 23:35:26,897 - INFO - 127.0.0.1 - - [10/Apr/2026 23:35:26] "POST /api/text_to_speech_stream HTTP/1.1" 200 -
+2026-04-10 23:35:26,897 - INFO - [roundtrip_06_1775835326082] tts_chunk #1 bytes=720 provider=modelscope
+2026-04-10 23:35:26,933 - INFO - [roundtrip_06_1775835326082] tts_chunk #2 bytes=720 provider=modelscope
+2026-04-10 23:35:26,933 - INFO - [roundtrip_06_1775835326082] tts_chunk #3 bytes=720 provider=modelscope
+2026-04-10 23:35:27,299 - INFO - [roundtrip_06_1775835326082] tts_stream_done total_dt=1.216s bytes=53856 chunks=75 provider=modelscope
+2026-04-10 23:35:27,319 - INFO - 收到流式TTS请求
+2026-04-10 23:35:27,319 - INFO - 流式TTS请求数据(POST): {'text': '这套设备支持连续工作八小时，推荐电压为二百二十伏，异常情况下请在三分钟内完成断电检查。', 'request_id': 'roundtrip_07_1775835327301', 'client_id': 'tts_asr_roundtrip_harness', 'tts_provider': 'modelscope'}
+2026-04-10 23:35:27,319 - INFO - [roundtrip_07_1775835327301] tts_request_received endpoint=/api/text_to_speech_stream method=POST chars=43 seg=None preview='这套设备支持连续工作八小时，推荐电压为二百二十伏，异常情况下请在三分钟内完成断电检查。'
+2026-04-10 23:35:27,320 - INFO - [roundtrip_07_1775835327301] tts_request_seen endpoint=/api/text_to_speech_stream provider=modelscope seg=None count=1
+2026-04-10 23:35:27,320 - INFO - [roundtrip_07_1775835327301] tts_provider=modelscope response_mimetype=audio/wav remote=127.0.0.1 ua='Python-urllib/3.12'
+2026-04-10 23:35:27,321 - INFO - [roundtrip_07_1775835327301] tts_stream_start provider=modelscope
+2026-04-10 23:35:27,321 - INFO - [roundtrip_07_1775835327301] tts_provider_attempt provider=modelscope attempt=1
+2026-04-10 23:35:27,321 - INFO - [roundtrip_07_1775835327301] tts_request_seen endpoint=/api/text_to_speech_stream provider=modelscope seg=None count=2
+2026-04-10 23:35:27,321 - INFO - [roundtrip_07_1775835327301] tts_provider_select provider=modelscope(mapped_to=bailian)
+2026-04-10 23:35:27,321 - WARNING - [roundtrip_07_1775835327301] modelscope_unavailable_fallback err=tts.bailian.api_key is required for bailian dashscope mode
+2026-04-10 23:35:27,321 - WARNING - [roundtrip_07_1775835327301] modelscope_unavailable -> fallback_to=edge
+2026-04-10 23:35:27,321 - INFO - [roundtrip_07_1775835327301] edge_tts_request voice='zh-CN-XiaoxiaoNeural' format=riff-16khz-16bit-mono-pcm rate='+0%' volume='+0%' timeout_s=30.0
+2026-04-10 23:35:28,344 - INFO - [roundtrip_07_1775835327301] tts_first_audio_chunk dt=1.026s bytes=720 provider=modelscope
+2026-04-10 23:35:28,345 - INFO - 127.0.0.1 - - [10/Apr/2026 23:35:28] "POST /api/text_to_speech_stream HTTP/1.1" 200 -
+2026-04-10 23:35:28,345 - INFO - [roundtrip_07_1775835327301] tts_chunk #1 bytes=720 provider=modelscope
+2026-04-10 23:35:28,380 - INFO - [roundtrip_07_1775835327301] tts_chunk #2 bytes=720 provider=modelscope
+2026-04-10 23:35:28,380 - INFO - [roundtrip_07_1775835327301] tts_chunk #3 bytes=720 provider=modelscope
+2026-04-10 23:35:29,155 - INFO - [roundtrip_07_1775835327301] tts_stream_done total_dt=1.836s bytes=59328 chunks=83 provider=modelscope
+2026-04-10 23:35:29,157 - INFO - 收到流式TTS请求
+2026-04-10 23:35:29,157 - INFO - 流式TTS请求数据(POST): {'text': '展台左侧的白色样机是二零二四年发布的工程版，右侧黑色样机是面向量产验证的第二代原型机。', 'request_id': 'roundtrip_08_1775835329156', 'client_id': 'tts_asr_roundtrip_harness', 'tts_provider': 'modelscope'}
+2026-04-10 23:35:29,157 - INFO - [roundtrip_08_1775835329156] tts_request_received endpoint=/api/text_to_speech_stream method=POST chars=43 seg=None preview='展台左侧的白色样机是二零二四年发布的工程版，右侧黑色样机是面向量产验证的第二代原型机。'
+2026-04-10 23:35:29,158 - INFO - [roundtrip_08_1775835329156] tts_request_seen endpoint=/api/text_to_speech_stream provider=modelscope seg=None count=1
+2026-04-10 23:35:29,158 - INFO - [roundtrip_08_1775835329156] tts_provider=modelscope response_mimetype=audio/wav remote=127.0.0.1 ua='Python-urllib/3.12'
+2026-04-10 23:35:29,158 - INFO - [roundtrip_08_1775835329156] tts_stream_start provider=modelscope
+2026-04-10 23:35:29,158 - INFO - [roundtrip_08_1775835329156] tts_provider_attempt provider=modelscope attempt=1
+2026-04-10 23:35:29,158 - INFO - [roundtrip_08_1775835329156] tts_request_seen endpoint=/api/text_to_speech_stream provider=modelscope seg=None count=2
+2026-04-10 23:35:29,158 - INFO - [roundtrip_08_1775835329156] tts_provider_select provider=modelscope(mapped_to=bailian)
+2026-04-10 23:35:29,158 - WARNING - [roundtrip_08_1775835329156] modelscope_unavailable_fallback err=tts.bailian.api_key is required for bailian dashscope mode
+2026-04-10 23:35:29,158 - WARNING - [roundtrip_08_1775835329156] modelscope_unavailable -> fallback_to=edge
+2026-04-10 23:35:29,159 - INFO - [roundtrip_08_1775835329156] edge_tts_request voice='zh-CN-XiaoxiaoNeural' format=riff-16khz-16bit-mono-pcm rate='+0%' volume='+0%' timeout_s=30.0
+2026-04-10 23:35:30,346 - INFO - [roundtrip_08_1775835329156] tts_first_audio_chunk dt=1.190s bytes=720 provider=modelscope
+2026-04-10 23:35:30,346 - INFO - 127.0.0.1 - - [10/Apr/2026 23:35:30] "POST /api/text_to_speech_stream HTTP/1.1" 200 -
+2026-04-10 23:35:30,347 - INFO - [roundtrip_08_1775835329156] tts_chunk #1 bytes=720 provider=modelscope
+2026-04-10 23:35:30,429 - INFO - [roundtrip_08_1775835329156] tts_chunk #2 bytes=720 provider=modelscope
+2026-04-10 23:35:30,430 - INFO - [roundtrip_08_1775835329156] tts_chunk #3 bytes=720 provider=modelscope
+2026-04-10 23:35:31,096 - INFO - [roundtrip_08_1775835329156] tts_stream_done total_dt=1.939s bytes=56016 chunks=78 provider=modelscope
+2026-04-10 23:35:31,098 - INFO - 收到流式TTS请求
+2026-04-10 23:35:31,098 - INFO - 流式TTS请求数据(POST): {'text': '请记录一下，订单编号ABC12345，预计到货时间是四月二十五日下午三点半。', 'request_id': 'roundtrip_09_1775835331096', 'client_id': 'tts_asr_roundtrip_harness', 'tts_provider': 'modelscope'}
+2026-04-10 23:35:31,098 - INFO - [roundtrip_09_1775835331096] tts_request_received endpoint=/api/text_to_speech_stream method=POST chars=38 seg=None preview='请记录一下，订单编号ABC12345，预计到货时间是四月二十五日下午三点半。'
+2026-04-10 23:35:31,099 - INFO - [roundtrip_09_1775835331096] tts_request_seen endpoint=/api/text_to_speech_stream provider=modelscope seg=None count=1
+2026-04-10 23:35:31,099 - INFO - [roundtrip_09_1775835331096] tts_provider=modelscope response_mimetype=audio/wav remote=127.0.0.1 ua='Python-urllib/3.12'
+2026-04-10 23:35:31,100 - INFO - [roundtrip_09_1775835331096] tts_stream_start provider=modelscope
+2026-04-10 23:35:31,100 - INFO - [roundtrip_09_1775835331096] tts_provider_attempt provider=modelscope attempt=1
+2026-04-10 23:35:31,100 - INFO - [roundtrip_09_1775835331096] tts_request_seen endpoint=/api/text_to_speech_stream provider=modelscope seg=None count=2
+2026-04-10 23:35:31,100 - INFO - [roundtrip_09_1775835331096] tts_provider_select provider=modelscope(mapped_to=bailian)
+2026-04-10 23:35:31,100 - WARNING - [roundtrip_09_1775835331096] modelscope_unavailable_fallback err=tts.bailian.api_key is required for bailian dashscope mode
+2026-04-10 23:35:31,100 - WARNING - [roundtrip_09_1775835331096] modelscope_unavailable -> fallback_to=edge
+2026-04-10 23:35:31,100 - INFO - [roundtrip_09_1775835331096] edge_tts_request voice='zh-CN-XiaoxiaoNeural' format=riff-16khz-16bit-mono-pcm rate='+0%' volume='+0%' timeout_s=30.0
+2026-04-10 23:35:32,495 - INFO - [roundtrip_09_1775835331096] tts_first_audio_chunk dt=1.397s bytes=720 provider=modelscope
+2026-04-10 23:35:32,495 - INFO - 127.0.0.1 - - [10/Apr/2026 23:35:32] "POST /api/text_to_speech_stream HTTP/1.1" 200 -
+2026-04-10 23:35:32,495 - INFO - [roundtrip_09_1775835331096] tts_chunk #1 bytes=720 provider=modelscope
+2026-04-10 23:35:32,634 - INFO - [roundtrip_09_1775835331096] tts_chunk #2 bytes=720 provider=modelscope
+2026-04-10 23:35:32,635 - INFO - [roundtrip_09_1775835331096] tts_chunk #3 bytes=720 provider=modelscope
+2026-04-10 23:35:32,856 - INFO - [roundtrip_09_1775835331096] tts_stream_done total_dt=1.758s bytes=49968 chunks=70 provider=modelscope
+2026-04-10 23:35:32,857 - INFO - 收到流式TTS请求
+2026-04-10 23:35:32,858 - INFO - 流式TTS请求数据(POST): {'text': '如果我们把语音合成的结果重新送回语音识别，理想情况下应该尽量保持原句含义、数字和专有名词不发生明显漂移。', 'request_id': 'roundtrip_10_1775835332856', 'client_id': 'tts_asr_roundtrip_harness', 'tts_provider': 'modelscope'}
+2026-04-10 23:35:32,858 - INFO - [roundtrip_10_1775835332856] tts_request_received endpoint=/api/text_to_speech_stream method=POST chars=52 seg=None preview='如果我们把语音合成的结果重新送回语音识别，理想情况下应该尽量保持原句含义、数字和专有名词不发生明显漂移。'
+2026-04-10 23:35:32,859 - INFO - [roundtrip_10_1775835332856] tts_request_seen endpoint=/api/text_to_speech_stream provider=modelscope seg=None count=1
+2026-04-10 23:35:32,859 - INFO - [roundtrip_10_1775835332856] tts_provider=modelscope response_mimetype=audio/wav remote=127.0.0.1 ua='Python-urllib/3.12'
+2026-04-10 23:35:32,859 - INFO - [roundtrip_10_1775835332856] tts_stream_start provider=modelscope
+2026-04-10 23:35:32,860 - INFO - [roundtrip_10_1775835332856] tts_provider_attempt provider=modelscope attempt=1
+2026-04-10 23:35:32,860 - INFO - [roundtrip_10_1775835332856] tts_request_seen endpoint=/api/text_to_speech_stream provider=modelscope seg=None count=2
+2026-04-10 23:35:32,860 - INFO - [roundtrip_10_1775835332856] tts_provider_select provider=modelscope(mapped_to=bailian)
+2026-04-10 23:35:32,860 - WARNING - [roundtrip_10_1775835332856] modelscope_unavailable_fallback err=tts.bailian.api_key is required for bailian dashscope mode
+2026-04-10 23:35:32,860 - WARNING - [roundtrip_10_1775835332856] modelscope_unavailable -> fallback_to=edge
+2026-04-10 23:35:32,860 - INFO - [roundtrip_10_1775835332856] edge_tts_request voice='zh-CN-XiaoxiaoNeural' format=riff-16khz-16bit-mono-pcm rate='+0%' volume='+0%' timeout_s=30.0
+2026-04-10 23:35:34,294 - INFO - [roundtrip_10_1775835332856] tts_first_audio_chunk dt=1.436s bytes=720 provider=modelscope
+2026-04-10 23:35:34,294 - INFO - 127.0.0.1 - - [10/Apr/2026 23:35:34] "POST /api/text_to_speech_stream HTTP/1.1" 200 -
+2026-04-10 23:35:34,294 - INFO - [roundtrip_10_1775835332856] tts_chunk #1 bytes=720 provider=modelscope
+2026-04-10 23:35:34,295 - INFO - [roundtrip_10_1775835332856] tts_chunk #2 bytes=720 provider=modelscope
+2026-04-10 23:35:34,319 - INFO - [roundtrip_10_1775835332856] tts_chunk #3 bytes=720 provider=modelscope
+2026-04-10 23:35:34,716 - ERROR - Exception in callback _ProactorBasePipeTransport._call_connection_lost(None)
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost(None)>
+Traceback (most recent call last):
+  File "C:\Users\BJB110\AppData\Local\Programs\Python\Python312\Lib\asyncio\events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "C:\Users\BJB110\AppData\Local\Programs\Python\Python312\Lib\asyncio\proactor_events.py", line 165, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+ConnectionResetError: [WinError 10054] 远程主机强迫关闭了一个现有的连接。
+2026-04-10 23:35:34,739 - INFO - [roundtrip_10_1775835332856] tts_stream_done total_dt=1.881s bytes=67680 chunks=94 provider=modelscope

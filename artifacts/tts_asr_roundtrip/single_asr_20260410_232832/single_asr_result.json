@@ -1,0 +1,104 @@
+{
+  "wav_path": "D:\\ProjectPackage\\MyLib\\artifacts\\tts_今天天气不错_我要出去玩游戏.wav",
+  "asr_provider": "sauc_ws",
+  "raw_audio_spec": {
+    "sample_rate": 16000,
+    "channels": 1,
+    "sample_width_bytes": 2,
+    "bits_per_sample": 16,
+    "frame_count": 33437,
+    "duration_sec": 2.0898,
+    "byte_length": 66918,
+    "comptype": "NONE",
+    "compname": "not compressed",
+    "header_patched": true
+  },
+  "normalized_audio_spec": {
+    "sample_rate": 16000,
+    "channels": 1,
+    "sample_width_bytes": 2,
+    "bits_per_sample": 16,
+    "frame_count": 33437,
+    "duration_sec": 2.0898,
+    "byte_length": 66918,
+    "comptype": "NONE",
+    "compname": "not compressed",
+    "header_patched": false
+  },
+  "final_text": "今天天气不错，我要出去玩游戏。",
+  "last_partial": "今天天气不错，我要出去玩游戏",
+  "elapsed_s": 2.8226,
+  "events_count": 14,
+  "events": [
+    {
+      "type": "ready"
+    },
+    {
+      "type": "partial",
+      "text": "今天",
+      "delta": "今天"
+    },
+    {
+      "type": "partial",
+      "text": "今天天气不错",
+      "delta": "天气不错"
+    },
+    {
+      "type": "partial",
+      "text": "今天天气不错",
+      "delta": ""
+    },
+    {
+      "type": "partial",
+      "text": "今天天气不错",
+      "delta": ""
+    },
+    {
+      "type": "partial",
+      "text": "今天天气不错",
+      "delta": ""
+    },
+    {
+      "type": "partial",
+      "text": "今天天气不错，我",
+      "delta": "，我"
+    },
+    {
+      "type": "partial",
+      "text": "今天天气不错，我要出去",
+      "delta": "要出去"
+    },
+    {
+      "type": "partial",
+      "text": "今天天气不错，我要出去",
+      "delta": ""
+    },
+    {
+      "type": "partial",
+      "text": "今天天气不错，我要出去玩游戏",
+      "delta": "玩游戏"
+    },
+    {
+      "type": "partial",
+      "text": "今天天气不错，我要出去玩游戏",
+      "delta": ""
+    },
+    {
+      "type": "partial",
+      "text": "今天天气不错，我要出去玩游戏",
+      "delta": ""
+    },
+    {
+      "type": "partial",
+      "text": "今天天气不错，我要出去玩游戏",
+      "delta": ""
+    },
+    {
+      "type": "final",
+      "text": "今天天气不错，我要出去玩游戏。",
+      "delta": "。"
+    }
+  ],
+  "base_url": "http://127.0.0.1:52743",
+  "run_dir": "D:\\ProjectPackage\\MyLib\\artifacts\\tts_asr_roundtrip\\single_asr_20260410_232832"
+}

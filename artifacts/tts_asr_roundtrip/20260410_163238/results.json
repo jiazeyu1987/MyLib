@@ -1,0 +1,28 @@
+{
+  "run_id": "20260410_163238",
+  "status": "blocked",
+  "chain": {
+    "tts_provider": "sapi",
+    "asr_provider": "voicekit_ws"
+  },
+  "base_url": null,
+  "artifacts_dir": "D:\\ProjectPackage\\MyLib\\artifacts\\tts_asr_roundtrip\\20260410_163238",
+  "dependency_actions": [],
+  "settings_summary": {
+    "voicekit_route": "/voicekit/ws/asr",
+    "asr_voicekit_available": false,
+    "dashscope_available": true,
+    "dashscope_api_key_present": true,
+    "dashscope_api_key_masked": "sk-***edd",
+    "dashscope_model": "paraformer-realtime-v2",
+    "dashscope_ws_url": "",
+    "tts_bailian_api_key_present": false
+  },
+  "health_summary": {
+    "asr_voicekit_available": false,
+    "dashscope_available": true
+  },
+  "blocked_reason": "voicekit_backend_missing:install_built_asr_voicekit_wheel_first",
+  "cases": [],
+  "summary": null
+}

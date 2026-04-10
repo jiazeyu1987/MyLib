@@ -1,0 +1,739 @@
+C:\Users\BJB110\AppData\Local\Programs\Python\Python312\Lib\site-packages\requests\__init__.py:113: RequestsDependencyWarning: urllib3 (2.6.3) or chardet (6.0.0.post1)/charset_normalizer (3.4.4) doesn't match a supported version!
+  warnings.warn(
+2026-04-10 19:38:33,657 - ERROR - RAGFlow初始化失败: Duplicated chat name in creating chat.
+Traceback (most recent call last):
+  File "D:\ProjectPackage\RagInt\backend\bootstrap.py", line 176, in init_ragflow
+    ok = deps.ragflow_service.init()
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ProjectPackage\RagInt\backend\services\ragflow_service.py", line 314, in init
+    sess = self.get_session(conversation_name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ProjectPackage\RagInt\backend\services\ragflow_service.py", line 378, in get_session
+    chat = self.client.create_chat(name=name, dataset_ids=[self.dataset_id] if self.dataset_id else [])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<@beartype(ragflow_sdk.ragflow.RAGFlow.create_chat) at 0x1abdc8b2d40>", line 94, in create_chat
+  File "C:\Users\BJB110\AppData\Local\Programs\Python\Python312\Lib\site-packages\ragflow_sdk\ragflow.py", line 163, in create_chat
+    raise Exception(res["message"])
+Exception: Duplicated chat name in creating chat.
+2026-04-10 19:38:33,694 - WARNING - VoiceKit backend package is not installed. Install it with: pip install asr-voicekit (or install the built wheel). Original error: No module named 'asr_voicekit'; continuing without /voicekit/ws/asr (set RAGINT_REQUIRE_VOICEKIT=1 to fail fast).
+2026-04-10 19:38:33,746 - INFO - SAUC websocket proxy initialized dedicated Sock extension
+2026-04-10 19:38:33,746 - INFO - SAUC proxy registered: /api/asr/sauc/ws
+2026-04-10 19:38:33,746 - INFO - 启动语音问答后端服务
+ * Serving Flask app 'app'
+ * Debug mode: off
+2026-04-10 19:38:33,756 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:64172
+2026-04-10 19:38:33,756 - INFO - [33mPress CTRL+C to quit[0m
+2026-04-10 19:38:33,945 - INFO - 127.0.0.1 - - [10/Apr/2026 19:38:33] "GET /api/app_settings HTTP/1.1" 200 -
+2026-04-10 19:38:33,949 - INFO - 127.0.0.1 - - [10/Apr/2026 19:38:33] "GET /api/app_settings HTTP/1.1" 200 -
+2026-04-10 19:38:33,952 - INFO - 127.0.0.1 - - [10/Apr/2026 19:38:33] "GET /api/asr/sauc/health HTTP/1.1" 200 -
+2026-04-10 19:38:33,957 - INFO - 收到流式TTS请求
+2026-04-10 19:38:33,957 - INFO - 流式TTS请求数据(POST): {'text': '你好。', 'request_id': 'roundtrip_01_1775821113955', 'client_id': 'tts_asr_roundtrip_harness', 'tts_provider': 'modelscope'}
+2026-04-10 19:38:33,957 - INFO - [roundtrip_01_1775821113955] tts_request_received endpoint=/api/text_to_speech_stream method=POST chars=3 seg=None preview='你好。'
+2026-04-10 19:38:33,958 - INFO - [roundtrip_01_1775821113955] tts_request_seen endpoint=/api/text_to_speech_stream provider=modelscope seg=None count=1
+2026-04-10 19:38:33,958 - INFO - [roundtrip_01_1775821113955] tts_provider=modelscope response_mimetype=audio/wav remote=127.0.0.1 ua='Python-urllib/3.12'
+2026-04-10 19:38:33,959 - INFO - [roundtrip_01_1775821113955] tts_stream_start provider=modelscope
+2026-04-10 19:38:33,959 - INFO - [roundtrip_01_1775821113955] tts_provider_attempt provider=modelscope attempt=1
+2026-04-10 19:38:33,959 - INFO - [roundtrip_01_1775821113955] tts_request_seen endpoint=/api/text_to_speech_stream provider=modelscope seg=None count=2
+2026-04-10 19:38:33,959 - INFO - [roundtrip_01_1775821113955] tts_provider_select provider=modelscope(mapped_to=bailian)
+websocket closed due to Handshake status 401 Unauthorized -+-+- {'x-request-id': '4443c2bf-7ff0-9759-bdd8-6607b09b6d67', 'content-type': 'application/json', 'content-length': '114', 'x-envoy-upstream-service-time': '5', 'date': 'Fri, 10 Apr 2026 11:38:34 GMT', 'server': 'istio-envoy', 'req-cost-time': '5', 'req-arrive-time': '1775821114450', 'resp-start-time': '1775821114455', 'vary': 'Accept-Encoding', 'connection': 'close'} -+-+- b'{"code":"InvalidApiKey","message":"Invalid API-key provided.","request_id":"4443c2bf-7ff0-9759-bdd8-6607b09b6d67"}'
+2026-04-10 19:38:34,684 - ERROR - error from callback <bound method SpeechSynthesizer.on_error of <dashscope.audio.tts_v2.speech_synthesizer.SpeechSynthesizer object at 0x000001ABDDB7D820>>: websocket closed due to Handshake status 401 Unauthorized -+-+- {'x-request-id': '4443c2bf-7ff0-9759-bdd8-6607b09b6d67', 'content-type': 'application/json', 'content-length': '114', 'x-envoy-upstream-service-time': '5', 'date': 'Fri, 10 Apr 2026 11:38:34 GMT', 'server': 'istio-envoy', 'req-cost-time': '5', 'req-arrive-time': '1775821114450', 'resp-start-time': '1775821114455', 'vary': 'Accept-Encoding', 'connection': 'close'} -+-+- b'{"code":"InvalidApiKey","message":"Invalid API-key provided.","request_id":"4443c2bf-7ff0-9759-bdd8-6607b09b6d67"}'
+2026-04-10 19:38:34,684 - ERROR - Handshake status 401 Unauthorized -+-+- {'x-request-id': '4443c2bf-7ff0-9759-bdd8-6607b09b6d67', 'content-type': 'application/json', 'content-length': '114', 'x-envoy-upstream-service-time': '5', 'date': 'Fri, 10 Apr 2026 11:38:34 GMT', 'server': 'istio-envoy', 'req-cost-time': '5', 'req-arrive-time': '1775821114450', 'resp-start-time': '1775821114455', 'vary': 'Accept-Encoding', 'connection': 'close'} -+-+- b'{"code":"InvalidApiKey","message":"Invalid API-key provided.","request_id":"4443c2bf-7ff0-9759-bdd8-6607b09b6d67"}' - goodbye
+2026-04-10 19:38:39,520 - ERROR - [roundtrip_01_1775821113955] dashscope_tts_exception websocket connection could not established within 5s. Please check your network connection, firewall settings, or server status.
+Traceback (most recent call last):
+  File "D:\ProjectPackage\RagInt\backend\services\tts\providers\bailian.py", line 309, in stream_bailian_tts_dashscope
+    pool = _dashscope_get_pool(pool_max_size)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ProjectPackage\RagInt\backend\services\tts\providers\bailian.py", line 49, in _dashscope_get_pool
+    _DASHSCOPE_POOL = SpeechSynthesizerObjectPool(max_size=max(1, int(max_size)))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\BJB110\AppData\Local\Programs\Python\Python312\Lib\site-packages\dashscope\audio\tts_v2\speech_synthesizer.py", line 841, in __init__
+    tmpPoolObject.synthesizer._SpeechSynthesizer__connect()
+  File "C:\Users\BJB110\AppData\Local\Programs\Python\Python312\Lib\site-packages\dashscope\audio\tts_v2\speech_synthesizer.py", line 395, in __connect
+    raise TimeoutError(
+TimeoutError: websocket connection could not established within 5s. Please check your network connection, firewall settings, or server status.
+2026-04-10 19:38:39,530 - ERROR - [roundtrip_01_1775821113955] tts_provider_attempt_failed provider=modelscope err=websocket connection could not established within 5s. Please check your network connection, firewall settings, or server status.
+Traceback (most recent call last):
+  File "D:\ProjectPackage\RagInt\backend\api\tts_streaming.py", line 113, in generate_streaming_tts_audio
+    for chunk in deps.tts_service.stream(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ProjectPackage\RagInt\backend\services\tts_service.py", line 139, in stream
+    yield from stream_tts(
+  File "D:\ProjectPackage\RagInt\backend\services\tts\registry.py", line 108, in stream_tts
+    yield from stream_bailian_tts(text=text, request_id=request_id, config=config, logger=logger, cancel_event=cancel_event)
+  File "D:\ProjectPackage\RagInt\backend\services\tts\providers\bailian.py", line 76, in stream_bailian_tts
+    for chunk in stream_bailian_tts_dashscope(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ProjectPackage\RagInt\backend\services\tts\providers\bailian.py", line 309, in stream_bailian_tts_dashscope
+    pool = _dashscope_get_pool(pool_max_size)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ProjectPackage\RagInt\backend\services\tts\providers\bailian.py", line 49, in _dashscope_get_pool
+    _DASHSCOPE_POOL = SpeechSynthesizerObjectPool(max_size=max(1, int(max_size)))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\BJB110\AppData\Local\Programs\Python\Python312\Lib\site-packages\dashscope\audio\tts_v2\speech_synthesizer.py", line 841, in __init__
+    tmpPoolObject.synthesizer._SpeechSynthesizer__connect()
+  File "C:\Users\BJB110\AppData\Local\Programs\Python\Python312\Lib\site-packages\dashscope\audio\tts_v2\speech_synthesizer.py", line 395, in __connect
+    raise TimeoutError(
+TimeoutError: websocket connection could not established within 5s. Please check your network connection, firewall settings, or server status.
+2026-04-10 19:38:39,530 - ERROR - [roundtrip_01_1775821113955] tts_stream_exception websocket connection could not established within 5s. Please check your network connection, firewall settings, or server status. provider=modelscope
+Traceback (most recent call last):
+  File "D:\ProjectPackage\RagInt\backend\api\tts_streaming.py", line 113, in generate_streaming_tts_audio
+    for chunk in deps.tts_service.stream(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ProjectPackage\RagInt\backend\services\tts_service.py", line 139, in stream
+    yield from stream_tts(
+  File "D:\ProjectPackage\RagInt\backend\services\tts\registry.py", line 108, in stream_tts
+    yield from stream_bailian_tts(text=text, request_id=request_id, config=config, logger=logger, cancel_event=cancel_event)
+  File "D:\ProjectPackage\RagInt\backend\services\tts\providers\bailian.py", line 76, in stream_bailian_tts
+    for chunk in stream_bailian_tts_dashscope(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ProjectPackage\RagInt\backend\services\tts\providers\bailian.py", line 309, in stream_bailian_tts_dashscope
+    pool = _dashscope_get_pool(pool_max_size)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ProjectPackage\RagInt\backend\services\tts\providers\bailian.py", line 49, in _dashscope_get_pool
+    _DASHSCOPE_POOL = SpeechSynthesizerObjectPool(max_size=max(1, int(max_size)))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\BJB110\AppData\Local\Programs\Python\Python312\Lib\site-packages\dashscope\audio\tts_v2\speech_synthesizer.py", line 841, in __init__
+    tmpPoolObject.synthesizer._SpeechSynthesizer__connect()
+  File "C:\Users\BJB110\AppData\Local\Programs\Python\Python312\Lib\site-packages\dashscope\audio\tts_v2\speech_synthesizer.py", line 395, in __connect
+    raise TimeoutError(
+TimeoutError: websocket connection could not established within 5s. Please check your network connection, firewall settings, or server status.
+2026-04-10 19:38:39,556 - INFO - 收到流式TTS请求
+2026-04-10 19:38:39,556 - INFO - 流式TTS请求数据(POST): {'text': '请开始讲解下一站。', 'request_id': 'roundtrip_02_1775821119554', 'client_id': 'tts_asr_roundtrip_harness', 'tts_provider': 'modelscope'}
+2026-04-10 19:38:39,556 - INFO - [roundtrip_02_1775821119554] tts_request_received endpoint=/api/text_to_speech_stream method=POST chars=9 seg=None preview='请开始讲解下一站。'
+2026-04-10 19:38:39,557 - INFO - [roundtrip_02_1775821119554] tts_request_seen endpoint=/api/text_to_speech_stream provider=modelscope seg=None count=1
+2026-04-10 19:38:39,558 - INFO - [roundtrip_02_1775821119554] tts_provider=modelscope response_mimetype=audio/wav remote=127.0.0.1 ua='Python-urllib/3.12'
+2026-04-10 19:38:39,558 - INFO - [roundtrip_02_1775821119554] tts_stream_start provider=modelscope
+2026-04-10 19:38:39,558 - INFO - [roundtrip_02_1775821119554] tts_provider_attempt provider=modelscope attempt=1
+2026-04-10 19:38:39,558 - INFO - [roundtrip_02_1775821119554] tts_request_seen endpoint=/api/text_to_speech_stream provider=modelscope seg=None count=2
+2026-04-10 19:38:39,558 - INFO - [roundtrip_02_1775821119554] tts_provider_select provider=modelscope(mapped_to=bailian)
+websocket closed due to Handshake status 401 Unauthorized -+-+- {'x-request-id': 'cfad7b3a-f4e4-9d36-a4a1-5cd4484af9ae', 'content-type': 'application/json', 'content-length': '114', 'x-envoy-upstream-service-time': '3', 'date': 'Fri, 10 Apr 2026 11:38:39 GMT', 'server': 'istio-envoy', 'req-cost-time': '3', 'req-arrive-time': '1775821119482', 'resp-start-time': '1775821119486', 'vary': 'Accept-Encoding', 'connection': 'close'} -+-+- b'{"code":"InvalidApiKey","message":"Invalid API-key provided.","request_id":"cfad7b3a-f4e4-9d36-a4a1-5cd4484af9ae"}'
+2026-04-10 19:38:39,717 - ERROR - error from callback <bound method SpeechSynthesizer.on_error of <dashscope.audio.tts_v2.speech_synthesizer.SpeechSynthesizer object at 0x000001ABDCD67440>>: websocket closed due to Handshake status 401 Unauthorized -+-+- {'x-request-id': 'cfad7b3a-f4e4-9d36-a4a1-5cd4484af9ae', 'content-type': 'application/json', 'content-length': '114', 'x-envoy-upstream-service-time': '3', 'date': 'Fri, 10 Apr 2026 11:38:39 GMT', 'server': 'istio-envoy', 'req-cost-time': '3', 'req-arrive-time': '1775821119482', 'resp-start-time': '1775821119486', 'vary': 'Accept-Encoding', 'connection': 'close'} -+-+- b'{"code":"InvalidApiKey","message":"Invalid API-key provided.","request_id":"cfad7b3a-f4e4-9d36-a4a1-5cd4484af9ae"}'
+2026-04-10 19:38:39,717 - ERROR - Handshake status 401 Unauthorized -+-+- {'x-request-id': 'cfad7b3a-f4e4-9d36-a4a1-5cd4484af9ae', 'content-type': 'application/json', 'content-length': '114', 'x-envoy-upstream-service-time': '3', 'date': 'Fri, 10 Apr 2026 11:38:39 GMT', 'server': 'istio-envoy', 'req-cost-time': '3', 'req-arrive-time': '1775821119482', 'resp-start-time': '1775821119486', 'vary': 'Accept-Encoding', 'connection': 'close'} -+-+- b'{"code":"InvalidApiKey","message":"Invalid API-key provided.","request_id":"cfad7b3a-f4e4-9d36-a4a1-5cd4484af9ae"}' - goodbye
+2026-04-10 19:38:44,576 - ERROR - [roundtrip_02_1775821119554] dashscope_tts_exception websocket connection could not established within 5s. Please check your network connection, firewall settings, or server status.
+Traceback (most recent call last):
+  File "D:\ProjectPackage\RagInt\backend\services\tts\providers\bailian.py", line 309, in stream_bailian_tts_dashscope
+    pool = _dashscope_get_pool(pool_max_size)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ProjectPackage\RagInt\backend\services\tts\providers\bailian.py", line 49, in _dashscope_get_pool
+    _DASHSCOPE_POOL = SpeechSynthesizerObjectPool(max_size=max(1, int(max_size)))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\BJB110\AppData\Local\Programs\Python\Python312\Lib\site-packages\dashscope\audio\tts_v2\speech_synthesizer.py", line 841, in __init__
+    tmpPoolObject.synthesizer._SpeechSynthesizer__connect()
+  File "C:\Users\BJB110\AppData\Local\Programs\Python\Python312\Lib\site-packages\dashscope\audio\tts_v2\speech_synthesizer.py", line 395, in __connect
+    raise TimeoutError(
+TimeoutError: websocket connection could not established within 5s. Please check your network connection, firewall settings, or server status.
+2026-04-10 19:38:44,577 - ERROR - [roundtrip_02_1775821119554] tts_provider_attempt_failed provider=modelscope err=websocket connection could not established within 5s. Please check your network connection, firewall settings, or server status.
+Traceback (most recent call last):
+  File "D:\ProjectPackage\RagInt\backend\api\tts_streaming.py", line 113, in generate_streaming_tts_audio
+    for chunk in deps.tts_service.stream(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ProjectPackage\RagInt\backend\services\tts_service.py", line 139, in stream
+    yield from stream_tts(
+  File "D:\ProjectPackage\RagInt\backend\services\tts\registry.py", line 108, in stream_tts
+    yield from stream_bailian_tts(text=text, request_id=request_id, config=config, logger=logger, cancel_event=cancel_event)
+  File "D:\ProjectPackage\RagInt\backend\services\tts\providers\bailian.py", line 76, in stream_bailian_tts
+    for chunk in stream_bailian_tts_dashscope(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ProjectPackage\RagInt\backend\services\tts\providers\bailian.py", line 309, in stream_bailian_tts_dashscope
+    pool = _dashscope_get_pool(pool_max_size)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ProjectPackage\RagInt\backend\services\tts\providers\bailian.py", line 49, in _dashscope_get_pool
+    _DASHSCOPE_POOL = SpeechSynthesizerObjectPool(max_size=max(1, int(max_size)))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\BJB110\AppData\Local\Programs\Python\Python312\Lib\site-packages\dashscope\audio\tts_v2\speech_synthesizer.py", line 841, in __init__
+    tmpPoolObject.synthesizer._SpeechSynthesizer__connect()
+  File "C:\Users\BJB110\AppData\Local\Programs\Python\Python312\Lib\site-packages\dashscope\audio\tts_v2\speech_synthesizer.py", line 395, in __connect
+    raise TimeoutError(
+TimeoutError: websocket connection could not established within 5s. Please check your network connection, firewall settings, or server status.
+2026-04-10 19:38:44,577 - ERROR - [roundtrip_02_1775821119554] tts_stream_exception websocket connection could not established within 5s. Please check your network connection, firewall settings, or server status. provider=modelscope
+Traceback (most recent call last):
+  File "D:\ProjectPackage\RagInt\backend\api\tts_streaming.py", line 113, in generate_streaming_tts_audio
+    for chunk in deps.tts_service.stream(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ProjectPackage\RagInt\backend\services\tts_service.py", line 139, in stream
+    yield from stream_tts(
+  File "D:\ProjectPackage\RagInt\backend\services\tts\registry.py", line 108, in stream_tts
+    yield from stream_bailian_tts(text=text, request_id=request_id, config=config, logger=logger, cancel_event=cancel_event)
+  File "D:\ProjectPackage\RagInt\backend\services\tts\providers\bailian.py", line 76, in stream_bailian_tts
+    for chunk in stream_bailian_tts_dashscope(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ProjectPackage\RagInt\backend\services\tts\providers\bailian.py", line 309, in stream_bailian_tts_dashscope
+    pool = _dashscope_get_pool(pool_max_size)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ProjectPackage\RagInt\backend\services\tts\providers\bailian.py", line 49, in _dashscope_get_pool
+    _DASHSCOPE_POOL = SpeechSynthesizerObjectPool(max_size=max(1, int(max_size)))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\BJB110\AppData\Local\Programs\Python\Python312\Lib\site-packages\dashscope\audio\tts_v2\speech_synthesizer.py", line 841, in __init__
+    tmpPoolObject.synthesizer._SpeechSynthesizer__connect()
+  File "C:\Users\BJB110\AppData\Local\Programs\Python\Python312\Lib\site-packages\dashscope\audio\tts_v2\speech_synthesizer.py", line 395, in __connect
+    raise TimeoutError(
+TimeoutError: websocket connection could not established within 5s. Please check your network connection, firewall settings, or server status.
+2026-04-10 19:38:44,597 - INFO - 收到流式TTS请求
+2026-04-10 19:38:44,597 - INFO - 流式TTS请求数据(POST): {'text': '今天的温度是二十三点五摄氏度。', 'request_id': 'roundtrip_03_1775821124596', 'client_id': 'tts_asr_roundtrip_harness', 'tts_provider': 'modelscope'}
+2026-04-10 19:38:44,598 - INFO - [roundtrip_03_1775821124596] tts_request_received endpoint=/api/text_to_speech_stream method=POST chars=15 seg=None preview='今天的温度是二十三点五摄氏度。'
+2026-04-10 19:38:44,599 - INFO - [roundtrip_03_1775821124596] tts_request_seen endpoint=/api/text_to_speech_stream provider=modelscope seg=None count=1
+2026-04-10 19:38:44,599 - INFO - [roundtrip_03_1775821124596] tts_provider=modelscope response_mimetype=audio/wav remote=127.0.0.1 ua='Python-urllib/3.12'
+2026-04-10 19:38:44,599 - INFO - [roundtrip_03_1775821124596] tts_stream_start provider=modelscope
+2026-04-10 19:38:44,599 - INFO - [roundtrip_03_1775821124596] tts_provider_attempt provider=modelscope attempt=1
+2026-04-10 19:38:44,599 - INFO - [roundtrip_03_1775821124596] tts_request_seen endpoint=/api/text_to_speech_stream provider=modelscope seg=None count=2
+2026-04-10 19:38:44,599 - INFO - [roundtrip_03_1775821124596] tts_provider_select provider=modelscope(mapped_to=bailian)
+websocket closed due to Handshake status 401 Unauthorized -+-+- {'x-request-id': '472d7d06-35de-9fc4-96b0-db3034e52953', 'content-type': 'application/json', 'content-length': '114', 'x-envoy-upstream-service-time': '8', 'date': 'Fri, 10 Apr 2026 11:38:44 GMT', 'server': 'istio-envoy', 'req-cost-time': '8', 'req-arrive-time': '1775821124534', 'resp-start-time': '1775821124543', 'vary': 'Accept-Encoding', 'connection': 'close'} -+-+- b'{"code":"InvalidApiKey","message":"Invalid API-key provided.","request_id":"472d7d06-35de-9fc4-96b0-db3034e52953"}'
+2026-04-10 19:38:44,776 - ERROR - error from callback <bound method SpeechSynthesizer.on_error of <dashscope.audio.tts_v2.speech_synthesizer.SpeechSynthesizer object at 0x000001ABDECC5550>>: websocket closed due to Handshake status 401 Unauthorized -+-+- {'x-request-id': '472d7d06-35de-9fc4-96b0-db3034e52953', 'content-type': 'application/json', 'content-length': '114', 'x-envoy-upstream-service-time': '8', 'date': 'Fri, 10 Apr 2026 11:38:44 GMT', 'server': 'istio-envoy', 'req-cost-time': '8', 'req-arrive-time': '1775821124534', 'resp-start-time': '1775821124543', 'vary': 'Accept-Encoding', 'connection': 'close'} -+-+- b'{"code":"InvalidApiKey","message":"Invalid API-key provided.","request_id":"472d7d06-35de-9fc4-96b0-db3034e52953"}'
+2026-04-10 19:38:44,776 - ERROR - Handshake status 401 Unauthorized -+-+- {'x-request-id': '472d7d06-35de-9fc4-96b0-db3034e52953', 'content-type': 'application/json', 'content-length': '114', 'x-envoy-upstream-service-time': '8', 'date': 'Fri, 10 Apr 2026 11:38:44 GMT', 'server': 'istio-envoy', 'req-cost-time': '8', 'req-arrive-time': '1775821124534', 'resp-start-time': '1775821124543', 'vary': 'Accept-Encoding', 'connection': 'close'} -+-+- b'{"code":"InvalidApiKey","message":"Invalid API-key provided.","request_id":"472d7d06-35de-9fc4-96b0-db3034e52953"}' - goodbye
+2026-04-10 19:38:49,617 - ERROR - [roundtrip_03_1775821124596] dashscope_tts_exception websocket connection could not established within 5s. Please check your network connection, firewall settings, or server status.
+Traceback (most recent call last):
+  File "D:\ProjectPackage\RagInt\backend\services\tts\providers\bailian.py", line 309, in stream_bailian_tts_dashscope
+    pool = _dashscope_get_pool(pool_max_size)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ProjectPackage\RagInt\backend\services\tts\providers\bailian.py", line 49, in _dashscope_get_pool
+    _DASHSCOPE_POOL = SpeechSynthesizerObjectPool(max_size=max(1, int(max_size)))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\BJB110\AppData\Local\Programs\Python\Python312\Lib\site-packages\dashscope\audio\tts_v2\speech_synthesizer.py", line 841, in __init__
+    tmpPoolObject.synthesizer._SpeechSynthesizer__connect()
+  File "C:\Users\BJB110\AppData\Local\Programs\Python\Python312\Lib\site-packages\dashscope\audio\tts_v2\speech_synthesizer.py", line 395, in __connect
+    raise TimeoutError(
+TimeoutError: websocket connection could not established within 5s. Please check your network connection, firewall settings, or server status.
+2026-04-10 19:38:49,617 - ERROR - [roundtrip_03_1775821124596] tts_provider_attempt_failed provider=modelscope err=websocket connection could not established within 5s. Please check your network connection, firewall settings, or server status.
+Traceback (most recent call last):
+  File "D:\ProjectPackage\RagInt\backend\api\tts_streaming.py", line 113, in generate_streaming_tts_audio
+    for chunk in deps.tts_service.stream(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ProjectPackage\RagInt\backend\services\tts_service.py", line 139, in stream
+    yield from stream_tts(
+  File "D:\ProjectPackage\RagInt\backend\services\tts\registry.py", line 108, in stream_tts
+    yield from stream_bailian_tts(text=text, request_id=request_id, config=config, logger=logger, cancel_event=cancel_event)
+  File "D:\ProjectPackage\RagInt\backend\services\tts\providers\bailian.py", line 76, in stream_bailian_tts
+    for chunk in stream_bailian_tts_dashscope(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ProjectPackage\RagInt\backend\services\tts\providers\bailian.py", line 309, in stream_bailian_tts_dashscope
+    pool = _dashscope_get_pool(pool_max_size)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ProjectPackage\RagInt\backend\services\tts\providers\bailian.py", line 49, in _dashscope_get_pool
+    _DASHSCOPE_POOL = SpeechSynthesizerObjectPool(max_size=max(1, int(max_size)))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\BJB110\AppData\Local\Programs\Python\Python312\Lib\site-packages\dashscope\audio\tts_v2\speech_synthesizer.py", line 841, in __init__
+    tmpPoolObject.synthesizer._SpeechSynthesizer__connect()
+  File "C:\Users\BJB110\AppData\Local\Programs\Python\Python312\Lib\site-packages\dashscope\audio\tts_v2\speech_synthesizer.py", line 395, in __connect
+    raise TimeoutError(
+TimeoutError: websocket connection could not established within 5s. Please check your network connection, firewall settings, or server status.
+2026-04-10 19:38:49,617 - ERROR - [roundtrip_03_1775821124596] tts_stream_exception websocket connection could not established within 5s. Please check your network connection, firewall settings, or server status. provider=modelscope
+Traceback (most recent call last):
+  File "D:\ProjectPackage\RagInt\backend\api\tts_streaming.py", line 113, in generate_streaming_tts_audio
+    for chunk in deps.tts_service.stream(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ProjectPackage\RagInt\backend\services\tts_service.py", line 139, in stream
+    yield from stream_tts(
+  File "D:\ProjectPackage\RagInt\backend\services\tts\registry.py", line 108, in stream_tts
+    yield from stream_bailian_tts(text=text, request_id=request_id, config=config, logger=logger, cancel_event=cancel_event)
+  File "D:\ProjectPackage\RagInt\backend\services\tts\providers\bailian.py", line 76, in stream_bailian_tts
+    for chunk in stream_bailian_tts_dashscope(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ProjectPackage\RagInt\backend\services\tts\providers\bailian.py", line 309, in stream_bailian_tts_dashscope
+    pool = _dashscope_get_pool(pool_max_size)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ProjectPackage\RagInt\backend\services\tts\providers\bailian.py", line 49, in _dashscope_get_pool
+    _DASHSCOPE_POOL = SpeechSynthesizerObjectPool(max_size=max(1, int(max_size)))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\BJB110\AppData\Local\Programs\Python\Python312\Lib\site-packages\dashscope\audio\tts_v2\speech_synthesizer.py", line 841, in __init__
+    tmpPoolObject.synthesizer._SpeechSynthesizer__connect()
+  File "C:\Users\BJB110\AppData\Local\Programs\Python\Python312\Lib\site-packages\dashscope\audio\tts_v2\speech_synthesizer.py", line 395, in __connect
+    raise TimeoutError(
+TimeoutError: websocket connection could not established within 5s. Please check your network connection, firewall settings, or server status.
+2026-04-10 19:38:49,642 - INFO - 收到流式TTS请求
+2026-04-10 19:38:49,643 - INFO - 流式TTS请求数据(POST): {'text': '请把CPU、GPU和AI模型的区别简单说明一下。', 'request_id': 'roundtrip_04_1775821129641', 'client_id': 'tts_asr_roundtrip_harness', 'tts_provider': 'modelscope'}
+2026-04-10 19:38:49,643 - INFO - [roundtrip_04_1775821129641] tts_request_received endpoint=/api/text_to_speech_stream method=POST chars=24 seg=None preview='请把CPU、GPU和AI模型的区别简单说明一下。'
+2026-04-10 19:38:49,644 - INFO - [roundtrip_04_1775821129641] tts_request_seen endpoint=/api/text_to_speech_stream provider=modelscope seg=None count=1
+2026-04-10 19:38:49,644 - INFO - [roundtrip_04_1775821129641] tts_provider=modelscope response_mimetype=audio/wav remote=127.0.0.1 ua='Python-urllib/3.12'
+2026-04-10 19:38:49,644 - INFO - [roundtrip_04_1775821129641] tts_stream_start provider=modelscope
+2026-04-10 19:38:49,644 - INFO - [roundtrip_04_1775821129641] tts_provider_attempt provider=modelscope attempt=1
+2026-04-10 19:38:49,644 - INFO - [roundtrip_04_1775821129641] tts_request_seen endpoint=/api/text_to_speech_stream provider=modelscope seg=None count=2
+2026-04-10 19:38:49,644 - INFO - [roundtrip_04_1775821129641] tts_provider_select provider=modelscope(mapped_to=bailian)
+websocket closed due to Handshake status 401 Unauthorized -+-+- {'x-request-id': '55cde2ae-28da-9e49-b12e-bd2ba256103f', 'content-type': 'application/json', 'content-length': '114', 'x-envoy-upstream-service-time': '6', 'date': 'Fri, 10 Apr 2026 11:38:49 GMT', 'server': 'istio-envoy', 'req-cost-time': '7', 'req-arrive-time': '1775821129567', 'resp-start-time': '1775821129574', 'vary': 'Accept-Encoding', 'connection': 'close'} -+-+- b'{"code":"InvalidApiKey","message":"Invalid API-key provided.","request_id":"55cde2ae-28da-9e49-b12e-bd2ba256103f"}'
+2026-04-10 19:38:49,811 - ERROR - error from callback <bound method SpeechSynthesizer.on_error of <dashscope.audio.tts_v2.speech_synthesizer.SpeechSynthesizer object at 0x000001ABDECC6EA0>>: websocket closed due to Handshake status 401 Unauthorized -+-+- {'x-request-id': '55cde2ae-28da-9e49-b12e-bd2ba256103f', 'content-type': 'application/json', 'content-length': '114', 'x-envoy-upstream-service-time': '6', 'date': 'Fri, 10 Apr 2026 11:38:49 GMT', 'server': 'istio-envoy', 'req-cost-time': '7', 'req-arrive-time': '1775821129567', 'resp-start-time': '1775821129574', 'vary': 'Accept-Encoding', 'connection': 'close'} -+-+- b'{"code":"InvalidApiKey","message":"Invalid API-key provided.","request_id":"55cde2ae-28da-9e49-b12e-bd2ba256103f"}'
+2026-04-10 19:38:49,811 - ERROR - Handshake status 401 Unauthorized -+-+- {'x-request-id': '55cde2ae-28da-9e49-b12e-bd2ba256103f', 'content-type': 'application/json', 'content-length': '114', 'x-envoy-upstream-service-time': '6', 'date': 'Fri, 10 Apr 2026 11:38:49 GMT', 'server': 'istio-envoy', 'req-cost-time': '7', 'req-arrive-time': '1775821129567', 'resp-start-time': '1775821129574', 'vary': 'Accept-Encoding', 'connection': 'close'} -+-+- b'{"code":"InvalidApiKey","message":"Invalid API-key provided.","request_id":"55cde2ae-28da-9e49-b12e-bd2ba256103f"}' - goodbye
+2026-04-10 19:38:54,661 - ERROR - [roundtrip_04_1775821129641] dashscope_tts_exception websocket connection could not established within 5s. Please check your network connection, firewall settings, or server status.
+Traceback (most recent call last):
+  File "D:\ProjectPackage\RagInt\backend\services\tts\providers\bailian.py", line 309, in stream_bailian_tts_dashscope
+    pool = _dashscope_get_pool(pool_max_size)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ProjectPackage\RagInt\backend\services\tts\providers\bailian.py", line 49, in _dashscope_get_pool
+    _DASHSCOPE_POOL = SpeechSynthesizerObjectPool(max_size=max(1, int(max_size)))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\BJB110\AppData\Local\Programs\Python\Python312\Lib\site-packages\dashscope\audio\tts_v2\speech_synthesizer.py", line 841, in __init__
+    tmpPoolObject.synthesizer._SpeechSynthesizer__connect()
+  File "C:\Users\BJB110\AppData\Local\Programs\Python\Python312\Lib\site-packages\dashscope\audio\tts_v2\speech_synthesizer.py", line 395, in __connect
+    raise TimeoutError(
+TimeoutError: websocket connection could not established within 5s. Please check your network connection, firewall settings, or server status.
+2026-04-10 19:38:54,661 - ERROR - [roundtrip_04_1775821129641] tts_provider_attempt_failed provider=modelscope err=websocket connection could not established within 5s. Please check your network connection, firewall settings, or server status.
+Traceback (most recent call last):
+  File "D:\ProjectPackage\RagInt\backend\api\tts_streaming.py", line 113, in generate_streaming_tts_audio
+    for chunk in deps.tts_service.stream(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ProjectPackage\RagInt\backend\services\tts_service.py", line 139, in stream
+    yield from stream_tts(
+  File "D:\ProjectPackage\RagInt\backend\services\tts\registry.py", line 108, in stream_tts
+    yield from stream_bailian_tts(text=text, request_id=request_id, config=config, logger=logger, cancel_event=cancel_event)
+  File "D:\ProjectPackage\RagInt\backend\services\tts\providers\bailian.py", line 76, in stream_bailian_tts
+    for chunk in stream_bailian_tts_dashscope(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ProjectPackage\RagInt\backend\services\tts\providers\bailian.py", line 309, in stream_bailian_tts_dashscope
+    pool = _dashscope_get_pool(pool_max_size)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ProjectPackage\RagInt\backend\services\tts\providers\bailian.py", line 49, in _dashscope_get_pool
+    _DASHSCOPE_POOL = SpeechSynthesizerObjectPool(max_size=max(1, int(max_size)))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\BJB110\AppData\Local\Programs\Python\Python312\Lib\site-packages\dashscope\audio\tts_v2\speech_synthesizer.py", line 841, in __init__
+    tmpPoolObject.synthesizer._SpeechSynthesizer__connect()
+  File "C:\Users\BJB110\AppData\Local\Programs\Python\Python312\Lib\site-packages\dashscope\audio\tts_v2\speech_synthesizer.py", line 395, in __connect
+    raise TimeoutError(
+TimeoutError: websocket connection could not established within 5s. Please check your network connection, firewall settings, or server status.
+2026-04-10 19:38:54,661 - ERROR - [roundtrip_04_1775821129641] tts_stream_exception websocket connection could not established within 5s. Please check your network connection, firewall settings, or server status. provider=modelscope
+Traceback (most recent call last):
+  File "D:\ProjectPackage\RagInt\backend\api\tts_streaming.py", line 113, in generate_streaming_tts_audio
+    for chunk in deps.tts_service.stream(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ProjectPackage\RagInt\backend\services\tts_service.py", line 139, in stream
+    yield from stream_tts(
+  File "D:\ProjectPackage\RagInt\backend\services\tts\registry.py", line 108, in stream_tts
+    yield from stream_bailian_tts(text=text, request_id=request_id, config=config, logger=logger, cancel_event=cancel_event)
+  File "D:\ProjectPackage\RagInt\backend\services\tts\providers\bailian.py", line 76, in stream_bailian_tts
+    for chunk in stream_bailian_tts_dashscope(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ProjectPackage\RagInt\backend\services\tts\providers\bailian.py", line 309, in stream_bailian_tts_dashscope
+    pool = _dashscope_get_pool(pool_max_size)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ProjectPackage\RagInt\backend\services\tts\providers\bailian.py", line 49, in _dashscope_get_pool
+    _DASHSCOPE_POOL = SpeechSynthesizerObjectPool(max_size=max(1, int(max_size)))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\BJB110\AppData\Local\Programs\Python\Python312\Lib\site-packages\dashscope\audio\tts_v2\speech_synthesizer.py", line 841, in __init__
+    tmpPoolObject.synthesizer._SpeechSynthesizer__connect()
+  File "C:\Users\BJB110\AppData\Local\Programs\Python\Python312\Lib\site-packages\dashscope\audio\tts_v2\speech_synthesizer.py", line 395, in __connect
+    raise TimeoutError(
+TimeoutError: websocket connection could not established within 5s. Please check your network connection, firewall settings, or server status.
+2026-04-10 19:38:54,684 - INFO - 收到流式TTS请求
+2026-04-10 19:38:54,684 - INFO - 流式TTS请求数据(POST): {'text': '我想了解北京中轴线和上海外滩在城市文化展示上的不同。', 'request_id': 'roundtrip_05_1775821134683', 'client_id': 'tts_asr_roundtrip_harness', 'tts_provider': 'modelscope'}
+2026-04-10 19:38:54,684 - INFO - [roundtrip_05_1775821134683] tts_request_received endpoint=/api/text_to_speech_stream method=POST chars=26 seg=None preview='我想了解北京中轴线和上海外滩在城市文化展示上的不同。'
+2026-04-10 19:38:54,685 - INFO - [roundtrip_05_1775821134683] tts_request_seen endpoint=/api/text_to_speech_stream provider=modelscope seg=None count=1
+2026-04-10 19:38:54,685 - INFO - [roundtrip_05_1775821134683] tts_provider=modelscope response_mimetype=audio/wav remote=127.0.0.1 ua='Python-urllib/3.12'
+2026-04-10 19:38:54,685 - INFO - [roundtrip_05_1775821134683] tts_stream_start provider=modelscope
+2026-04-10 19:38:54,685 - INFO - [roundtrip_05_1775821134683] tts_provider_attempt provider=modelscope attempt=1
+2026-04-10 19:38:54,686 - INFO - [roundtrip_05_1775821134683] tts_request_seen endpoint=/api/text_to_speech_stream provider=modelscope seg=None count=2
+2026-04-10 19:38:54,686 - INFO - [roundtrip_05_1775821134683] tts_provider_select provider=modelscope(mapped_to=bailian)
+websocket closed due to Handshake status 401 Unauthorized -+-+- {'x-request-id': 'd73b609a-83c9-9655-93e5-abf5a57f82b6', 'content-type': 'application/json', 'content-length': '114', 'x-envoy-upstream-service-time': '5', 'date': 'Fri, 10 Apr 2026 11:38:54 GMT', 'server': 'istio-envoy', 'req-cost-time': '5', 'req-arrive-time': '1775821134610', 'resp-start-time': '1775821134616', 'vary': 'Accept-Encoding', 'connection': 'close'} -+-+- b'{"code":"InvalidApiKey","message":"Invalid API-key provided.","request_id":"d73b609a-83c9-9655-93e5-abf5a57f82b6"}'
+2026-04-10 19:38:54,848 - ERROR - error from callback <bound method SpeechSynthesizer.on_error of <dashscope.audio.tts_v2.speech_synthesizer.SpeechSynthesizer object at 0x000001ABDECC6150>>: websocket closed due to Handshake status 401 Unauthorized -+-+- {'x-request-id': 'd73b609a-83c9-9655-93e5-abf5a57f82b6', 'content-type': 'application/json', 'content-length': '114', 'x-envoy-upstream-service-time': '5', 'date': 'Fri, 10 Apr 2026 11:38:54 GMT', 'server': 'istio-envoy', 'req-cost-time': '5', 'req-arrive-time': '1775821134610', 'resp-start-time': '1775821134616', 'vary': 'Accept-Encoding', 'connection': 'close'} -+-+- b'{"code":"InvalidApiKey","message":"Invalid API-key provided.","request_id":"d73b609a-83c9-9655-93e5-abf5a57f82b6"}'
+2026-04-10 19:38:54,848 - ERROR - Handshake status 401 Unauthorized -+-+- {'x-request-id': 'd73b609a-83c9-9655-93e5-abf5a57f82b6', 'content-type': 'application/json', 'content-length': '114', 'x-envoy-upstream-service-time': '5', 'date': 'Fri, 10 Apr 2026 11:38:54 GMT', 'server': 'istio-envoy', 'req-cost-time': '5', 'req-arrive-time': '1775821134610', 'resp-start-time': '1775821134616', 'vary': 'Accept-Encoding', 'connection': 'close'} -+-+- b'{"code":"InvalidApiKey","message":"Invalid API-key provided.","request_id":"d73b609a-83c9-9655-93e5-abf5a57f82b6"}' - goodbye
+2026-04-10 19:38:59,702 - ERROR - [roundtrip_05_1775821134683] dashscope_tts_exception websocket connection could not established within 5s. Please check your network connection, firewall settings, or server status.
+Traceback (most recent call last):
+  File "D:\ProjectPackage\RagInt\backend\services\tts\providers\bailian.py", line 309, in stream_bailian_tts_dashscope
+    pool = _dashscope_get_pool(pool_max_size)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ProjectPackage\RagInt\backend\services\tts\providers\bailian.py", line 49, in _dashscope_get_pool
+    _DASHSCOPE_POOL = SpeechSynthesizerObjectPool(max_size=max(1, int(max_size)))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\BJB110\AppData\Local\Programs\Python\Python312\Lib\site-packages\dashscope\audio\tts_v2\speech_synthesizer.py", line 841, in __init__
+    tmpPoolObject.synthesizer._SpeechSynthesizer__connect()
+  File "C:\Users\BJB110\AppData\Local\Programs\Python\Python312\Lib\site-packages\dashscope\audio\tts_v2\speech_synthesizer.py", line 395, in __connect
+    raise TimeoutError(
+TimeoutError: websocket connection could not established within 5s. Please check your network connection, firewall settings, or server status.
+2026-04-10 19:38:59,702 - ERROR - [roundtrip_05_1775821134683] tts_provider_attempt_failed provider=modelscope err=websocket connection could not established within 5s. Please check your network connection, firewall settings, or server status.
+Traceback (most recent call last):
+  File "D:\ProjectPackage\RagInt\backend\api\tts_streaming.py", line 113, in generate_streaming_tts_audio
+    for chunk in deps.tts_service.stream(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ProjectPackage\RagInt\backend\services\tts_service.py", line 139, in stream
+    yield from stream_tts(
+  File "D:\ProjectPackage\RagInt\backend\services\tts\registry.py", line 108, in stream_tts
+    yield from stream_bailian_tts(text=text, request_id=request_id, config=config, logger=logger, cancel_event=cancel_event)
+  File "D:\ProjectPackage\RagInt\backend\services\tts\providers\bailian.py", line 76, in stream_bailian_tts
+    for chunk in stream_bailian_tts_dashscope(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ProjectPackage\RagInt\backend\services\tts\providers\bailian.py", line 309, in stream_bailian_tts_dashscope
+    pool = _dashscope_get_pool(pool_max_size)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ProjectPackage\RagInt\backend\services\tts\providers\bailian.py", line 49, in _dashscope_get_pool
+    _DASHSCOPE_POOL = SpeechSynthesizerObjectPool(max_size=max(1, int(max_size)))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\BJB110\AppData\Local\Programs\Python\Python312\Lib\site-packages\dashscope\audio\tts_v2\speech_synthesizer.py", line 841, in __init__
+    tmpPoolObject.synthesizer._SpeechSynthesizer__connect()
+  File "C:\Users\BJB110\AppData\Local\Programs\Python\Python312\Lib\site-packages\dashscope\audio\tts_v2\speech_synthesizer.py", line 395, in __connect
+    raise TimeoutError(
+TimeoutError: websocket connection could not established within 5s. Please check your network connection, firewall settings, or server status.
+2026-04-10 19:38:59,703 - ERROR - [roundtrip_05_1775821134683] tts_stream_exception websocket connection could not established within 5s. Please check your network connection, firewall settings, or server status. provider=modelscope
+Traceback (most recent call last):
+  File "D:\ProjectPackage\RagInt\backend\api\tts_streaming.py", line 113, in generate_streaming_tts_audio
+    for chunk in deps.tts_service.stream(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ProjectPackage\RagInt\backend\services\tts_service.py", line 139, in stream
+    yield from stream_tts(
+  File "D:\ProjectPackage\RagInt\backend\services\tts\registry.py", line 108, in stream_tts
+    yield from stream_bailian_tts(text=text, request_id=request_id, config=config, logger=logger, cancel_event=cancel_event)
+  File "D:\ProjectPackage\RagInt\backend\services\tts\providers\bailian.py", line 76, in stream_bailian_tts
+    for chunk in stream_bailian_tts_dashscope(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ProjectPackage\RagInt\backend\services\tts\providers\bailian.py", line 309, in stream_bailian_tts_dashscope
+    pool = _dashscope_get_pool(pool_max_size)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ProjectPackage\RagInt\backend\services\tts\providers\bailian.py", line 49, in _dashscope_get_pool
+    _DASHSCOPE_POOL = SpeechSynthesizerObjectPool(max_size=max(1, int(max_size)))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\BJB110\AppData\Local\Programs\Python\Python312\Lib\site-packages\dashscope\audio\tts_v2\speech_synthesizer.py", line 841, in __init__
+    tmpPoolObject.synthesizer._SpeechSynthesizer__connect()
+  File "C:\Users\BJB110\AppData\Local\Programs\Python\Python312\Lib\site-packages\dashscope\audio\tts_v2\speech_synthesizer.py", line 395, in __connect
+    raise TimeoutError(
+TimeoutError: websocket connection could not established within 5s. Please check your network connection, firewall settings, or server status.
+2026-04-10 19:38:59,728 - INFO - 收到流式TTS请求
+2026-04-10 19:38:59,728 - INFO - 流式TTS请求数据(POST): {'text': '如果观众临时打断讲解并提出新的问题，系统应该先暂停当前播报，再继续处理新的语音输入。', 'request_id': 'roundtrip_06_1775821139727', 'client_id': 'tts_asr_roundtrip_harness', 'tts_provider': 'modelscope'}
+2026-04-10 19:38:59,728 - INFO - [roundtrip_06_1775821139727] tts_request_received endpoint=/api/text_to_speech_stream method=POST chars=42 seg=None preview='如果观众临时打断讲解并提出新的问题，系统应该先暂停当前播报，再继续处理新的语音输入。'
+2026-04-10 19:38:59,729 - INFO - [roundtrip_06_1775821139727] tts_request_seen endpoint=/api/text_to_speech_stream provider=modelscope seg=None count=1
+2026-04-10 19:38:59,729 - INFO - [roundtrip_06_1775821139727] tts_provider=modelscope response_mimetype=audio/wav remote=127.0.0.1 ua='Python-urllib/3.12'
+2026-04-10 19:38:59,729 - INFO - [roundtrip_06_1775821139727] tts_stream_start provider=modelscope
+2026-04-10 19:38:59,729 - INFO - [roundtrip_06_1775821139727] tts_provider_attempt provider=modelscope attempt=1
+2026-04-10 19:38:59,729 - INFO - [roundtrip_06_1775821139727] tts_request_seen endpoint=/api/text_to_speech_stream provider=modelscope seg=None count=2
+2026-04-10 19:38:59,729 - INFO - [roundtrip_06_1775821139727] tts_provider_select provider=modelscope(mapped_to=bailian)
+websocket closed due to Handshake status 401 Unauthorized -+-+- {'x-request-id': '8eb01fbd-42fa-962c-a4cf-e0495a29b22e', 'content-type': 'application/json', 'content-length': '114', 'x-envoy-upstream-service-time': '5', 'date': 'Fri, 10 Apr 2026 11:38:59 GMT', 'server': 'istio-envoy', 'req-cost-time': '5', 'req-arrive-time': '1775821139645', 'resp-start-time': '1775821139651', 'vary': 'Accept-Encoding', 'connection': 'close'} -+-+- b'{"code":"InvalidApiKey","message":"Invalid API-key provided.","request_id":"8eb01fbd-42fa-962c-a4cf-e0495a29b22e"}'
+2026-04-10 19:38:59,883 - ERROR - error from callback <bound method SpeechSynthesizer.on_error of <dashscope.audio.tts_v2.speech_synthesizer.SpeechSynthesizer object at 0x000001ABDECC7110>>: websocket closed due to Handshake status 401 Unauthorized -+-+- {'x-request-id': '8eb01fbd-42fa-962c-a4cf-e0495a29b22e', 'content-type': 'application/json', 'content-length': '114', 'x-envoy-upstream-service-time': '5', 'date': 'Fri, 10 Apr 2026 11:38:59 GMT', 'server': 'istio-envoy', 'req-cost-time': '5', 'req-arrive-time': '1775821139645', 'resp-start-time': '1775821139651', 'vary': 'Accept-Encoding', 'connection': 'close'} -+-+- b'{"code":"InvalidApiKey","message":"Invalid API-key provided.","request_id":"8eb01fbd-42fa-962c-a4cf-e0495a29b22e"}'
+2026-04-10 19:38:59,883 - ERROR - Handshake status 401 Unauthorized -+-+- {'x-request-id': '8eb01fbd-42fa-962c-a4cf-e0495a29b22e', 'content-type': 'application/json', 'content-length': '114', 'x-envoy-upstream-service-time': '5', 'date': 'Fri, 10 Apr 2026 11:38:59 GMT', 'server': 'istio-envoy', 'req-cost-time': '5', 'req-arrive-time': '1775821139645', 'resp-start-time': '1775821139651', 'vary': 'Accept-Encoding', 'connection': 'close'} -+-+- b'{"code":"InvalidApiKey","message":"Invalid API-key provided.","request_id":"8eb01fbd-42fa-962c-a4cf-e0495a29b22e"}' - goodbye
+2026-04-10 19:39:04,745 - ERROR - [roundtrip_06_1775821139727] dashscope_tts_exception websocket connection could not established within 5s. Please check your network connection, firewall settings, or server status.
+Traceback (most recent call last):
+  File "D:\ProjectPackage\RagInt\backend\services\tts\providers\bailian.py", line 309, in stream_bailian_tts_dashscope
+    pool = _dashscope_get_pool(pool_max_size)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ProjectPackage\RagInt\backend\services\tts\providers\bailian.py", line 49, in _dashscope_get_pool
+    _DASHSCOPE_POOL = SpeechSynthesizerObjectPool(max_size=max(1, int(max_size)))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\BJB110\AppData\Local\Programs\Python\Python312\Lib\site-packages\dashscope\audio\tts_v2\speech_synthesizer.py", line 841, in __init__
+    tmpPoolObject.synthesizer._SpeechSynthesizer__connect()
+  File "C:\Users\BJB110\AppData\Local\Programs\Python\Python312\Lib\site-packages\dashscope\audio\tts_v2\speech_synthesizer.py", line 395, in __connect
+    raise TimeoutError(
+TimeoutError: websocket connection could not established within 5s. Please check your network connection, firewall settings, or server status.
+2026-04-10 19:39:04,746 - ERROR - [roundtrip_06_1775821139727] tts_provider_attempt_failed provider=modelscope err=websocket connection could not established within 5s. Please check your network connection, firewall settings, or server status.
+Traceback (most recent call last):
+  File "D:\ProjectPackage\RagInt\backend\api\tts_streaming.py", line 113, in generate_streaming_tts_audio
+    for chunk in deps.tts_service.stream(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ProjectPackage\RagInt\backend\services\tts_service.py", line 139, in stream
+    yield from stream_tts(
+  File "D:\ProjectPackage\RagInt\backend\services\tts\registry.py", line 108, in stream_tts
+    yield from stream_bailian_tts(text=text, request_id=request_id, config=config, logger=logger, cancel_event=cancel_event)
+  File "D:\ProjectPackage\RagInt\backend\services\tts\providers\bailian.py", line 76, in stream_bailian_tts
+    for chunk in stream_bailian_tts_dashscope(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ProjectPackage\RagInt\backend\services\tts\providers\bailian.py", line 309, in stream_bailian_tts_dashscope
+    pool = _dashscope_get_pool(pool_max_size)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ProjectPackage\RagInt\backend\services\tts\providers\bailian.py", line 49, in _dashscope_get_pool
+    _DASHSCOPE_POOL = SpeechSynthesizerObjectPool(max_size=max(1, int(max_size)))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\BJB110\AppData\Local\Programs\Python\Python312\Lib\site-packages\dashscope\audio\tts_v2\speech_synthesizer.py", line 841, in __init__
+    tmpPoolObject.synthesizer._SpeechSynthesizer__connect()
+  File "C:\Users\BJB110\AppData\Local\Programs\Python\Python312\Lib\site-packages\dashscope\audio\tts_v2\speech_synthesizer.py", line 395, in __connect
+    raise TimeoutError(
+TimeoutError: websocket connection could not established within 5s. Please check your network connection, firewall settings, or server status.
+2026-04-10 19:39:04,746 - ERROR - [roundtrip_06_1775821139727] tts_stream_exception websocket connection could not established within 5s. Please check your network connection, firewall settings, or server status. provider=modelscope
+Traceback (most recent call last):
+  File "D:\ProjectPackage\RagInt\backend\api\tts_streaming.py", line 113, in generate_streaming_tts_audio
+    for chunk in deps.tts_service.stream(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ProjectPackage\RagInt\backend\services\tts_service.py", line 139, in stream
+    yield from stream_tts(
+  File "D:\ProjectPackage\RagInt\backend\services\tts\registry.py", line 108, in stream_tts
+    yield from stream_bailian_tts(text=text, request_id=request_id, config=config, logger=logger, cancel_event=cancel_event)
+  File "D:\ProjectPackage\RagInt\backend\services\tts\providers\bailian.py", line 76, in stream_bailian_tts
+    for chunk in stream_bailian_tts_dashscope(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ProjectPackage\RagInt\backend\services\tts\providers\bailian.py", line 309, in stream_bailian_tts_dashscope
+    pool = _dashscope_get_pool(pool_max_size)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ProjectPackage\RagInt\backend\services\tts\providers\bailian.py", line 49, in _dashscope_get_pool
+    _DASHSCOPE_POOL = SpeechSynthesizerObjectPool(max_size=max(1, int(max_size)))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\BJB110\AppData\Local\Programs\Python\Python312\Lib\site-packages\dashscope\audio\tts_v2\speech_synthesizer.py", line 841, in __init__
+    tmpPoolObject.synthesizer._SpeechSynthesizer__connect()
+  File "C:\Users\BJB110\AppData\Local\Programs\Python\Python312\Lib\site-packages\dashscope\audio\tts_v2\speech_synthesizer.py", line 395, in __connect
+    raise TimeoutError(
+TimeoutError: websocket connection could not established within 5s. Please check your network connection, firewall settings, or server status.
+2026-04-10 19:39:04,761 - INFO - 收到流式TTS请求
+2026-04-10 19:39:04,761 - INFO - 流式TTS请求数据(POST): {'text': '这套设备支持连续工作八小时，推荐电压为二百二十伏，异常情况下请在三分钟内完成断电检查。', 'request_id': 'roundtrip_07_1775821144760', 'client_id': 'tts_asr_roundtrip_harness', 'tts_provider': 'modelscope'}
+2026-04-10 19:39:04,762 - INFO - [roundtrip_07_1775821144760] tts_request_received endpoint=/api/text_to_speech_stream method=POST chars=43 seg=None preview='这套设备支持连续工作八小时，推荐电压为二百二十伏，异常情况下请在三分钟内完成断电检查。'
+2026-04-10 19:39:04,763 - INFO - [roundtrip_07_1775821144760] tts_request_seen endpoint=/api/text_to_speech_stream provider=modelscope seg=None count=1
+2026-04-10 19:39:04,763 - INFO - [roundtrip_07_1775821144760] tts_provider=modelscope response_mimetype=audio/wav remote=127.0.0.1 ua='Python-urllib/3.12'
+2026-04-10 19:39:04,763 - INFO - [roundtrip_07_1775821144760] tts_stream_start provider=modelscope
+2026-04-10 19:39:04,763 - INFO - [roundtrip_07_1775821144760] tts_provider_attempt provider=modelscope attempt=1
+2026-04-10 19:39:04,763 - INFO - [roundtrip_07_1775821144760] tts_request_seen endpoint=/api/text_to_speech_stream provider=modelscope seg=None count=2
+2026-04-10 19:39:04,763 - INFO - [roundtrip_07_1775821144760] tts_provider_select provider=modelscope(mapped_to=bailian)
+websocket closed due to Handshake status 401 Unauthorized -+-+- {'x-request-id': '380a4a64-be4b-9847-9a3a-ba1cfce07255', 'content-type': 'application/json', 'content-length': '114', 'x-envoy-upstream-service-time': '5', 'date': 'Fri, 10 Apr 2026 11:39:04 GMT', 'server': 'istio-envoy', 'req-cost-time': '5', 'req-arrive-time': '1775821144698', 'resp-start-time': '1775821144703', 'vary': 'Accept-Encoding', 'connection': 'close'} -+-+- b'{"code":"InvalidApiKey","message":"Invalid API-key provided.","request_id":"380a4a64-be4b-9847-9a3a-ba1cfce07255"}'
+2026-04-10 19:39:04,938 - ERROR - error from callback <bound method SpeechSynthesizer.on_error of <dashscope.audio.tts_v2.speech_synthesizer.SpeechSynthesizer object at 0x000001ABDCAE97F0>>: websocket closed due to Handshake status 401 Unauthorized -+-+- {'x-request-id': '380a4a64-be4b-9847-9a3a-ba1cfce07255', 'content-type': 'application/json', 'content-length': '114', 'x-envoy-upstream-service-time': '5', 'date': 'Fri, 10 Apr 2026 11:39:04 GMT', 'server': 'istio-envoy', 'req-cost-time': '5', 'req-arrive-time': '1775821144698', 'resp-start-time': '1775821144703', 'vary': 'Accept-Encoding', 'connection': 'close'} -+-+- b'{"code":"InvalidApiKey","message":"Invalid API-key provided.","request_id":"380a4a64-be4b-9847-9a3a-ba1cfce07255"}'
+2026-04-10 19:39:04,938 - ERROR - Handshake status 401 Unauthorized -+-+- {'x-request-id': '380a4a64-be4b-9847-9a3a-ba1cfce07255', 'content-type': 'application/json', 'content-length': '114', 'x-envoy-upstream-service-time': '5', 'date': 'Fri, 10 Apr 2026 11:39:04 GMT', 'server': 'istio-envoy', 'req-cost-time': '5', 'req-arrive-time': '1775821144698', 'resp-start-time': '1775821144703', 'vary': 'Accept-Encoding', 'connection': 'close'} -+-+- b'{"code":"InvalidApiKey","message":"Invalid API-key provided.","request_id":"380a4a64-be4b-9847-9a3a-ba1cfce07255"}' - goodbye
+2026-04-10 19:39:09,781 - ERROR - [roundtrip_07_1775821144760] dashscope_tts_exception websocket connection could not established within 5s. Please check your network connection, firewall settings, or server status.
+Traceback (most recent call last):
+  File "D:\ProjectPackage\RagInt\backend\services\tts\providers\bailian.py", line 309, in stream_bailian_tts_dashscope
+    pool = _dashscope_get_pool(pool_max_size)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ProjectPackage\RagInt\backend\services\tts\providers\bailian.py", line 49, in _dashscope_get_pool
+    _DASHSCOPE_POOL = SpeechSynthesizerObjectPool(max_size=max(1, int(max_size)))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\BJB110\AppData\Local\Programs\Python\Python312\Lib\site-packages\dashscope\audio\tts_v2\speech_synthesizer.py", line 841, in __init__
+    tmpPoolObject.synthesizer._SpeechSynthesizer__connect()
+  File "C:\Users\BJB110\AppData\Local\Programs\Python\Python312\Lib\site-packages\dashscope\audio\tts_v2\speech_synthesizer.py", line 395, in __connect
+    raise TimeoutError(
+TimeoutError: websocket connection could not established within 5s. Please check your network connection, firewall settings, or server status.
+2026-04-10 19:39:09,781 - ERROR - [roundtrip_07_1775821144760] tts_provider_attempt_failed provider=modelscope err=websocket connection could not established within 5s. Please check your network connection, firewall settings, or server status.
+Traceback (most recent call last):
+  File "D:\ProjectPackage\RagInt\backend\api\tts_streaming.py", line 113, in generate_streaming_tts_audio
+    for chunk in deps.tts_service.stream(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ProjectPackage\RagInt\backend\services\tts_service.py", line 139, in stream
+    yield from stream_tts(
+  File "D:\ProjectPackage\RagInt\backend\services\tts\registry.py", line 108, in stream_tts
+    yield from stream_bailian_tts(text=text, request_id=request_id, config=config, logger=logger, cancel_event=cancel_event)
+  File "D:\ProjectPackage\RagInt\backend\services\tts\providers\bailian.py", line 76, in stream_bailian_tts
+    for chunk in stream_bailian_tts_dashscope(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ProjectPackage\RagInt\backend\services\tts\providers\bailian.py", line 309, in stream_bailian_tts_dashscope
+    pool = _dashscope_get_pool(pool_max_size)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ProjectPackage\RagInt\backend\services\tts\providers\bailian.py", line 49, in _dashscope_get_pool
+    _DASHSCOPE_POOL = SpeechSynthesizerObjectPool(max_size=max(1, int(max_size)))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\BJB110\AppData\Local\Programs\Python\Python312\Lib\site-packages\dashscope\audio\tts_v2\speech_synthesizer.py", line 841, in __init__
+    tmpPoolObject.synthesizer._SpeechSynthesizer__connect()
+  File "C:\Users\BJB110\AppData\Local\Programs\Python\Python312\Lib\site-packages\dashscope\audio\tts_v2\speech_synthesizer.py", line 395, in __connect
+    raise TimeoutError(
+TimeoutError: websocket connection could not established within 5s. Please check your network connection, firewall settings, or server status.
+2026-04-10 19:39:09,782 - ERROR - [roundtrip_07_1775821144760] tts_stream_exception websocket connection could not established within 5s. Please check your network connection, firewall settings, or server status. provider=modelscope
+Traceback (most recent call last):
+  File "D:\ProjectPackage\RagInt\backend\api\tts_streaming.py", line 113, in generate_streaming_tts_audio
+    for chunk in deps.tts_service.stream(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ProjectPackage\RagInt\backend\services\tts_service.py", line 139, in stream
+    yield from stream_tts(
+  File "D:\ProjectPackage\RagInt\backend\services\tts\registry.py", line 108, in stream_tts
+    yield from stream_bailian_tts(text=text, request_id=request_id, config=config, logger=logger, cancel_event=cancel_event)
+  File "D:\ProjectPackage\RagInt\backend\services\tts\providers\bailian.py", line 76, in stream_bailian_tts
+    for chunk in stream_bailian_tts_dashscope(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ProjectPackage\RagInt\backend\services\tts\providers\bailian.py", line 309, in stream_bailian_tts_dashscope
+    pool = _dashscope_get_pool(pool_max_size)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ProjectPackage\RagInt\backend\services\tts\providers\bailian.py", line 49, in _dashscope_get_pool
+    _DASHSCOPE_POOL = SpeechSynthesizerObjectPool(max_size=max(1, int(max_size)))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\BJB110\AppData\Local\Programs\Python\Python312\Lib\site-packages\dashscope\audio\tts_v2\speech_synthesizer.py", line 841, in __init__
+    tmpPoolObject.synthesizer._SpeechSynthesizer__connect()
+  File "C:\Users\BJB110\AppData\Local\Programs\Python\Python312\Lib\site-packages\dashscope\audio\tts_v2\speech_synthesizer.py", line 395, in __connect
+    raise TimeoutError(
+TimeoutError: websocket connection could not established within 5s. Please check your network connection, firewall settings, or server status.
+2026-04-10 19:39:09,798 - INFO - 收到流式TTS请求
+2026-04-10 19:39:09,798 - INFO - 流式TTS请求数据(POST): {'text': '展台左侧的白色样机是二零二四年发布的工程版，右侧黑色样机是面向量产验证的第二代原型机。', 'request_id': 'roundtrip_08_1775821149797', 'client_id': 'tts_asr_roundtrip_harness', 'tts_provider': 'modelscope'}
+2026-04-10 19:39:09,798 - INFO - [roundtrip_08_1775821149797] tts_request_received endpoint=/api/text_to_speech_stream method=POST chars=43 seg=None preview='展台左侧的白色样机是二零二四年发布的工程版，右侧黑色样机是面向量产验证的第二代原型机。'
+2026-04-10 19:39:09,800 - INFO - [roundtrip_08_1775821149797] tts_request_seen endpoint=/api/text_to_speech_stream provider=modelscope seg=None count=1
+2026-04-10 19:39:09,800 - INFO - [roundtrip_08_1775821149797] tts_provider=modelscope response_mimetype=audio/wav remote=127.0.0.1 ua='Python-urllib/3.12'
+2026-04-10 19:39:09,800 - INFO - [roundtrip_08_1775821149797] tts_stream_start provider=modelscope
+2026-04-10 19:39:09,800 - INFO - [roundtrip_08_1775821149797] tts_provider_attempt provider=modelscope attempt=1
+2026-04-10 19:39:09,800 - INFO - [roundtrip_08_1775821149797] tts_request_seen endpoint=/api/text_to_speech_stream provider=modelscope seg=None count=2
+2026-04-10 19:39:09,800 - INFO - [roundtrip_08_1775821149797] tts_provider_select provider=modelscope(mapped_to=bailian)
+websocket closed due to Handshake status 401 Unauthorized -+-+- {'x-request-id': 'a1396b7b-b151-9e1c-9aa6-40d5fbc5e8cd', 'content-type': 'application/json', 'content-length': '114', 'x-envoy-upstream-service-time': '6', 'date': 'Fri, 10 Apr 2026 11:39:09 GMT', 'server': 'istio-envoy', 'req-cost-time': '6', 'req-arrive-time': '1775821149713', 'resp-start-time': '1775821149720', 'vary': 'Accept-Encoding', 'connection': 'close'} -+-+- b'{"code":"InvalidApiKey","message":"Invalid API-key provided.","request_id":"a1396b7b-b151-9e1c-9aa6-40d5fbc5e8cd"}'
+2026-04-10 19:39:09,953 - ERROR - error from callback <bound method SpeechSynthesizer.on_error of <dashscope.audio.tts_v2.speech_synthesizer.SpeechSynthesizer object at 0x000001ABDECC4B30>>: websocket closed due to Handshake status 401 Unauthorized -+-+- {'x-request-id': 'a1396b7b-b151-9e1c-9aa6-40d5fbc5e8cd', 'content-type': 'application/json', 'content-length': '114', 'x-envoy-upstream-service-time': '6', 'date': 'Fri, 10 Apr 2026 11:39:09 GMT', 'server': 'istio-envoy', 'req-cost-time': '6', 'req-arrive-time': '1775821149713', 'resp-start-time': '1775821149720', 'vary': 'Accept-Encoding', 'connection': 'close'} -+-+- b'{"code":"InvalidApiKey","message":"Invalid API-key provided.","request_id":"a1396b7b-b151-9e1c-9aa6-40d5fbc5e8cd"}'
+2026-04-10 19:39:09,953 - ERROR - Handshake status 401 Unauthorized -+-+- {'x-request-id': 'a1396b7b-b151-9e1c-9aa6-40d5fbc5e8cd', 'content-type': 'application/json', 'content-length': '114', 'x-envoy-upstream-service-time': '6', 'date': 'Fri, 10 Apr 2026 11:39:09 GMT', 'server': 'istio-envoy', 'req-cost-time': '6', 'req-arrive-time': '1775821149713', 'resp-start-time': '1775821149720', 'vary': 'Accept-Encoding', 'connection': 'close'} -+-+- b'{"code":"InvalidApiKey","message":"Invalid API-key provided.","request_id":"a1396b7b-b151-9e1c-9aa6-40d5fbc5e8cd"}' - goodbye
+2026-04-10 19:39:14,817 - ERROR - [roundtrip_08_1775821149797] dashscope_tts_exception websocket connection could not established within 5s. Please check your network connection, firewall settings, or server status.
+Traceback (most recent call last):
+  File "D:\ProjectPackage\RagInt\backend\services\tts\providers\bailian.py", line 309, in stream_bailian_tts_dashscope
+    pool = _dashscope_get_pool(pool_max_size)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ProjectPackage\RagInt\backend\services\tts\providers\bailian.py", line 49, in _dashscope_get_pool
+    _DASHSCOPE_POOL = SpeechSynthesizerObjectPool(max_size=max(1, int(max_size)))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\BJB110\AppData\Local\Programs\Python\Python312\Lib\site-packages\dashscope\audio\tts_v2\speech_synthesizer.py", line 841, in __init__
+    tmpPoolObject.synthesizer._SpeechSynthesizer__connect()
+  File "C:\Users\BJB110\AppData\Local\Programs\Python\Python312\Lib\site-packages\dashscope\audio\tts_v2\speech_synthesizer.py", line 395, in __connect
+    raise TimeoutError(
+TimeoutError: websocket connection could not established within 5s. Please check your network connection, firewall settings, or server status.
+2026-04-10 19:39:14,817 - ERROR - [roundtrip_08_1775821149797] tts_provider_attempt_failed provider=modelscope err=websocket connection could not established within 5s. Please check your network connection, firewall settings, or server status.
+Traceback (most recent call last):
+  File "D:\ProjectPackage\RagInt\backend\api\tts_streaming.py", line 113, in generate_streaming_tts_audio
+    for chunk in deps.tts_service.stream(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ProjectPackage\RagInt\backend\services\tts_service.py", line 139, in stream
+    yield from stream_tts(
+  File "D:\ProjectPackage\RagInt\backend\services\tts\registry.py", line 108, in stream_tts
+    yield from stream_bailian_tts(text=text, request_id=request_id, config=config, logger=logger, cancel_event=cancel_event)
+  File "D:\ProjectPackage\RagInt\backend\services\tts\providers\bailian.py", line 76, in stream_bailian_tts
+    for chunk in stream_bailian_tts_dashscope(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ProjectPackage\RagInt\backend\services\tts\providers\bailian.py", line 309, in stream_bailian_tts_dashscope
+    pool = _dashscope_get_pool(pool_max_size)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ProjectPackage\RagInt\backend\services\tts\providers\bailian.py", line 49, in _dashscope_get_pool
+    _DASHSCOPE_POOL = SpeechSynthesizerObjectPool(max_size=max(1, int(max_size)))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\BJB110\AppData\Local\Programs\Python\Python312\Lib\site-packages\dashscope\audio\tts_v2\speech_synthesizer.py", line 841, in __init__
+    tmpPoolObject.synthesizer._SpeechSynthesizer__connect()
+  File "C:\Users\BJB110\AppData\Local\Programs\Python\Python312\Lib\site-packages\dashscope\audio\tts_v2\speech_synthesizer.py", line 395, in __connect
+    raise TimeoutError(
+TimeoutError: websocket connection could not established within 5s. Please check your network connection, firewall settings, or server status.
+2026-04-10 19:39:14,818 - ERROR - [roundtrip_08_1775821149797] tts_stream_exception websocket connection could not established within 5s. Please check your network connection, firewall settings, or server status. provider=modelscope
+Traceback (most recent call last):
+  File "D:\ProjectPackage\RagInt\backend\api\tts_streaming.py", line 113, in generate_streaming_tts_audio
+    for chunk in deps.tts_service.stream(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ProjectPackage\RagInt\backend\services\tts_service.py", line 139, in stream
+    yield from stream_tts(
+  File "D:\ProjectPackage\RagInt\backend\services\tts\registry.py", line 108, in stream_tts
+    yield from stream_bailian_tts(text=text, request_id=request_id, config=config, logger=logger, cancel_event=cancel_event)
+  File "D:\ProjectPackage\RagInt\backend\services\tts\providers\bailian.py", line 76, in stream_bailian_tts
+    for chunk in stream_bailian_tts_dashscope(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ProjectPackage\RagInt\backend\services\tts\providers\bailian.py", line 309, in stream_bailian_tts_dashscope
+    pool = _dashscope_get_pool(pool_max_size)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ProjectPackage\RagInt\backend\services\tts\providers\bailian.py", line 49, in _dashscope_get_pool
+    _DASHSCOPE_POOL = SpeechSynthesizerObjectPool(max_size=max(1, int(max_size)))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\BJB110\AppData\Local\Programs\Python\Python312\Lib\site-packages\dashscope\audio\tts_v2\speech_synthesizer.py", line 841, in __init__
+    tmpPoolObject.synthesizer._SpeechSynthesizer__connect()
+  File "C:\Users\BJB110\AppData\Local\Programs\Python\Python312\Lib\site-packages\dashscope\audio\tts_v2\speech_synthesizer.py", line 395, in __connect
+    raise TimeoutError(
+TimeoutError: websocket connection could not established within 5s. Please check your network connection, firewall settings, or server status.
+2026-04-10 19:39:14,832 - INFO - 收到流式TTS请求
+2026-04-10 19:39:14,832 - INFO - 流式TTS请求数据(POST): {'text': '请记录一下，订单编号ABC12345，预计到货时间是四月二十五日下午三点半。', 'request_id': 'roundtrip_09_1775821154832', 'client_id': 'tts_asr_roundtrip_harness', 'tts_provider': 'modelscope'}
+2026-04-10 19:39:14,832 - INFO - [roundtrip_09_1775821154832] tts_request_received endpoint=/api/text_to_speech_stream method=POST chars=38 seg=None preview='请记录一下，订单编号ABC12345，预计到货时间是四月二十五日下午三点半。'
+2026-04-10 19:39:14,834 - INFO - [roundtrip_09_1775821154832] tts_request_seen endpoint=/api/text_to_speech_stream provider=modelscope seg=None count=1
+2026-04-10 19:39:14,834 - INFO - [roundtrip_09_1775821154832] tts_provider=modelscope response_mimetype=audio/wav remote=127.0.0.1 ua='Python-urllib/3.12'
+2026-04-10 19:39:14,834 - INFO - [roundtrip_09_1775821154832] tts_stream_start provider=modelscope
+2026-04-10 19:39:14,834 - INFO - [roundtrip_09_1775821154832] tts_provider_attempt provider=modelscope attempt=1
+2026-04-10 19:39:14,834 - INFO - [roundtrip_09_1775821154832] tts_request_seen endpoint=/api/text_to_speech_stream provider=modelscope seg=None count=2
+2026-04-10 19:39:14,834 - INFO - [roundtrip_09_1775821154832] tts_provider_select provider=modelscope(mapped_to=bailian)
+websocket closed due to Handshake status 401 Unauthorized -+-+- {'x-request-id': '7735d577-22e1-92cf-a4d2-39aae1e59d40', 'content-type': 'application/json', 'content-length': '114', 'x-envoy-upstream-service-time': '4', 'date': 'Fri, 10 Apr 2026 11:39:14 GMT', 'server': 'istio-envoy', 'req-cost-time': '4', 'req-arrive-time': '1775821154762', 'resp-start-time': '1775821154767', 'vary': 'Accept-Encoding', 'connection': 'close'} -+-+- b'{"code":"InvalidApiKey","message":"Invalid API-key provided.","request_id":"7735d577-22e1-92cf-a4d2-39aae1e59d40"}'
+2026-04-10 19:39:15,006 - ERROR - error from callback <bound method SpeechSynthesizer.on_error of <dashscope.audio.tts_v2.speech_synthesizer.SpeechSynthesizer object at 0x000001ABDEC8BD70>>: websocket closed due to Handshake status 401 Unauthorized -+-+- {'x-request-id': '7735d577-22e1-92cf-a4d2-39aae1e59d40', 'content-type': 'application/json', 'content-length': '114', 'x-envoy-upstream-service-time': '4', 'date': 'Fri, 10 Apr 2026 11:39:14 GMT', 'server': 'istio-envoy', 'req-cost-time': '4', 'req-arrive-time': '1775821154762', 'resp-start-time': '1775821154767', 'vary': 'Accept-Encoding', 'connection': 'close'} -+-+- b'{"code":"InvalidApiKey","message":"Invalid API-key provided.","request_id":"7735d577-22e1-92cf-a4d2-39aae1e59d40"}'
+2026-04-10 19:39:15,006 - ERROR - Handshake status 401 Unauthorized -+-+- {'x-request-id': '7735d577-22e1-92cf-a4d2-39aae1e59d40', 'content-type': 'application/json', 'content-length': '114', 'x-envoy-upstream-service-time': '4', 'date': 'Fri, 10 Apr 2026 11:39:14 GMT', 'server': 'istio-envoy', 'req-cost-time': '4', 'req-arrive-time': '1775821154762', 'resp-start-time': '1775821154767', 'vary': 'Accept-Encoding', 'connection': 'close'} -+-+- b'{"code":"InvalidApiKey","message":"Invalid API-key provided.","request_id":"7735d577-22e1-92cf-a4d2-39aae1e59d40"}' - goodbye
+2026-04-10 19:39:19,852 - ERROR - [roundtrip_09_1775821154832] dashscope_tts_exception websocket connection could not established within 5s. Please check your network connection, firewall settings, or server status.
+Traceback (most recent call last):
+  File "D:\ProjectPackage\RagInt\backend\services\tts\providers\bailian.py", line 309, in stream_bailian_tts_dashscope
+    pool = _dashscope_get_pool(pool_max_size)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ProjectPackage\RagInt\backend\services\tts\providers\bailian.py", line 49, in _dashscope_get_pool
+    _DASHSCOPE_POOL = SpeechSynthesizerObjectPool(max_size=max(1, int(max_size)))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\BJB110\AppData\Local\Programs\Python\Python312\Lib\site-packages\dashscope\audio\tts_v2\speech_synthesizer.py", line 841, in __init__
+    tmpPoolObject.synthesizer._SpeechSynthesizer__connect()
+  File "C:\Users\BJB110\AppData\Local\Programs\Python\Python312\Lib\site-packages\dashscope\audio\tts_v2\speech_synthesizer.py", line 395, in __connect
+    raise TimeoutError(
+TimeoutError: websocket connection could not established within 5s. Please check your network connection, firewall settings, or server status.
+2026-04-10 19:39:19,852 - ERROR - [roundtrip_09_1775821154832] tts_provider_attempt_failed provider=modelscope err=websocket connection could not established within 5s. Please check your network connection, firewall settings, or server status.
+Traceback (most recent call last):
+  File "D:\ProjectPackage\RagInt\backend\api\tts_streaming.py", line 113, in generate_streaming_tts_audio
+    for chunk in deps.tts_service.stream(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ProjectPackage\RagInt\backend\services\tts_service.py", line 139, in stream
+    yield from stream_tts(
+  File "D:\ProjectPackage\RagInt\backend\services\tts\registry.py", line 108, in stream_tts
+    yield from stream_bailian_tts(text=text, request_id=request_id, config=config, logger=logger, cancel_event=cancel_event)
+  File "D:\ProjectPackage\RagInt\backend\services\tts\providers\bailian.py", line 76, in stream_bailian_tts
+    for chunk in stream_bailian_tts_dashscope(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ProjectPackage\RagInt\backend\services\tts\providers\bailian.py", line 309, in stream_bailian_tts_dashscope
+    pool = _dashscope_get_pool(pool_max_size)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ProjectPackage\RagInt\backend\services\tts\providers\bailian.py", line 49, in _dashscope_get_pool
+    _DASHSCOPE_POOL = SpeechSynthesizerObjectPool(max_size=max(1, int(max_size)))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\BJB110\AppData\Local\Programs\Python\Python312\Lib\site-packages\dashscope\audio\tts_v2\speech_synthesizer.py", line 841, in __init__
+    tmpPoolObject.synthesizer._SpeechSynthesizer__connect()
+  File "C:\Users\BJB110\AppData\Local\Programs\Python\Python312\Lib\site-packages\dashscope\audio\tts_v2\speech_synthesizer.py", line 395, in __connect
+    raise TimeoutError(
+TimeoutError: websocket connection could not established within 5s. Please check your network connection, firewall settings, or server status.
+2026-04-10 19:39:19,853 - ERROR - [roundtrip_09_1775821154832] tts_stream_exception websocket connection could not established within 5s. Please check your network connection, firewall settings, or server status. provider=modelscope
+Traceback (most recent call last):
+  File "D:\ProjectPackage\RagInt\backend\api\tts_streaming.py", line 113, in generate_streaming_tts_audio
+    for chunk in deps.tts_service.stream(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ProjectPackage\RagInt\backend\services\tts_service.py", line 139, in stream
+    yield from stream_tts(
+  File "D:\ProjectPackage\RagInt\backend\services\tts\registry.py", line 108, in stream_tts
+    yield from stream_bailian_tts(text=text, request_id=request_id, config=config, logger=logger, cancel_event=cancel_event)
+  File "D:\ProjectPackage\RagInt\backend\services\tts\providers\bailian.py", line 76, in stream_bailian_tts
+    for chunk in stream_bailian_tts_dashscope(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ProjectPackage\RagInt\backend\services\tts\providers\bailian.py", line 309, in stream_bailian_tts_dashscope
+    pool = _dashscope_get_pool(pool_max_size)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ProjectPackage\RagInt\backend\services\tts\providers\bailian.py", line 49, in _dashscope_get_pool
+    _DASHSCOPE_POOL = SpeechSynthesizerObjectPool(max_size=max(1, int(max_size)))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\BJB110\AppData\Local\Programs\Python\Python312\Lib\site-packages\dashscope\audio\tts_v2\speech_synthesizer.py", line 841, in __init__
+    tmpPoolObject.synthesizer._SpeechSynthesizer__connect()
+  File "C:\Users\BJB110\AppData\Local\Programs\Python\Python312\Lib\site-packages\dashscope\audio\tts_v2\speech_synthesizer.py", line 395, in __connect
+    raise TimeoutError(
+TimeoutError: websocket connection could not established within 5s. Please check your network connection, firewall settings, or server status.
+2026-04-10 19:39:19,868 - INFO - 收到流式TTS请求
+2026-04-10 19:39:19,868 - INFO - 流式TTS请求数据(POST): {'text': '如果我们把语音合成的结果重新送回语音识别，理想情况下应该尽量保持原句含义、数字和专有名词不发生明显漂移。', 'request_id': 'roundtrip_10_1775821159866', 'client_id': 'tts_asr_roundtrip_harness', 'tts_provider': 'modelscope'}
+2026-04-10 19:39:19,868 - INFO - [roundtrip_10_1775821159866] tts_request_received endpoint=/api/text_to_speech_stream method=POST chars=52 seg=None preview='如果我们把语音合成的结果重新送回语音识别，理想情况下应该尽量保持原句含义、数字和专有名词不发生明显漂移。'
+2026-04-10 19:39:19,869 - INFO - [roundtrip_10_1775821159866] tts_request_seen endpoint=/api/text_to_speech_stream provider=modelscope seg=None count=1
+2026-04-10 19:39:19,869 - INFO - [roundtrip_10_1775821159866] tts_provider=modelscope response_mimetype=audio/wav remote=127.0.0.1 ua='Python-urllib/3.12'
+2026-04-10 19:39:19,869 - INFO - [roundtrip_10_1775821159866] tts_stream_start provider=modelscope
+2026-04-10 19:39:19,869 - INFO - [roundtrip_10_1775821159866] tts_provider_attempt provider=modelscope attempt=1
+2026-04-10 19:39:19,869 - INFO - [roundtrip_10_1775821159866] tts_request_seen endpoint=/api/text_to_speech_stream provider=modelscope seg=None count=2
+2026-04-10 19:39:19,869 - INFO - [roundtrip_10_1775821159866] tts_provider_select provider=modelscope(mapped_to=bailian)
+websocket closed due to Handshake status 401 Unauthorized -+-+- {'x-request-id': '8e881ccc-711d-9c8c-bc14-3f8a03a8d1db', 'content-type': 'application/json', 'content-length': '114', 'x-envoy-upstream-service-time': '7', 'date': 'Fri, 10 Apr 2026 11:39:19 GMT', 'server': 'istio-envoy', 'req-cost-time': '7', 'req-arrive-time': '1775821159789', 'resp-start-time': '1775821159797', 'vary': 'Accept-Encoding', 'connection': 'close'} -+-+- b'{"code":"InvalidApiKey","message":"Invalid API-key provided.","request_id":"8e881ccc-711d-9c8c-bc14-3f8a03a8d1db"}'
+2026-04-10 19:39:20,038 - ERROR - error from callback <bound method SpeechSynthesizer.on_error of <dashscope.audio.tts_v2.speech_synthesizer.SpeechSynthesizer object at 0x000001ABDECC5AC0>>: websocket closed due to Handshake status 401 Unauthorized -+-+- {'x-request-id': '8e881ccc-711d-9c8c-bc14-3f8a03a8d1db', 'content-type': 'application/json', 'content-length': '114', 'x-envoy-upstream-service-time': '7', 'date': 'Fri, 10 Apr 2026 11:39:19 GMT', 'server': 'istio-envoy', 'req-cost-time': '7', 'req-arrive-time': '1775821159789', 'resp-start-time': '1775821159797', 'vary': 'Accept-Encoding', 'connection': 'close'} -+-+- b'{"code":"InvalidApiKey","message":"Invalid API-key provided.","request_id":"8e881ccc-711d-9c8c-bc14-3f8a03a8d1db"}'
+2026-04-10 19:39:20,038 - ERROR - Handshake status 401 Unauthorized -+-+- {'x-request-id': '8e881ccc-711d-9c8c-bc14-3f8a03a8d1db', 'content-type': 'application/json', 'content-length': '114', 'x-envoy-upstream-service-time': '7', 'date': 'Fri, 10 Apr 2026 11:39:19 GMT', 'server': 'istio-envoy', 'req-cost-time': '7', 'req-arrive-time': '1775821159789', 'resp-start-time': '1775821159797', 'vary': 'Accept-Encoding', 'connection': 'close'} -+-+- b'{"code":"InvalidApiKey","message":"Invalid API-key provided.","request_id":"8e881ccc-711d-9c8c-bc14-3f8a03a8d1db"}' - goodbye
+2026-04-10 19:39:24,886 - ERROR - [roundtrip_10_1775821159866] dashscope_tts_exception websocket connection could not established within 5s. Please check your network connection, firewall settings, or server status.
+Traceback (most recent call last):
+  File "D:\ProjectPackage\RagInt\backend\services\tts\providers\bailian.py", line 309, in stream_bailian_tts_dashscope
+    pool = _dashscope_get_pool(pool_max_size)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ProjectPackage\RagInt\backend\services\tts\providers\bailian.py", line 49, in _dashscope_get_pool
+    _DASHSCOPE_POOL = SpeechSynthesizerObjectPool(max_size=max(1, int(max_size)))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\BJB110\AppData\Local\Programs\Python\Python312\Lib\site-packages\dashscope\audio\tts_v2\speech_synthesizer.py", line 841, in __init__
+    tmpPoolObject.synthesizer._SpeechSynthesizer__connect()
+  File "C:\Users\BJB110\AppData\Local\Programs\Python\Python312\Lib\site-packages\dashscope\audio\tts_v2\speech_synthesizer.py", line 395, in __connect
+    raise TimeoutError(
+TimeoutError: websocket connection could not established within 5s. Please check your network connection, firewall settings, or server status.
+2026-04-10 19:39:24,887 - ERROR - [roundtrip_10_1775821159866] tts_provider_attempt_failed provider=modelscope err=websocket connection could not established within 5s. Please check your network connection, firewall settings, or server status.
+Traceback (most recent call last):
+  File "D:\ProjectPackage\RagInt\backend\api\tts_streaming.py", line 113, in generate_streaming_tts_audio
+    for chunk in deps.tts_service.stream(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ProjectPackage\RagInt\backend\services\tts_service.py", line 139, in stream
+    yield from stream_tts(
+  File "D:\ProjectPackage\RagInt\backend\services\tts\registry.py", line 108, in stream_tts
+    yield from stream_bailian_tts(text=text, request_id=request_id, config=config, logger=logger, cancel_event=cancel_event)
+  File "D:\ProjectPackage\RagInt\backend\services\tts\providers\bailian.py", line 76, in stream_bailian_tts
+    for chunk in stream_bailian_tts_dashscope(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ProjectPackage\RagInt\backend\services\tts\providers\bailian.py", line 309, in stream_bailian_tts_dashscope
+    pool = _dashscope_get_pool(pool_max_size)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ProjectPackage\RagInt\backend\services\tts\providers\bailian.py", line 49, in _dashscope_get_pool
+    _DASHSCOPE_POOL = SpeechSynthesizerObjectPool(max_size=max(1, int(max_size)))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\BJB110\AppData\Local\Programs\Python\Python312\Lib\site-packages\dashscope\audio\tts_v2\speech_synthesizer.py", line 841, in __init__
+    tmpPoolObject.synthesizer._SpeechSynthesizer__connect()
+  File "C:\Users\BJB110\AppData\Local\Programs\Python\Python312\Lib\site-packages\dashscope\audio\tts_v2\speech_synthesizer.py", line 395, in __connect
+    raise TimeoutError(
+TimeoutError: websocket connection could not established within 5s. Please check your network connection, firewall settings, or server status.
+2026-04-10 19:39:24,887 - ERROR - [roundtrip_10_1775821159866] tts_stream_exception websocket connection could not established within 5s. Please check your network connection, firewall settings, or server status. provider=modelscope
+Traceback (most recent call last):
+  File "D:\ProjectPackage\RagInt\backend\api\tts_streaming.py", line 113, in generate_streaming_tts_audio
+    for chunk in deps.tts_service.stream(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ProjectPackage\RagInt\backend\services\tts_service.py", line 139, in stream
+    yield from stream_tts(
+  File "D:\ProjectPackage\RagInt\backend\services\tts\registry.py", line 108, in stream_tts
+    yield from stream_bailian_tts(text=text, request_id=request_id, config=config, logger=logger, cancel_event=cancel_event)
+  File "D:\ProjectPackage\RagInt\backend\services\tts\providers\bailian.py", line 76, in stream_bailian_tts
+    for chunk in stream_bailian_tts_dashscope(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ProjectPackage\RagInt\backend\services\tts\providers\bailian.py", line 309, in stream_bailian_tts_dashscope
+    pool = _dashscope_get_pool(pool_max_size)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ProjectPackage\RagInt\backend\services\tts\providers\bailian.py", line 49, in _dashscope_get_pool
+    _DASHSCOPE_POOL = SpeechSynthesizerObjectPool(max_size=max(1, int(max_size)))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\BJB110\AppData\Local\Programs\Python\Python312\Lib\site-packages\dashscope\audio\tts_v2\speech_synthesizer.py", line 841, in __init__
+    tmpPoolObject.synthesizer._SpeechSynthesizer__connect()
+  File "C:\Users\BJB110\AppData\Local\Programs\Python\Python312\Lib\site-packages\dashscope\audio\tts_v2\speech_synthesizer.py", line 395, in __connect
+    raise TimeoutError(
+TimeoutError: websocket connection could not established within 5s. Please check your network connection, firewall settings, or server status.

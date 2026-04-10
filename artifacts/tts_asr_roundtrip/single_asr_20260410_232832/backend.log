@@ -1,0 +1,63 @@
+C:\Users\BJB110\AppData\Local\Programs\Python\Python312\Lib\site-packages\requests\__init__.py:113: RequestsDependencyWarning: urllib3 (2.6.3) or chardet (6.0.0.post1)/charset_normalizer (3.4.4) doesn't match a supported version!
+  warnings.warn(
+2026-04-10 23:28:34,038 - ERROR - RAGFlow初始化失败: Duplicated chat name in creating chat.
+Traceback (most recent call last):
+  File "D:\ProjectPackage\RagInt\backend\bootstrap.py", line 176, in init_ragflow
+    ok = deps.ragflow_service.init()
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ProjectPackage\RagInt\backend\services\ragflow_service.py", line 314, in init
+    sess = self.get_session(conversation_name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ProjectPackage\RagInt\backend\services\ragflow_service.py", line 378, in get_session
+    chat = self.client.create_chat(name=name, dataset_ids=[self.dataset_id] if self.dataset_id else [])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<@beartype(ragflow_sdk.ragflow.RAGFlow.create_chat) at 0x250ffe52d40>", line 94, in create_chat
+  File "C:\Users\BJB110\AppData\Local\Programs\Python\Python312\Lib\site-packages\ragflow_sdk\ragflow.py", line 163, in create_chat
+    raise Exception(res["message"])
+Exception: Duplicated chat name in creating chat.
+2026-04-10 23:28:34,093 - WARNING - VoiceKit backend package is not installed. Install it with: pip install asr-voicekit (or install the built wheel). Original error: No module named 'asr_voicekit'; continuing without /voicekit/ws/asr (set RAGINT_REQUIRE_VOICEKIT=1 to fail fast).
+2026-04-10 23:28:34,142 - INFO - SAUC websocket proxy initialized dedicated Sock extension
+2026-04-10 23:28:34,142 - INFO - SAUC proxy registered: /api/asr/sauc/ws
+2026-04-10 23:28:34,142 - INFO - 启动语音问答后端服务
+ * Serving Flask app 'app'
+ * Debug mode: off
+2026-04-10 23:28:34,150 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:52743
+2026-04-10 23:28:34,150 - INFO - [33mPress CTRL+C to quit[0m
+2026-04-10 23:28:34,419 - INFO - 127.0.0.1 - - [10/Apr/2026 23:28:34] "GET /api/app_settings HTTP/1.1" 200 -
+2026-04-10 23:28:34,433 - INFO - 127.0.0.1 - - [10/Apr/2026 23:28:34] "GET /api/app_settings HTTP/1.1" 200 -
+2026-04-10 23:28:34,451 - INFO - 127.0.0.1 - - [10/Apr/2026 23:28:34] "GET /api/asr/sauc/health HTTP/1.1" 200 -
+2026-04-10 23:28:34,453 - INFO - [SAUC-WS] connected hints={'REQUEST_METHOD': 'GET', 'HTTP_UPGRADE': 'websocket', 'HTTP_CONNECTION': 'Upgrade', 'HTTP_SEC_WEBSOCKET_KEY': '9eb9Oib2GIcye20+qDIENQ==', 'HTTP_SEC_WEBSOCKET_VERSION': '13', 'SERVER_SOFTWARE': 'Werkzeug/3.1.6', 'has_werkzeug_socket': True, 'has_gunicorn_socket': False, 'has_eventlet_input': False, 'has_wsgi_websocket': False}
+2026-04-10 23:28:34,454 - INFO - [SAUC-WS] stage=connected request_id=single_asr_1775834914434 client_id=single_asr_check extra={}
+2026-04-10 23:28:34,454 - INFO - [SAUC-WS] connected request_id=single_asr_1775834914434 client_id=single_asr_check
+2026-04-10 23:28:34,454 - INFO - [SAUC-WS] stage=config_ok request_id=single_asr_1775834914434 client_id=single_asr_check extra={'prev_stage': 'connected'}
+2026-04-10 23:28:34,510 - INFO - [SAUC-WS] stage=client_receive_none request_id=single_asr_1775834914434 client_id=single_asr_check extra={'prev_stage': 'config_ok'}
+2026-04-10 23:28:35,456 - INFO - [SAUC-WS] stage=upstream_connected request_id=single_asr_1775834914434 client_id=single_asr_check extra={'prev_stage': 'client_receive_none', 'connect_id': 'fc64752d-1535-4bc7-a9b2-f3edb6ef0e34'}
+2026-04-10 23:28:35,456 - INFO - [SAUC-WS] stage=upstream_full_request_sent request_id=single_asr_1775834914434 client_id=single_asr_check extra={'prev_stage': 'upstream_connected'}
+2026-04-10 23:28:35,531 - INFO - [SAUC-WS] stage=upstream_ready request_id=single_asr_1775834914434 client_id=single_asr_check extra={'prev_stage': 'upstream_full_request_sent'}
+2026-04-10 23:28:35,532 - INFO - [SAUC-WS] stage=upstream_warmup_sent request_id=single_asr_1775834914434 client_id=single_asr_check extra={'prev_stage': 'upstream_ready'}
+2026-04-10 23:28:35,557 - INFO - [SAUC-WS] stage=ready_sent request_id=single_asr_1775834914434 client_id=single_asr_check extra={'prev_stage': 'upstream_warmup_sent'}
+2026-04-10 23:28:35,557 - INFO - [SAUC-WS] stage=client_audio_frame request_id=single_asr_1775834914434 client_id=single_asr_check extra={'prev_stage': 'ready_sent'}
+2026-04-10 23:28:35,614 - INFO - [SAUC-WS] stage=client_receive_none request_id=single_asr_1775834914434 client_id=single_asr_check extra={'prev_stage': 'client_audio_frame'}
+2026-04-10 23:28:35,815 - INFO - [SAUC-WS] stage=client_receive_none request_id=single_asr_1775834914434 client_id=single_asr_check extra={}
+2026-04-10 23:28:36,015 - INFO - [SAUC-WS] stage=client_receive_none request_id=single_asr_1775834914434 client_id=single_asr_check extra={}
+2026-04-10 23:28:36,213 - INFO - [SAUC-WS] stage=client_receive_none request_id=single_asr_1775834914434 client_id=single_asr_check extra={}
+2026-04-10 23:28:36,427 - INFO - [SAUC-WS] stage=client_receive_none request_id=single_asr_1775834914434 client_id=single_asr_check extra={}
+2026-04-10 23:28:36,627 - INFO - [SAUC-WS] stage=client_receive_none request_id=single_asr_1775834914434 client_id=single_asr_check extra={}
+2026-04-10 23:28:36,815 - INFO - [SAUC-WS] stage=client_receive_none request_id=single_asr_1775834914434 client_id=single_asr_check extra={}
+2026-04-10 23:28:37,030 - INFO - [SAUC-WS] stage=client_receive_none request_id=single_asr_1775834914434 client_id=single_asr_check extra={}
+2026-04-10 23:28:37,231 - INFO - [SAUC-WS] stage=client_receive_none request_id=single_asr_1775834914434 client_id=single_asr_check extra={}
+2026-04-10 23:28:37,418 - INFO - [SAUC-WS] stage=client_receive_none request_id=single_asr_1775834914434 client_id=single_asr_check extra={}
+2026-04-10 23:28:37,632 - INFO - [SAUC-WS] stage=client_receive_none request_id=single_asr_1775834914434 client_id=single_asr_check extra={}
+2026-04-10 23:28:37,832 - INFO - [SAUC-WS] stage=client_receive_none request_id=single_asr_1775834914434 client_id=single_asr_check extra={}
+2026-04-10 23:28:38,033 - INFO - [SAUC-WS] stage=client_receive_none request_id=single_asr_1775834914434 client_id=single_asr_check extra={}
+2026-04-10 23:28:38,234 - INFO - [SAUC-WS] stage=client_receive_none request_id=single_asr_1775834914434 client_id=single_asr_check extra={}
+2026-04-10 23:28:38,251 - INFO - [SAUC-WS] stage=client_stop request_id=single_asr_1775834914434 client_id=single_asr_check extra={'prev_stage': 'client_receive_none'}
+2026-04-10 23:28:38,312 - INFO - [SAUC-WS] stage=client_receive_none request_id=single_asr_1775834914434 client_id=single_asr_check extra={'prev_stage': 'client_stop'}
+2026-04-10 23:28:38,325 - INFO - [SAUC-WS] stage=upstream_last_package request_id=single_asr_1775834914434 client_id=single_asr_check extra={'prev_stage': 'client_receive_none'}
+2026-04-10 23:28:38,328 - INFO - [SAUC-WS] stage=upstream_loop_closed request_id=single_asr_1775834914434 client_id=single_asr_check extra={'prev_stage': 'upstream_last_package'}
+2026-04-10 23:28:38,380 - INFO - [SAUC-WS] stage=event_queue_closed request_id=single_asr_1775834914434 client_id=single_asr_check extra={'prev_stage': 'upstream_loop_closed'}
+2026-04-10 23:28:38,380 - INFO - [SAUC-WS] stage=event_queue_closed request_id=single_asr_1775834914434 client_id=single_asr_check extra={}
+2026-04-10 23:28:38,380 - INFO - [SAUC-WS] disconnected request_id=single_asr_1775834914434
+2026-04-10 23:28:38,380 - INFO - [SAUC-WS] stage=disconnected request_id=single_asr_1775834914434 client_id=single_asr_check extra={'prev_stage': 'event_queue_closed'}
+2026-04-10 23:28:38,380 - INFO - 127.0.0.1 - - [10/Apr/2026 23:28:38] "GET /api/asr/sauc/ws?request_id=single_asr_1775834914434&client_id=single_asr_check HTTP/1.1" 200 -

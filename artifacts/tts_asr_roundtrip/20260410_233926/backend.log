@@ -1,0 +1,770 @@
+C:\Users\BJB110\AppData\Local\Programs\Python\Python312\Lib\site-packages\requests\__init__.py:113: RequestsDependencyWarning: urllib3 (2.6.3) or chardet (6.0.0.post1)/charset_normalizer (3.4.4) doesn't match a supported version!
+  warnings.warn(
+2026-04-10 23:39:27,044 - ERROR - RAGFlow初始化失败: Duplicated chat name in creating chat.
+Traceback (most recent call last):
+  File "D:\ProjectPackage\RagInt\backend\bootstrap.py", line 176, in init_ragflow
+    ok = deps.ragflow_service.init()
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ProjectPackage\RagInt\backend\services\ragflow_service.py", line 314, in init
+    sess = self.get_session(conversation_name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ProjectPackage\RagInt\backend\services\ragflow_service.py", line 378, in get_session
+    chat = self.client.create_chat(name=name, dataset_ids=[self.dataset_id] if self.dataset_id else [])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<@beartype(ragflow_sdk.ragflow.RAGFlow.create_chat) at 0x271032f2d40>", line 94, in create_chat
+  File "C:\Users\BJB110\AppData\Local\Programs\Python\Python312\Lib\site-packages\ragflow_sdk\ragflow.py", line 163, in create_chat
+    raise Exception(res["message"])
+Exception: Duplicated chat name in creating chat.
+2026-04-10 23:39:27,094 - WARNING - VoiceKit backend package is not installed. Install it with: pip install asr-voicekit (or install the built wheel). Original error: No module named 'asr_voicekit'; continuing without /voicekit/ws/asr (set RAGINT_REQUIRE_VOICEKIT=1 to fail fast).
+2026-04-10 23:39:27,142 - INFO - SAUC websocket proxy initialized dedicated Sock extension
+2026-04-10 23:39:27,143 - INFO - SAUC proxy registered: /api/asr/sauc/ws
+2026-04-10 23:39:27,143 - INFO - 启动语音问答后端服务
+ * Serving Flask app 'app'
+ * Debug mode: off
+2026-04-10 23:39:27,153 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:51017
+2026-04-10 23:39:27,153 - INFO - [33mPress CTRL+C to quit[0m
+2026-04-10 23:39:27,319 - INFO - 127.0.0.1 - - [10/Apr/2026 23:39:27] "GET /api/app_settings HTTP/1.1" 200 -
+2026-04-10 23:39:27,322 - INFO - 127.0.0.1 - - [10/Apr/2026 23:39:27] "GET /api/app_settings HTTP/1.1" 200 -
+2026-04-10 23:39:27,325 - INFO - 127.0.0.1 - - [10/Apr/2026 23:39:27] "GET /api/asr/sauc/health HTTP/1.1" 200 -
+2026-04-10 23:39:27,328 - INFO - 收到流式TTS请求
+2026-04-10 23:39:27,328 - INFO - 流式TTS请求数据(POST): {'text': '你好。', 'request_id': 'roundtrip_01_1775835567327', 'client_id': 'tts_asr_roundtrip_harness', 'tts_provider': 'modelscope'}
+2026-04-10 23:39:27,328 - INFO - [roundtrip_01_1775835567327] tts_request_received endpoint=/api/text_to_speech_stream method=POST chars=3 seg=None preview='你好。'
+2026-04-10 23:39:27,329 - INFO - [roundtrip_01_1775835567327] tts_request_seen endpoint=/api/text_to_speech_stream provider=modelscope seg=None count=1
+2026-04-10 23:39:27,329 - INFO - [roundtrip_01_1775835567327] tts_provider=modelscope response_mimetype=audio/wav remote=127.0.0.1 ua='Python-urllib/3.12'
+2026-04-10 23:39:27,329 - INFO - [roundtrip_01_1775835567327] tts_stream_start provider=modelscope
+2026-04-10 23:39:27,329 - INFO - [roundtrip_01_1775835567327] tts_provider_attempt provider=modelscope attempt=1
+2026-04-10 23:39:27,329 - INFO - [roundtrip_01_1775835567327] tts_request_seen endpoint=/api/text_to_speech_stream provider=modelscope seg=None count=2
+2026-04-10 23:39:27,329 - INFO - [roundtrip_01_1775835567327] tts_provider_select provider=modelscope(mapped_to=bailian)
+2026-04-10 23:39:27,329 - WARNING - [roundtrip_01_1775835567327] modelscope_unavailable_fallback err=tts.bailian.api_key is required for bailian dashscope mode
+2026-04-10 23:39:27,329 - WARNING - [roundtrip_01_1775835567327] modelscope_unavailable -> fallback_to=edge
+2026-04-10 23:39:27,329 - INFO - [roundtrip_01_1775835567327] edge_tts_request voice='zh-CN-XiaoxiaoNeural' format=riff-16khz-16bit-mono-pcm rate='+0%' volume='+0%' timeout_s=30.0
+2026-04-10 23:39:29,062 - INFO - [roundtrip_01_1775835567327] tts_first_audio_chunk dt=1.735s bytes=720 provider=modelscope
+2026-04-10 23:39:29,063 - INFO - 127.0.0.1 - - [10/Apr/2026 23:39:29] "POST /api/text_to_speech_stream HTTP/1.1" 200 -
+2026-04-10 23:39:29,064 - INFO - [roundtrip_01_1775835567327] tts_chunk #1 bytes=720 provider=modelscope
+2026-04-10 23:39:29,064 - INFO - [roundtrip_01_1775835567327] tts_chunk #2 bytes=720 provider=modelscope
+2026-04-10 23:39:29,064 - INFO - [roundtrip_01_1775835567327] tts_chunk #3 bytes=720 provider=modelscope
+2026-04-10 23:39:29,115 - INFO - [roundtrip_01_1775835567327] tts_stream_done total_dt=1.787s bytes=7200 chunks=10 provider=modelscope
+2026-04-10 23:39:29,161 - INFO - [SAUC-WS] connected hints={'REQUEST_METHOD': 'GET', 'HTTP_UPGRADE': 'websocket', 'HTTP_CONNECTION': 'Upgrade', 'HTTP_SEC_WEBSOCKET_KEY': 'iKOy4E7Sx1oZsRwDolElkQ==', 'HTTP_SEC_WEBSOCKET_VERSION': '13', 'SERVER_SOFTWARE': 'Werkzeug/3.1.6', 'has_werkzeug_socket': True, 'has_gunicorn_socket': False, 'has_eventlet_input': False, 'has_wsgi_websocket': False}
+2026-04-10 23:39:29,161 - INFO - [SAUC-WS] stage=connected request_id=roundtrip_01_1775835567327 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:29,161 - INFO - [SAUC-WS] connected request_id=roundtrip_01_1775835567327 client_id=tts_asr_roundtrip_harness
+2026-04-10 23:39:29,161 - INFO - [SAUC-WS] stage=config_ok request_id=roundtrip_01_1775835567327 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'connected'}
+2026-04-10 23:39:29,222 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_01_1775835567327 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'config_ok'}
+2026-04-10 23:39:29,853 - INFO - [SAUC-WS] stage=upstream_connected request_id=roundtrip_01_1775835567327 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'client_receive_none', 'connect_id': 'bae1fbe5-6a5d-46c9-89e3-c2b3b1861f86'}
+2026-04-10 23:39:29,854 - INFO - [SAUC-WS] stage=upstream_full_request_sent request_id=roundtrip_01_1775835567327 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'upstream_connected'}
+2026-04-10 23:39:29,925 - INFO - [SAUC-WS] stage=upstream_ready request_id=roundtrip_01_1775835567327 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'upstream_full_request_sent'}
+2026-04-10 23:39:29,925 - INFO - [SAUC-WS] stage=upstream_warmup_sent request_id=roundtrip_01_1775835567327 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'upstream_ready'}
+2026-04-10 23:39:29,969 - INFO - [SAUC-WS] stage=ready_sent request_id=roundtrip_01_1775835567327 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'upstream_warmup_sent'}
+2026-04-10 23:39:29,970 - INFO - [SAUC-WS] stage=client_audio_frame request_id=roundtrip_01_1775835567327 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'ready_sent'}
+2026-04-10 23:39:30,026 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_01_1775835567327 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'client_audio_frame'}
+2026-04-10 23:39:30,229 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_01_1775835567327 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:30,431 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_01_1775835567327 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:30,631 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_01_1775835567327 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:30,831 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_01_1775835567327 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:31,032 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_01_1775835567327 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:31,234 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_01_1775835567327 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:31,434 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_01_1775835567327 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:31,635 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_01_1775835567327 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:31,657 - INFO - [SAUC-WS] stage=client_stop request_id=roundtrip_01_1775835567327 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'client_receive_none'}
+2026-04-10 23:39:31,707 - INFO - [SAUC-WS] stage=upstream_last_package request_id=roundtrip_01_1775835567327 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'client_stop'}
+2026-04-10 23:39:31,712 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_01_1775835567327 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'upstream_last_package'}
+2026-04-10 23:39:31,718 - INFO - [SAUC-WS] stage=ws_receive_failed request_id=roundtrip_01_1775835567327 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'client_receive_none'}
+2026-04-10 23:39:31,720 - INFO - [SAUC-WS] stage=upstream_loop_closed request_id=roundtrip_01_1775835567327 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'ws_receive_failed'}
+2026-04-10 23:39:31,720 - INFO - [SAUC-WS] disconnected request_id=roundtrip_01_1775835567327
+2026-04-10 23:39:31,720 - INFO - [SAUC-WS] stage=disconnected request_id=roundtrip_01_1775835567327 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'upstream_loop_closed'}
+2026-04-10 23:39:31,720 - INFO - 收到流式TTS请求
+2026-04-10 23:39:31,722 - INFO - 127.0.0.1 - - [10/Apr/2026 23:39:31] "GET /api/asr/sauc/ws?request_id=roundtrip_01_1775835567327&client_id=tts_asr_roundtrip_harness HTTP/1.1" 200 -
+2026-04-10 23:39:31,722 - INFO - 流式TTS请求数据(POST): {'text': '请开始讲解下一站。', 'request_id': 'roundtrip_02_1775835571719', 'client_id': 'tts_asr_roundtrip_harness', 'tts_provider': 'modelscope'}
+2026-04-10 23:39:31,722 - INFO - [roundtrip_02_1775835571719] tts_request_received endpoint=/api/text_to_speech_stream method=POST chars=9 seg=None preview='请开始讲解下一站。'
+2026-04-10 23:39:31,723 - INFO - [roundtrip_02_1775835571719] tts_request_seen endpoint=/api/text_to_speech_stream provider=modelscope seg=None count=1
+2026-04-10 23:39:31,723 - INFO - [roundtrip_02_1775835571719] tts_provider=modelscope response_mimetype=audio/wav remote=127.0.0.1 ua='Python-urllib/3.12'
+2026-04-10 23:39:31,724 - INFO - [roundtrip_02_1775835571719] tts_stream_start provider=modelscope
+2026-04-10 23:39:31,724 - INFO - [roundtrip_02_1775835571719] tts_provider_attempt provider=modelscope attempt=1
+2026-04-10 23:39:31,724 - INFO - [roundtrip_02_1775835571719] tts_request_seen endpoint=/api/text_to_speech_stream provider=modelscope seg=None count=2
+2026-04-10 23:39:31,724 - INFO - [roundtrip_02_1775835571719] tts_provider_select provider=modelscope(mapped_to=bailian)
+2026-04-10 23:39:31,724 - WARNING - [roundtrip_02_1775835571719] modelscope_unavailable_fallback err=tts.bailian.api_key is required for bailian dashscope mode
+2026-04-10 23:39:31,724 - WARNING - [roundtrip_02_1775835571719] modelscope_unavailable -> fallback_to=edge
+2026-04-10 23:39:31,724 - INFO - [roundtrip_02_1775835571719] edge_tts_request voice='zh-CN-XiaoxiaoNeural' format=riff-16khz-16bit-mono-pcm rate='+0%' volume='+0%' timeout_s=30.0
+2026-04-10 23:39:32,478 - INFO - [roundtrip_02_1775835571719] tts_first_audio_chunk dt=0.758s bytes=720 provider=modelscope
+2026-04-10 23:39:32,478 - INFO - 127.0.0.1 - - [10/Apr/2026 23:39:32] "POST /api/text_to_speech_stream HTTP/1.1" 200 -
+2026-04-10 23:39:32,479 - INFO - [roundtrip_02_1775835571719] tts_chunk #1 bytes=720 provider=modelscope
+2026-04-10 23:39:32,479 - INFO - [roundtrip_02_1775835571719] tts_chunk #2 bytes=720 provider=modelscope
+2026-04-10 23:39:32,480 - INFO - [roundtrip_02_1775835571719] tts_chunk #3 bytes=720 provider=modelscope
+2026-04-10 23:39:32,856 - INFO - [roundtrip_02_1775835571719] tts_stream_done total_dt=1.136s bytes=13392 chunks=19 provider=modelscope
+2026-04-10 23:39:32,899 - INFO - [SAUC-WS] connected hints={'REQUEST_METHOD': 'GET', 'HTTP_UPGRADE': 'websocket', 'HTTP_CONNECTION': 'Upgrade', 'HTTP_SEC_WEBSOCKET_KEY': 'AMptbCaoWhJCTNMGccSRNw==', 'HTTP_SEC_WEBSOCKET_VERSION': '13', 'SERVER_SOFTWARE': 'Werkzeug/3.1.6', 'has_werkzeug_socket': True, 'has_gunicorn_socket': False, 'has_eventlet_input': False, 'has_wsgi_websocket': False}
+2026-04-10 23:39:32,899 - INFO - [SAUC-WS] stage=connected request_id=roundtrip_02_1775835571719 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'disconnected'}
+2026-04-10 23:39:32,899 - INFO - [SAUC-WS] connected request_id=roundtrip_02_1775835571719 client_id=tts_asr_roundtrip_harness
+2026-04-10 23:39:32,899 - INFO - [SAUC-WS] stage=config_ok request_id=roundtrip_02_1775835571719 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'connected'}
+2026-04-10 23:39:32,962 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_02_1775835571719 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'config_ok'}
+2026-04-10 23:39:33,021 - INFO - [SAUC-WS] stage=upstream_connected request_id=roundtrip_02_1775835571719 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'client_receive_none', 'connect_id': 'c13c4d5e-0843-4d2f-b422-15c07780dc0f'}
+2026-04-10 23:39:33,021 - INFO - [SAUC-WS] stage=upstream_full_request_sent request_id=roundtrip_02_1775835571719 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'upstream_connected'}
+2026-04-10 23:39:33,122 - INFO - [SAUC-WS] stage=upstream_ready request_id=roundtrip_02_1775835571719 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'upstream_full_request_sent'}
+2026-04-10 23:39:33,123 - INFO - [SAUC-WS] stage=upstream_warmup_sent request_id=roundtrip_02_1775835571719 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'upstream_ready'}
+2026-04-10 23:39:33,151 - INFO - [SAUC-WS] stage=ready_sent request_id=roundtrip_02_1775835571719 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'upstream_warmup_sent'}
+2026-04-10 23:39:33,151 - INFO - [SAUC-WS] stage=client_audio_frame request_id=roundtrip_02_1775835571719 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'ready_sent'}
+2026-04-10 23:39:33,206 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_02_1775835571719 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'client_audio_frame'}
+2026-04-10 23:39:33,408 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_02_1775835571719 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:33,609 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_02_1775835571719 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:33,811 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_02_1775835571719 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:34,013 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_02_1775835571719 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:34,214 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_02_1775835571719 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:34,415 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_02_1775835571719 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:34,615 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_02_1775835571719 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:34,816 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_02_1775835571719 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:35,015 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_02_1775835571719 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:35,216 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_02_1775835571719 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:35,418 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_02_1775835571719 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:35,622 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_02_1775835571719 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:35,826 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_02_1775835571719 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:36,028 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_02_1775835571719 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:36,044 - INFO - [SAUC-WS] stage=client_stop request_id=roundtrip_02_1775835571719 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'client_receive_none'}
+2026-04-10 23:39:36,107 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_02_1775835571719 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'client_stop'}
+2026-04-10 23:39:36,114 - INFO - [SAUC-WS] stage=upstream_last_package request_id=roundtrip_02_1775835571719 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'client_receive_none'}
+2026-04-10 23:39:36,169 - INFO - [SAUC-WS] stage=upstream_loop_closed request_id=roundtrip_02_1775835571719 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'upstream_last_package'}
+2026-04-10 23:39:36,173 - INFO - [SAUC-WS] stage=event_queue_closed request_id=roundtrip_02_1775835571719 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'upstream_loop_closed'}
+2026-04-10 23:39:36,173 - INFO - [SAUC-WS] stage=event_queue_closed request_id=roundtrip_02_1775835571719 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:36,173 - INFO - [SAUC-WS] disconnected request_id=roundtrip_02_1775835571719
+2026-04-10 23:39:36,174 - INFO - [SAUC-WS] stage=disconnected request_id=roundtrip_02_1775835571719 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'event_queue_closed'}
+2026-04-10 23:39:36,174 - INFO - 127.0.0.1 - - [10/Apr/2026 23:39:36] "GET /api/asr/sauc/ws?request_id=roundtrip_02_1775835571719&client_id=tts_asr_roundtrip_harness HTTP/1.1" 200 -
+2026-04-10 23:39:36,175 - INFO - 收到流式TTS请求
+2026-04-10 23:39:36,175 - INFO - 流式TTS请求数据(POST): {'text': '今天的温度是二十三点五摄氏度。', 'request_id': 'roundtrip_03_1775835576173', 'client_id': 'tts_asr_roundtrip_harness', 'tts_provider': 'modelscope'}
+2026-04-10 23:39:36,176 - INFO - [roundtrip_03_1775835576173] tts_request_received endpoint=/api/text_to_speech_stream method=POST chars=15 seg=None preview='今天的温度是二十三点五摄氏度。'
+2026-04-10 23:39:36,177 - INFO - [roundtrip_03_1775835576173] tts_request_seen endpoint=/api/text_to_speech_stream provider=modelscope seg=None count=1
+2026-04-10 23:39:36,177 - INFO - [roundtrip_03_1775835576173] tts_provider=modelscope response_mimetype=audio/wav remote=127.0.0.1 ua='Python-urllib/3.12'
+2026-04-10 23:39:36,177 - INFO - [roundtrip_03_1775835576173] tts_stream_start provider=modelscope
+2026-04-10 23:39:36,177 - INFO - [roundtrip_03_1775835576173] tts_provider_attempt provider=modelscope attempt=1
+2026-04-10 23:39:36,177 - INFO - [roundtrip_03_1775835576173] tts_request_seen endpoint=/api/text_to_speech_stream provider=modelscope seg=None count=2
+2026-04-10 23:39:36,177 - INFO - [roundtrip_03_1775835576173] tts_provider_select provider=modelscope(mapped_to=bailian)
+2026-04-10 23:39:36,177 - WARNING - [roundtrip_03_1775835576173] modelscope_unavailable_fallback err=tts.bailian.api_key is required for bailian dashscope mode
+2026-04-10 23:39:36,177 - WARNING - [roundtrip_03_1775835576173] modelscope_unavailable -> fallback_to=edge
+2026-04-10 23:39:36,177 - INFO - [roundtrip_03_1775835576173] edge_tts_request voice='zh-CN-XiaoxiaoNeural' format=riff-16khz-16bit-mono-pcm rate='+0%' volume='+0%' timeout_s=30.0
+2026-04-10 23:39:36,875 - INFO - [roundtrip_03_1775835576173] tts_first_audio_chunk dt=0.700s bytes=720 provider=modelscope
+2026-04-10 23:39:36,875 - INFO - 127.0.0.1 - - [10/Apr/2026 23:39:36] "POST /api/text_to_speech_stream HTTP/1.1" 200 -
+2026-04-10 23:39:36,875 - INFO - [roundtrip_03_1775835576173] tts_chunk #1 bytes=720 provider=modelscope
+2026-04-10 23:39:36,881 - INFO - [roundtrip_03_1775835576173] tts_chunk #2 bytes=720 provider=modelscope
+2026-04-10 23:39:36,881 - INFO - [roundtrip_03_1775835576173] tts_chunk #3 bytes=720 provider=modelscope
+2026-04-10 23:39:36,985 - INFO - [roundtrip_03_1775835576173] tts_stream_done total_dt=0.810s bytes=19872 chunks=28 provider=modelscope
+2026-04-10 23:39:37,031 - INFO - [SAUC-WS] connected hints={'REQUEST_METHOD': 'GET', 'HTTP_UPGRADE': 'websocket', 'HTTP_CONNECTION': 'Upgrade', 'HTTP_SEC_WEBSOCKET_KEY': '/BT7yF4xt6w3KNRK7MkM5g==', 'HTTP_SEC_WEBSOCKET_VERSION': '13', 'SERVER_SOFTWARE': 'Werkzeug/3.1.6', 'has_werkzeug_socket': True, 'has_gunicorn_socket': False, 'has_eventlet_input': False, 'has_wsgi_websocket': False}
+2026-04-10 23:39:37,031 - INFO - [SAUC-WS] stage=connected request_id=roundtrip_03_1775835576173 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'disconnected'}
+2026-04-10 23:39:37,031 - INFO - [SAUC-WS] connected request_id=roundtrip_03_1775835576173 client_id=tts_asr_roundtrip_harness
+2026-04-10 23:39:37,031 - INFO - [SAUC-WS] stage=config_ok request_id=roundtrip_03_1775835576173 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'connected'}
+2026-04-10 23:39:37,094 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_03_1775835576173 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'config_ok'}
+2026-04-10 23:39:37,159 - INFO - [SAUC-WS] stage=upstream_connected request_id=roundtrip_03_1775835576173 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'client_receive_none', 'connect_id': '20a3c309-d49f-4aad-8e81-9e131c868b60'}
+2026-04-10 23:39:37,160 - INFO - [SAUC-WS] stage=upstream_full_request_sent request_id=roundtrip_03_1775835576173 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'upstream_connected'}
+2026-04-10 23:39:37,240 - INFO - [SAUC-WS] stage=upstream_ready request_id=roundtrip_03_1775835576173 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'upstream_full_request_sent'}
+2026-04-10 23:39:37,240 - INFO - [SAUC-WS] stage=upstream_warmup_sent request_id=roundtrip_03_1775835576173 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'upstream_ready'}
+2026-04-10 23:39:37,286 - INFO - [SAUC-WS] stage=ready_sent request_id=roundtrip_03_1775835576173 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'upstream_warmup_sent'}
+2026-04-10 23:39:37,286 - INFO - [SAUC-WS] stage=client_audio_frame request_id=roundtrip_03_1775835576173 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'ready_sent'}
+2026-04-10 23:39:37,341 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_03_1775835576173 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'client_audio_frame'}
+2026-04-10 23:39:37,545 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_03_1775835576173 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:37,745 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_03_1775835576173 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:37,946 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_03_1775835576173 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:38,144 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_03_1775835576173 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:38,346 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_03_1775835576173 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:38,545 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_03_1775835576173 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:38,747 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_03_1775835576173 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:38,951 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_03_1775835576173 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:39,154 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_03_1775835576173 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:39,355 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_03_1775835576173 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:39,556 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_03_1775835576173 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:39,757 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_03_1775835576173 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:39,957 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_03_1775835576173 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:40,158 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_03_1775835576173 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:40,358 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_03_1775835576173 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:40,564 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_03_1775835576173 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:40,766 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_03_1775835576173 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:40,966 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_03_1775835576173 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:41,169 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_03_1775835576173 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:41,186 - INFO - [SAUC-WS] stage=client_stop request_id=roundtrip_03_1775835576173 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'client_receive_none'}
+2026-04-10 23:39:41,247 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_03_1775835576173 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'client_stop'}
+2026-04-10 23:39:41,253 - INFO - [SAUC-WS] stage=upstream_last_package request_id=roundtrip_03_1775835576173 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'client_receive_none'}
+2026-04-10 23:39:41,263 - INFO - [SAUC-WS] stage=upstream_loop_closed request_id=roundtrip_03_1775835576173 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'upstream_last_package'}
+2026-04-10 23:39:41,313 - INFO - [SAUC-WS] stage=event_queue_closed request_id=roundtrip_03_1775835576173 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'upstream_loop_closed'}
+2026-04-10 23:39:41,313 - INFO - [SAUC-WS] stage=event_queue_closed request_id=roundtrip_03_1775835576173 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:41,313 - INFO - [SAUC-WS] disconnected request_id=roundtrip_03_1775835576173
+2026-04-10 23:39:41,313 - INFO - [SAUC-WS] stage=disconnected request_id=roundtrip_03_1775835576173 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'event_queue_closed'}
+2026-04-10 23:39:41,313 - INFO - 127.0.0.1 - - [10/Apr/2026 23:39:41] "GET /api/asr/sauc/ws?request_id=roundtrip_03_1775835576173&client_id=tts_asr_roundtrip_harness HTTP/1.1" 200 -
+2026-04-10 23:39:41,338 - INFO - 收到流式TTS请求
+2026-04-10 23:39:41,338 - INFO - 流式TTS请求数据(POST): {'text': '请把CPU、GPU和AI模型的区别简单说明一下。', 'request_id': 'roundtrip_04_1775835581313', 'client_id': 'tts_asr_roundtrip_harness', 'tts_provider': 'modelscope'}
+2026-04-10 23:39:41,338 - INFO - [roundtrip_04_1775835581313] tts_request_received endpoint=/api/text_to_speech_stream method=POST chars=24 seg=None preview='请把CPU、GPU和AI模型的区别简单说明一下。'
+2026-04-10 23:39:41,339 - INFO - [roundtrip_04_1775835581313] tts_request_seen endpoint=/api/text_to_speech_stream provider=modelscope seg=None count=1
+2026-04-10 23:39:41,339 - INFO - [roundtrip_04_1775835581313] tts_provider=modelscope response_mimetype=audio/wav remote=127.0.0.1 ua='Python-urllib/3.12'
+2026-04-10 23:39:41,340 - INFO - [roundtrip_04_1775835581313] tts_stream_start provider=modelscope
+2026-04-10 23:39:41,340 - INFO - [roundtrip_04_1775835581313] tts_provider_attempt provider=modelscope attempt=1
+2026-04-10 23:39:41,340 - INFO - [roundtrip_04_1775835581313] tts_request_seen endpoint=/api/text_to_speech_stream provider=modelscope seg=None count=2
+2026-04-10 23:39:41,340 - INFO - [roundtrip_04_1775835581313] tts_provider_select provider=modelscope(mapped_to=bailian)
+2026-04-10 23:39:41,340 - WARNING - [roundtrip_04_1775835581313] modelscope_unavailable_fallback err=tts.bailian.api_key is required for bailian dashscope mode
+2026-04-10 23:39:41,340 - WARNING - [roundtrip_04_1775835581313] modelscope_unavailable -> fallback_to=edge
+2026-04-10 23:39:41,340 - INFO - [roundtrip_04_1775835581313] edge_tts_request voice='zh-CN-XiaoxiaoNeural' format=riff-16khz-16bit-mono-pcm rate='+0%' volume='+0%' timeout_s=30.0
+2026-04-10 23:39:42,911 - INFO - [roundtrip_04_1775835581313] tts_first_audio_chunk dt=1.573s bytes=720 provider=modelscope
+2026-04-10 23:39:42,912 - INFO - 127.0.0.1 - - [10/Apr/2026 23:39:42] "POST /api/text_to_speech_stream HTTP/1.1" 200 -
+2026-04-10 23:39:42,912 - INFO - [roundtrip_04_1775835581313] tts_chunk #1 bytes=720 provider=modelscope
+2026-04-10 23:39:42,912 - INFO - [roundtrip_04_1775835581313] tts_chunk #2 bytes=720 provider=modelscope
+2026-04-10 23:39:42,957 - INFO - [roundtrip_04_1775835581313] tts_chunk #3 bytes=720 provider=modelscope
+2026-04-10 23:39:43,048 - INFO - [roundtrip_04_1775835581313] tts_stream_done total_dt=1.709s bytes=31824 chunks=45 provider=modelscope
+2026-04-10 23:39:43,107 - INFO - [SAUC-WS] connected hints={'REQUEST_METHOD': 'GET', 'HTTP_UPGRADE': 'websocket', 'HTTP_CONNECTION': 'Upgrade', 'HTTP_SEC_WEBSOCKET_KEY': 'PVKL2KqvvNaxErRuHAeedg==', 'HTTP_SEC_WEBSOCKET_VERSION': '13', 'SERVER_SOFTWARE': 'Werkzeug/3.1.6', 'has_werkzeug_socket': True, 'has_gunicorn_socket': False, 'has_eventlet_input': False, 'has_wsgi_websocket': False}
+2026-04-10 23:39:43,107 - INFO - [SAUC-WS] stage=connected request_id=roundtrip_04_1775835581313 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'disconnected'}
+2026-04-10 23:39:43,107 - INFO - [SAUC-WS] connected request_id=roundtrip_04_1775835581313 client_id=tts_asr_roundtrip_harness
+2026-04-10 23:39:43,107 - INFO - [SAUC-WS] stage=config_ok request_id=roundtrip_04_1775835581313 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'connected'}
+2026-04-10 23:39:43,167 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_04_1775835581313 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'config_ok'}
+2026-04-10 23:39:43,230 - INFO - [SAUC-WS] stage=upstream_connected request_id=roundtrip_04_1775835581313 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'client_receive_none', 'connect_id': 'c461cf89-c395-4eba-86c8-2d92f814c1c6'}
+2026-04-10 23:39:43,230 - INFO - [SAUC-WS] stage=upstream_full_request_sent request_id=roundtrip_04_1775835581313 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'upstream_connected'}
+2026-04-10 23:39:43,310 - INFO - [SAUC-WS] stage=upstream_ready request_id=roundtrip_04_1775835581313 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'upstream_full_request_sent'}
+2026-04-10 23:39:43,311 - INFO - [SAUC-WS] stage=upstream_warmup_sent request_id=roundtrip_04_1775835581313 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'upstream_ready'}
+2026-04-10 23:39:43,358 - INFO - [SAUC-WS] stage=ready_sent request_id=roundtrip_04_1775835581313 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'upstream_warmup_sent'}
+2026-04-10 23:39:43,359 - INFO - [SAUC-WS] stage=client_audio_frame request_id=roundtrip_04_1775835581313 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'ready_sent'}
+2026-04-10 23:39:43,414 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_04_1775835581313 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'client_audio_frame'}
+2026-04-10 23:39:43,614 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_04_1775835581313 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:43,817 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_04_1775835581313 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:44,020 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_04_1775835581313 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:44,220 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_04_1775835581313 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:44,422 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_04_1775835581313 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:44,622 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_04_1775835581313 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:44,823 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_04_1775835581313 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:45,023 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_04_1775835581313 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:45,221 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_04_1775835581313 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:45,421 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_04_1775835581313 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:45,621 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_04_1775835581313 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:45,822 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_04_1775835581313 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:46,024 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_04_1775835581313 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:46,226 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_04_1775835581313 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:46,427 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_04_1775835581313 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:46,627 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_04_1775835581313 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:46,828 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_04_1775835581313 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:47,030 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_04_1775835581313 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:47,229 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_04_1775835581313 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:47,430 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_04_1775835581313 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:47,633 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_04_1775835581313 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:47,833 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_04_1775835581313 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:48,035 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_04_1775835581313 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:48,236 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_04_1775835581313 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:48,437 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_04_1775835581313 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:48,639 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_04_1775835581313 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:48,840 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_04_1775835581313 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:49,042 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_04_1775835581313 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:49,243 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_04_1775835581313 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:49,265 - INFO - [SAUC-WS] stage=client_stop request_id=roundtrip_04_1775835581313 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'client_receive_none'}
+2026-04-10 23:39:49,318 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_04_1775835581313 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'client_stop'}
+2026-04-10 23:39:49,323 - INFO - [SAUC-WS] stage=upstream_last_package request_id=roundtrip_04_1775835581313 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'client_receive_none'}
+2026-04-10 23:39:49,324 - INFO - [SAUC-WS] stage=ws_receive_failed request_id=roundtrip_04_1775835581313 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'upstream_last_package'}
+2026-04-10 23:39:49,325 - INFO - 收到流式TTS请求
+2026-04-10 23:39:49,325 - INFO - 流式TTS请求数据(POST): {'text': '我想了解北京中轴线和上海外滩在城市文化展示上的不同。', 'request_id': 'roundtrip_05_1775835589324', 'client_id': 'tts_asr_roundtrip_harness', 'tts_provider': 'modelscope'}
+2026-04-10 23:39:49,325 - INFO - [roundtrip_05_1775835589324] tts_request_received endpoint=/api/text_to_speech_stream method=POST chars=26 seg=None preview='我想了解北京中轴线和上海外滩在城市文化展示上的不同。'
+2026-04-10 23:39:49,326 - INFO - [SAUC-WS] stage=upstream_loop_closed request_id=roundtrip_04_1775835581313 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'ws_receive_failed'}
+2026-04-10 23:39:49,326 - INFO - [SAUC-WS] disconnected request_id=roundtrip_04_1775835581313
+2026-04-10 23:39:49,326 - INFO - [SAUC-WS] stage=disconnected request_id=roundtrip_04_1775835581313 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'upstream_loop_closed'}
+2026-04-10 23:39:49,326 - INFO - 127.0.0.1 - - [10/Apr/2026 23:39:49] "GET /api/asr/sauc/ws?request_id=roundtrip_04_1775835581313&client_id=tts_asr_roundtrip_harness HTTP/1.1" 200 -
+2026-04-10 23:39:49,327 - INFO - [roundtrip_05_1775835589324] tts_request_seen endpoint=/api/text_to_speech_stream provider=modelscope seg=None count=1
+2026-04-10 23:39:49,327 - INFO - [roundtrip_05_1775835589324] tts_provider=modelscope response_mimetype=audio/wav remote=127.0.0.1 ua='Python-urllib/3.12'
+2026-04-10 23:39:49,327 - INFO - [roundtrip_05_1775835589324] tts_stream_start provider=modelscope
+2026-04-10 23:39:49,327 - INFO - [roundtrip_05_1775835589324] tts_provider_attempt provider=modelscope attempt=1
+2026-04-10 23:39:49,327 - INFO - [roundtrip_05_1775835589324] tts_request_seen endpoint=/api/text_to_speech_stream provider=modelscope seg=None count=2
+2026-04-10 23:39:49,327 - INFO - [roundtrip_05_1775835589324] tts_provider_select provider=modelscope(mapped_to=bailian)
+2026-04-10 23:39:49,327 - WARNING - [roundtrip_05_1775835589324] modelscope_unavailable_fallback err=tts.bailian.api_key is required for bailian dashscope mode
+2026-04-10 23:39:49,327 - WARNING - [roundtrip_05_1775835589324] modelscope_unavailable -> fallback_to=edge
+2026-04-10 23:39:49,328 - INFO - [roundtrip_05_1775835589324] edge_tts_request voice='zh-CN-XiaoxiaoNeural' format=riff-16khz-16bit-mono-pcm rate='+0%' volume='+0%' timeout_s=30.0
+2026-04-10 23:39:51,075 - INFO - [roundtrip_05_1775835589324] tts_first_audio_chunk dt=1.750s bytes=720 provider=modelscope
+2026-04-10 23:39:51,075 - INFO - 127.0.0.1 - - [10/Apr/2026 23:39:51] "POST /api/text_to_speech_stream HTTP/1.1" 200 -
+2026-04-10 23:39:51,076 - INFO - [roundtrip_05_1775835589324] tts_chunk #1 bytes=720 provider=modelscope
+2026-04-10 23:39:51,076 - INFO - [roundtrip_05_1775835589324] tts_chunk #2 bytes=720 provider=modelscope
+2026-04-10 23:39:51,076 - INFO - [roundtrip_05_1775835589324] tts_chunk #3 bytes=720 provider=modelscope
+2026-04-10 23:39:51,217 - INFO - [roundtrip_05_1775835589324] tts_stream_done total_dt=1.892s bytes=36720 chunks=51 provider=modelscope
+2026-04-10 23:39:51,265 - INFO - [SAUC-WS] connected hints={'REQUEST_METHOD': 'GET', 'HTTP_UPGRADE': 'websocket', 'HTTP_CONNECTION': 'Upgrade', 'HTTP_SEC_WEBSOCKET_KEY': 'q/lPoMEdFjRfrXqFqyTI7w==', 'HTTP_SEC_WEBSOCKET_VERSION': '13', 'SERVER_SOFTWARE': 'Werkzeug/3.1.6', 'has_werkzeug_socket': True, 'has_gunicorn_socket': False, 'has_eventlet_input': False, 'has_wsgi_websocket': False}
+2026-04-10 23:39:51,266 - INFO - [SAUC-WS] stage=connected request_id=roundtrip_05_1775835589324 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'disconnected'}
+2026-04-10 23:39:51,266 - INFO - [SAUC-WS] connected request_id=roundtrip_05_1775835589324 client_id=tts_asr_roundtrip_harness
+2026-04-10 23:39:51,266 - INFO - [SAUC-WS] stage=config_ok request_id=roundtrip_05_1775835589324 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'connected'}
+2026-04-10 23:39:51,329 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_05_1775835589324 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'config_ok'}
+2026-04-10 23:39:51,382 - INFO - [SAUC-WS] stage=upstream_connected request_id=roundtrip_05_1775835589324 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'client_receive_none', 'connect_id': '536ed73b-7fde-416d-821e-d8de0e9d0d50'}
+2026-04-10 23:39:51,382 - INFO - [SAUC-WS] stage=upstream_full_request_sent request_id=roundtrip_05_1775835589324 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'upstream_connected'}
+2026-04-10 23:39:51,464 - INFO - [SAUC-WS] stage=upstream_ready request_id=roundtrip_05_1775835589324 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'upstream_full_request_sent'}
+2026-04-10 23:39:51,465 - INFO - [SAUC-WS] stage=upstream_warmup_sent request_id=roundtrip_05_1775835589324 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'upstream_ready'}
+2026-04-10 23:39:51,517 - INFO - [SAUC-WS] stage=ready_sent request_id=roundtrip_05_1775835589324 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'upstream_warmup_sent'}
+2026-04-10 23:39:51,518 - INFO - [SAUC-WS] stage=client_audio_frame request_id=roundtrip_05_1775835589324 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'ready_sent'}
+2026-04-10 23:39:51,571 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_05_1775835589324 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'client_audio_frame'}
+2026-04-10 23:39:51,772 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_05_1775835589324 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:51,974 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_05_1775835589324 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:52,173 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_05_1775835589324 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:52,373 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_05_1775835589324 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:52,574 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_05_1775835589324 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:52,776 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_05_1775835589324 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:52,975 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_05_1775835589324 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:53,178 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_05_1775835589324 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:53,383 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_05_1775835589324 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:53,583 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_05_1775835589324 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:53,787 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_05_1775835589324 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:53,988 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_05_1775835589324 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:54,192 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_05_1775835589324 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:54,393 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_05_1775835589324 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:54,590 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_05_1775835589324 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:54,788 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_05_1775835589324 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:54,985 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_05_1775835589324 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:55,200 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_05_1775835589324 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:55,400 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_05_1775835589324 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:55,600 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_05_1775835589324 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:55,800 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_05_1775835589324 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:56,002 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_05_1775835589324 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:56,203 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_05_1775835589324 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:56,403 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_05_1775835589324 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:56,604 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_05_1775835589324 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:56,802 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_05_1775835589324 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:57,000 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_05_1775835589324 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:57,200 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_05_1775835589324 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:57,397 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_05_1775835589324 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:57,599 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_05_1775835589324 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:57,801 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_05_1775835589324 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:58,002 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_05_1775835589324 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:58,202 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_05_1775835589324 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:39:58,230 - INFO - [SAUC-WS] stage=client_stop request_id=roundtrip_05_1775835589324 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'client_receive_none'}
+2026-04-10 23:39:58,294 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_05_1775835589324 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'client_stop'}
+2026-04-10 23:39:58,300 - INFO - [SAUC-WS] stage=upstream_last_package request_id=roundtrip_05_1775835589324 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'client_receive_none'}
+2026-04-10 23:39:58,361 - INFO - [SAUC-WS] stage=ws_receive_failed request_id=roundtrip_05_1775835589324 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'upstream_last_package'}
+2026-04-10 23:39:58,362 - INFO - 收到流式TTS请求
+2026-04-10 23:39:58,362 - INFO - 流式TTS请求数据(POST): {'text': '如果观众临时打断讲解并提出新的问题，系统应该先暂停当前播报，再继续处理新的语音输入。', 'request_id': 'roundtrip_06_1775835598361', 'client_id': 'tts_asr_roundtrip_harness', 'tts_provider': 'modelscope'}
+2026-04-10 23:39:58,363 - INFO - [roundtrip_06_1775835598361] tts_request_received endpoint=/api/text_to_speech_stream method=POST chars=42 seg=None preview='如果观众临时打断讲解并提出新的问题，系统应该先暂停当前播报，再继续处理新的语音输入。'
+2026-04-10 23:39:58,363 - INFO - [SAUC-WS] stage=upstream_loop_closed request_id=roundtrip_05_1775835589324 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'ws_receive_failed'}
+2026-04-10 23:39:58,363 - INFO - [SAUC-WS] disconnected request_id=roundtrip_05_1775835589324
+2026-04-10 23:39:58,363 - INFO - [SAUC-WS] stage=disconnected request_id=roundtrip_05_1775835589324 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'upstream_loop_closed'}
+2026-04-10 23:39:58,363 - INFO - 127.0.0.1 - - [10/Apr/2026 23:39:58] "GET /api/asr/sauc/ws?request_id=roundtrip_05_1775835589324&client_id=tts_asr_roundtrip_harness HTTP/1.1" 200 -
+2026-04-10 23:39:58,364 - INFO - [roundtrip_06_1775835598361] tts_request_seen endpoint=/api/text_to_speech_stream provider=modelscope seg=None count=1
+2026-04-10 23:39:58,364 - INFO - [roundtrip_06_1775835598361] tts_provider=modelscope response_mimetype=audio/wav remote=127.0.0.1 ua='Python-urllib/3.12'
+2026-04-10 23:39:58,364 - INFO - [roundtrip_06_1775835598361] tts_stream_start provider=modelscope
+2026-04-10 23:39:58,364 - INFO - [roundtrip_06_1775835598361] tts_provider_attempt provider=modelscope attempt=1
+2026-04-10 23:39:58,364 - INFO - [roundtrip_06_1775835598361] tts_request_seen endpoint=/api/text_to_speech_stream provider=modelscope seg=None count=2
+2026-04-10 23:39:58,364 - INFO - [roundtrip_06_1775835598361] tts_provider_select provider=modelscope(mapped_to=bailian)
+2026-04-10 23:39:58,364 - WARNING - [roundtrip_06_1775835598361] modelscope_unavailable_fallback err=tts.bailian.api_key is required for bailian dashscope mode
+2026-04-10 23:39:58,364 - WARNING - [roundtrip_06_1775835598361] modelscope_unavailable -> fallback_to=edge
+2026-04-10 23:39:58,364 - INFO - [roundtrip_06_1775835598361] edge_tts_request voice='zh-CN-XiaoxiaoNeural' format=riff-16khz-16bit-mono-pcm rate='+0%' volume='+0%' timeout_s=30.0
+2026-04-10 23:39:59,366 - INFO - [roundtrip_06_1775835598361] tts_first_audio_chunk dt=1.003s bytes=720 provider=modelscope
+2026-04-10 23:39:59,366 - INFO - 127.0.0.1 - - [10/Apr/2026 23:39:59] "POST /api/text_to_speech_stream HTTP/1.1" 200 -
+2026-04-10 23:39:59,366 - INFO - [roundtrip_06_1775835598361] tts_chunk #1 bytes=720 provider=modelscope
+2026-04-10 23:39:59,415 - INFO - [roundtrip_06_1775835598361] tts_chunk #2 bytes=720 provider=modelscope
+2026-04-10 23:39:59,415 - INFO - [roundtrip_06_1775835598361] tts_chunk #3 bytes=720 provider=modelscope
+2026-04-10 23:39:59,877 - INFO - [roundtrip_06_1775835598361] tts_stream_done total_dt=1.515s bytes=53856 chunks=75 provider=modelscope
+2026-04-10 23:39:59,931 - INFO - [SAUC-WS] connected hints={'REQUEST_METHOD': 'GET', 'HTTP_UPGRADE': 'websocket', 'HTTP_CONNECTION': 'Upgrade', 'HTTP_SEC_WEBSOCKET_KEY': 'ExSehIIPuuMTterQzX+0dw==', 'HTTP_SEC_WEBSOCKET_VERSION': '13', 'SERVER_SOFTWARE': 'Werkzeug/3.1.6', 'has_werkzeug_socket': True, 'has_gunicorn_socket': False, 'has_eventlet_input': False, 'has_wsgi_websocket': False}
+2026-04-10 23:39:59,931 - INFO - [SAUC-WS] stage=connected request_id=roundtrip_06_1775835598361 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'disconnected'}
+2026-04-10 23:39:59,931 - INFO - [SAUC-WS] connected request_id=roundtrip_06_1775835598361 client_id=tts_asr_roundtrip_harness
+2026-04-10 23:39:59,931 - INFO - [SAUC-WS] stage=config_ok request_id=roundtrip_06_1775835598361 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'connected'}
+2026-04-10 23:39:59,984 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_06_1775835598361 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'config_ok'}
+2026-04-10 23:40:00,060 - INFO - [SAUC-WS] stage=upstream_connected request_id=roundtrip_06_1775835598361 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'client_receive_none', 'connect_id': '8ace4334-eb90-4fd9-8a0f-c6c64c1cc3f5'}
+2026-04-10 23:40:00,060 - INFO - [SAUC-WS] stage=upstream_full_request_sent request_id=roundtrip_06_1775835598361 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'upstream_connected'}
+2026-04-10 23:40:00,137 - INFO - [SAUC-WS] stage=upstream_ready request_id=roundtrip_06_1775835598361 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'upstream_full_request_sent'}
+2026-04-10 23:40:00,138 - INFO - [SAUC-WS] stage=upstream_warmup_sent request_id=roundtrip_06_1775835598361 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'upstream_ready'}
+2026-04-10 23:40:00,173 - INFO - [SAUC-WS] stage=ready_sent request_id=roundtrip_06_1775835598361 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'upstream_warmup_sent'}
+2026-04-10 23:40:00,175 - INFO - [SAUC-WS] stage=client_audio_frame request_id=roundtrip_06_1775835598361 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'ready_sent'}
+2026-04-10 23:40:00,230 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_06_1775835598361 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'client_audio_frame'}
+2026-04-10 23:40:00,431 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_06_1775835598361 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:00,633 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_06_1775835598361 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:00,837 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_06_1775835598361 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:01,037 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_06_1775835598361 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:01,237 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_06_1775835598361 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:01,438 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_06_1775835598361 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:01,636 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_06_1775835598361 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:01,836 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_06_1775835598361 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:02,036 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_06_1775835598361 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:02,239 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_06_1775835598361 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:02,438 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_06_1775835598361 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:02,640 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_06_1775835598361 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:02,843 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_06_1775835598361 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:03,044 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_06_1775835598361 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:03,245 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_06_1775835598361 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:03,445 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_06_1775835598361 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:03,649 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_06_1775835598361 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:03,851 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_06_1775835598361 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:04,053 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_06_1775835598361 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:04,253 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_06_1775835598361 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:04,455 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_06_1775835598361 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:04,656 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_06_1775835598361 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:04,854 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_06_1775835598361 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:05,055 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_06_1775835598361 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:05,259 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_06_1775835598361 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:05,459 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_06_1775835598361 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:05,659 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_06_1775835598361 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:05,861 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_06_1775835598361 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:06,059 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_06_1775835598361 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:06,263 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_06_1775835598361 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:06,464 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_06_1775835598361 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:06,665 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_06_1775835598361 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:06,866 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_06_1775835598361 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:07,068 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_06_1775835598361 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:07,274 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_06_1775835598361 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:07,475 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_06_1775835598361 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:07,672 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_06_1775835598361 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:07,873 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_06_1775835598361 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:08,073 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_06_1775835598361 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:08,275 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_06_1775835598361 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:08,475 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_06_1775835598361 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:08,673 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_06_1775835598361 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:08,875 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_06_1775835598361 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:09,074 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_06_1775835598361 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:09,276 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_06_1775835598361 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:09,480 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_06_1775835598361 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:09,680 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_06_1775835598361 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:09,700 - INFO - [SAUC-WS] stage=client_stop request_id=roundtrip_06_1775835598361 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'client_receive_none'}
+2026-04-10 23:40:09,757 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_06_1775835598361 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'client_stop'}
+2026-04-10 23:40:09,767 - INFO - [SAUC-WS] stage=upstream_last_package request_id=roundtrip_06_1775835598361 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'client_receive_none'}
+2026-04-10 23:40:09,773 - INFO - [SAUC-WS] stage=upstream_loop_closed request_id=roundtrip_06_1775835598361 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'upstream_last_package'}
+2026-04-10 23:40:09,824 - INFO - [SAUC-WS] stage=event_queue_closed request_id=roundtrip_06_1775835598361 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'upstream_loop_closed'}
+2026-04-10 23:40:09,824 - INFO - [SAUC-WS] stage=event_queue_closed request_id=roundtrip_06_1775835598361 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:09,825 - INFO - [SAUC-WS] disconnected request_id=roundtrip_06_1775835598361
+2026-04-10 23:40:09,825 - INFO - [SAUC-WS] stage=disconnected request_id=roundtrip_06_1775835598361 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'event_queue_closed'}
+2026-04-10 23:40:09,825 - INFO - 127.0.0.1 - - [10/Apr/2026 23:40:09] "GET /api/asr/sauc/ws?request_id=roundtrip_06_1775835598361&client_id=tts_asr_roundtrip_harness HTTP/1.1" 200 -
+2026-04-10 23:40:09,849 - INFO - 收到流式TTS请求
+2026-04-10 23:40:09,850 - INFO - 流式TTS请求数据(POST): {'text': '这套设备支持连续工作八小时，推荐电压为二百二十伏，异常情况下请在三分钟内完成断电检查。', 'request_id': 'roundtrip_07_1775835609825', 'client_id': 'tts_asr_roundtrip_harness', 'tts_provider': 'modelscope'}
+2026-04-10 23:40:09,850 - INFO - [roundtrip_07_1775835609825] tts_request_received endpoint=/api/text_to_speech_stream method=POST chars=43 seg=None preview='这套设备支持连续工作八小时，推荐电压为二百二十伏，异常情况下请在三分钟内完成断电检查。'
+2026-04-10 23:40:09,851 - INFO - [roundtrip_07_1775835609825] tts_request_seen endpoint=/api/text_to_speech_stream provider=modelscope seg=None count=1
+2026-04-10 23:40:09,851 - INFO - [roundtrip_07_1775835609825] tts_provider=modelscope response_mimetype=audio/wav remote=127.0.0.1 ua='Python-urllib/3.12'
+2026-04-10 23:40:09,851 - INFO - [roundtrip_07_1775835609825] tts_stream_start provider=modelscope
+2026-04-10 23:40:09,851 - INFO - [roundtrip_07_1775835609825] tts_provider_attempt provider=modelscope attempt=1
+2026-04-10 23:40:09,851 - INFO - [roundtrip_07_1775835609825] tts_request_seen endpoint=/api/text_to_speech_stream provider=modelscope seg=None count=2
+2026-04-10 23:40:09,851 - INFO - [roundtrip_07_1775835609825] tts_provider_select provider=modelscope(mapped_to=bailian)
+2026-04-10 23:40:09,851 - WARNING - [roundtrip_07_1775835609825] modelscope_unavailable_fallback err=tts.bailian.api_key is required for bailian dashscope mode
+2026-04-10 23:40:09,851 - WARNING - [roundtrip_07_1775835609825] modelscope_unavailable -> fallback_to=edge
+2026-04-10 23:40:09,851 - INFO - [roundtrip_07_1775835609825] edge_tts_request voice='zh-CN-XiaoxiaoNeural' format=riff-16khz-16bit-mono-pcm rate='+0%' volume='+0%' timeout_s=30.0
+2026-04-10 23:40:10,932 - INFO - [roundtrip_07_1775835609825] tts_first_audio_chunk dt=1.083s bytes=720 provider=modelscope
+2026-04-10 23:40:10,932 - INFO - 127.0.0.1 - - [10/Apr/2026 23:40:10] "POST /api/text_to_speech_stream HTTP/1.1" 200 -
+2026-04-10 23:40:10,933 - INFO - [roundtrip_07_1775835609825] tts_chunk #1 bytes=720 provider=modelscope
+2026-04-10 23:40:10,933 - INFO - [roundtrip_07_1775835609825] tts_chunk #2 bytes=720 provider=modelscope
+2026-04-10 23:40:10,941 - INFO - [roundtrip_07_1775835609825] tts_chunk #3 bytes=720 provider=modelscope
+2026-04-10 23:40:11,155 - INFO - [roundtrip_07_1775835609825] tts_stream_done total_dt=1.306s bytes=59328 chunks=83 provider=modelscope
+2026-04-10 23:40:11,202 - INFO - [SAUC-WS] connected hints={'REQUEST_METHOD': 'GET', 'HTTP_UPGRADE': 'websocket', 'HTTP_CONNECTION': 'Upgrade', 'HTTP_SEC_WEBSOCKET_KEY': 'msMzNCMwYBtpDWob80dQOg==', 'HTTP_SEC_WEBSOCKET_VERSION': '13', 'SERVER_SOFTWARE': 'Werkzeug/3.1.6', 'has_werkzeug_socket': True, 'has_gunicorn_socket': False, 'has_eventlet_input': False, 'has_wsgi_websocket': False}
+2026-04-10 23:40:11,202 - INFO - [SAUC-WS] stage=connected request_id=roundtrip_07_1775835609825 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'disconnected'}
+2026-04-10 23:40:11,202 - INFO - [SAUC-WS] connected request_id=roundtrip_07_1775835609825 client_id=tts_asr_roundtrip_harness
+2026-04-10 23:40:11,202 - INFO - [SAUC-WS] stage=config_ok request_id=roundtrip_07_1775835609825 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'connected'}
+2026-04-10 23:40:11,257 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_07_1775835609825 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'config_ok'}
+2026-04-10 23:40:11,323 - INFO - [SAUC-WS] stage=upstream_connected request_id=roundtrip_07_1775835609825 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'client_receive_none', 'connect_id': '2ee1c2b4-4c0f-443e-9804-e5d6253bc243'}
+2026-04-10 23:40:11,323 - INFO - [SAUC-WS] stage=upstream_full_request_sent request_id=roundtrip_07_1775835609825 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'upstream_connected'}
+2026-04-10 23:40:11,399 - INFO - [SAUC-WS] stage=upstream_ready request_id=roundtrip_07_1775835609825 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'upstream_full_request_sent'}
+2026-04-10 23:40:11,400 - INFO - [SAUC-WS] stage=upstream_warmup_sent request_id=roundtrip_07_1775835609825 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'upstream_ready'}
+2026-04-10 23:40:11,450 - INFO - [SAUC-WS] stage=ready_sent request_id=roundtrip_07_1775835609825 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'upstream_warmup_sent'}
+2026-04-10 23:40:11,451 - INFO - [SAUC-WS] stage=client_audio_frame request_id=roundtrip_07_1775835609825 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'ready_sent'}
+2026-04-10 23:40:11,506 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_07_1775835609825 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'client_audio_frame'}
+2026-04-10 23:40:11,705 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_07_1775835609825 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:11,905 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_07_1775835609825 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:12,105 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_07_1775835609825 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:12,319 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_07_1775835609825 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:12,519 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_07_1775835609825 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:12,720 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_07_1775835609825 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:12,920 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_07_1775835609825 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:13,109 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_07_1775835609825 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:13,311 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_07_1775835609825 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:13,511 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_07_1775835609825 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:13,715 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_07_1775835609825 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:13,919 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_07_1775835609825 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:14,120 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_07_1775835609825 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:14,322 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_07_1775835609825 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:14,525 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_07_1775835609825 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:14,724 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_07_1775835609825 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:14,924 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_07_1775835609825 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:15,124 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_07_1775835609825 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:15,327 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_07_1775835609825 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:15,527 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_07_1775835609825 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:15,728 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_07_1775835609825 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:15,931 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_07_1775835609825 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:16,132 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_07_1775835609825 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:16,333 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_07_1775835609825 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:16,534 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_07_1775835609825 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:16,737 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_07_1775835609825 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:16,941 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_07_1775835609825 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:17,143 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_07_1775835609825 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:17,346 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_07_1775835609825 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:17,546 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_07_1775835609825 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:17,748 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_07_1775835609825 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:17,949 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_07_1775835609825 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:18,149 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_07_1775835609825 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:18,348 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_07_1775835609825 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:18,548 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_07_1775835609825 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:18,749 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_07_1775835609825 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:18,951 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_07_1775835609825 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:19,153 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_07_1775835609825 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:19,354 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_07_1775835609825 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:19,541 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_07_1775835609825 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:19,743 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_07_1775835609825 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:19,943 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_07_1775835609825 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:20,146 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_07_1775835609825 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:20,347 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_07_1775835609825 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:20,548 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_07_1775835609825 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:20,748 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_07_1775835609825 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:20,949 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_07_1775835609825 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:21,164 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_07_1775835609825 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:21,365 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_07_1775835609825 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:21,566 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_07_1775835609825 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:21,763 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_07_1775835609825 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:21,966 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_07_1775835609825 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:21,983 - INFO - [SAUC-WS] stage=client_stop request_id=roundtrip_07_1775835609825 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'client_receive_none'}
+2026-04-10 23:40:22,042 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_07_1775835609825 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'client_stop'}
+2026-04-10 23:40:22,056 - INFO - [SAUC-WS] stage=upstream_last_package request_id=roundtrip_07_1775835609825 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'client_receive_none'}
+2026-04-10 23:40:22,058 - INFO - [SAUC-WS] stage=upstream_loop_closed request_id=roundtrip_07_1775835609825 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'upstream_last_package'}
+2026-04-10 23:40:22,108 - INFO - [SAUC-WS] stage=event_queue_closed request_id=roundtrip_07_1775835609825 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'upstream_loop_closed'}
+2026-04-10 23:40:22,108 - INFO - [SAUC-WS] stage=event_queue_closed request_id=roundtrip_07_1775835609825 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:22,108 - INFO - [SAUC-WS] disconnected request_id=roundtrip_07_1775835609825
+2026-04-10 23:40:22,108 - INFO - [SAUC-WS] stage=disconnected request_id=roundtrip_07_1775835609825 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'event_queue_closed'}
+2026-04-10 23:40:22,108 - INFO - 127.0.0.1 - - [10/Apr/2026 23:40:22] "GET /api/asr/sauc/ws?request_id=roundtrip_07_1775835609825&client_id=tts_asr_roundtrip_harness HTTP/1.1" 200 -
+2026-04-10 23:40:22,111 - INFO - 收到流式TTS请求
+2026-04-10 23:40:22,111 - INFO - 流式TTS请求数据(POST): {'text': '展台左侧的白色样机是二零二四年发布的工程版，右侧黑色样机是面向量产验证的第二代原型机。', 'request_id': 'roundtrip_08_1775835622108', 'client_id': 'tts_asr_roundtrip_harness', 'tts_provider': 'modelscope'}
+2026-04-10 23:40:22,111 - INFO - [roundtrip_08_1775835622108] tts_request_received endpoint=/api/text_to_speech_stream method=POST chars=43 seg=None preview='展台左侧的白色样机是二零二四年发布的工程版，右侧黑色样机是面向量产验证的第二代原型机。'
+2026-04-10 23:40:22,112 - INFO - [roundtrip_08_1775835622108] tts_request_seen endpoint=/api/text_to_speech_stream provider=modelscope seg=None count=1
+2026-04-10 23:40:22,112 - INFO - [roundtrip_08_1775835622108] tts_provider=modelscope response_mimetype=audio/wav remote=127.0.0.1 ua='Python-urllib/3.12'
+2026-04-10 23:40:22,112 - INFO - [roundtrip_08_1775835622108] tts_stream_start provider=modelscope
+2026-04-10 23:40:22,112 - INFO - [roundtrip_08_1775835622108] tts_provider_attempt provider=modelscope attempt=1
+2026-04-10 23:40:22,112 - INFO - [roundtrip_08_1775835622108] tts_request_seen endpoint=/api/text_to_speech_stream provider=modelscope seg=None count=2
+2026-04-10 23:40:22,112 - INFO - [roundtrip_08_1775835622108] tts_provider_select provider=modelscope(mapped_to=bailian)
+2026-04-10 23:40:22,112 - WARNING - [roundtrip_08_1775835622108] modelscope_unavailable_fallback err=tts.bailian.api_key is required for bailian dashscope mode
+2026-04-10 23:40:22,112 - WARNING - [roundtrip_08_1775835622108] modelscope_unavailable -> fallback_to=edge
+2026-04-10 23:40:22,113 - INFO - [roundtrip_08_1775835622108] edge_tts_request voice='zh-CN-XiaoxiaoNeural' format=riff-16khz-16bit-mono-pcm rate='+0%' volume='+0%' timeout_s=30.0
+2026-04-10 23:40:22,822 - INFO - [roundtrip_08_1775835622108] tts_first_audio_chunk dt=0.712s bytes=720 provider=modelscope
+2026-04-10 23:40:22,822 - INFO - 127.0.0.1 - - [10/Apr/2026 23:40:22] "POST /api/text_to_speech_stream HTTP/1.1" 200 -
+2026-04-10 23:40:22,823 - INFO - [roundtrip_08_1775835622108] tts_chunk #1 bytes=720 provider=modelscope
+2026-04-10 23:40:22,823 - INFO - [roundtrip_08_1775835622108] tts_chunk #2 bytes=720 provider=modelscope
+2026-04-10 23:40:22,825 - INFO - [roundtrip_08_1775835622108] tts_chunk #3 bytes=720 provider=modelscope
+2026-04-10 23:40:22,998 - INFO - [roundtrip_08_1775835622108] tts_stream_done total_dt=0.888s bytes=56016 chunks=78 provider=modelscope
+2026-04-10 23:40:23,047 - INFO - [SAUC-WS] connected hints={'REQUEST_METHOD': 'GET', 'HTTP_UPGRADE': 'websocket', 'HTTP_CONNECTION': 'Upgrade', 'HTTP_SEC_WEBSOCKET_KEY': 'bzA2/Qq5nagfMpP6jr+1MA==', 'HTTP_SEC_WEBSOCKET_VERSION': '13', 'SERVER_SOFTWARE': 'Werkzeug/3.1.6', 'has_werkzeug_socket': True, 'has_gunicorn_socket': False, 'has_eventlet_input': False, 'has_wsgi_websocket': False}
+2026-04-10 23:40:23,047 - INFO - [SAUC-WS] stage=connected request_id=roundtrip_08_1775835622108 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'disconnected'}
+2026-04-10 23:40:23,047 - INFO - [SAUC-WS] connected request_id=roundtrip_08_1775835622108 client_id=tts_asr_roundtrip_harness
+2026-04-10 23:40:23,047 - INFO - [SAUC-WS] stage=config_ok request_id=roundtrip_08_1775835622108 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'connected'}
+2026-04-10 23:40:23,103 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_08_1775835622108 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'config_ok'}
+2026-04-10 23:40:23,155 - INFO - [SAUC-WS] stage=upstream_connected request_id=roundtrip_08_1775835622108 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'client_receive_none', 'connect_id': '0e1a3a01-7471-4f02-b575-885f3cb06fb1'}
+2026-04-10 23:40:23,156 - INFO - [SAUC-WS] stage=upstream_full_request_sent request_id=roundtrip_08_1775835622108 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'upstream_connected'}
+2026-04-10 23:40:23,231 - INFO - [SAUC-WS] stage=upstream_ready request_id=roundtrip_08_1775835622108 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'upstream_full_request_sent'}
+2026-04-10 23:40:23,232 - INFO - [SAUC-WS] stage=upstream_warmup_sent request_id=roundtrip_08_1775835622108 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'upstream_ready'}
+2026-04-10 23:40:23,232 - INFO - [SAUC-WS] stage=ready_sent request_id=roundtrip_08_1775835622108 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'upstream_warmup_sent'}
+2026-04-10 23:40:23,233 - INFO - [SAUC-WS] stage=client_audio_frame request_id=roundtrip_08_1775835622108 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'ready_sent'}
+2026-04-10 23:40:23,287 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_08_1775835622108 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'client_audio_frame'}
+2026-04-10 23:40:23,487 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_08_1775835622108 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:23,690 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_08_1775835622108 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:23,894 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_08_1775835622108 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:24,091 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_08_1775835622108 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:24,296 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_08_1775835622108 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:24,497 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_08_1775835622108 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:24,698 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_08_1775835622108 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:24,897 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_08_1775835622108 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:25,096 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_08_1775835622108 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:25,297 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_08_1775835622108 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:25,500 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_08_1775835622108 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:25,701 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_08_1775835622108 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:25,900 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_08_1775835622108 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:26,104 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_08_1775835622108 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:26,308 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_08_1775835622108 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:26,505 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_08_1775835622108 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:26,709 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_08_1775835622108 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:26,908 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_08_1775835622108 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:27,106 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_08_1775835622108 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:27,307 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_08_1775835622108 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:27,509 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_08_1775835622108 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:27,709 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_08_1775835622108 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:27,913 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_08_1775835622108 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:28,114 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_08_1775835622108 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:28,315 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_08_1775835622108 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:28,517 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_08_1775835622108 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:28,719 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_08_1775835622108 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:28,920 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_08_1775835622108 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:29,121 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_08_1775835622108 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:29,323 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_08_1775835622108 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:29,520 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_08_1775835622108 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:29,720 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_08_1775835622108 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:29,919 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_08_1775835622108 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:30,119 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_08_1775835622108 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:30,321 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_08_1775835622108 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:30,521 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_08_1775835622108 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:30,735 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_08_1775835622108 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:30,935 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_08_1775835622108 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:31,135 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_08_1775835622108 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:31,336 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_08_1775835622108 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:31,535 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_08_1775835622108 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:31,734 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_08_1775835622108 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:31,935 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_08_1775835622108 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:32,135 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_08_1775835622108 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:32,333 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_08_1775835622108 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:32,536 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_08_1775835622108 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:32,739 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_08_1775835622108 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:32,937 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_08_1775835622108 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:33,138 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_08_1775835622108 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:33,165 - INFO - [SAUC-WS] stage=client_stop request_id=roundtrip_08_1775835622108 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'client_receive_none'}
+2026-04-10 23:40:33,225 - INFO - [SAUC-WS] stage=upstream_last_package request_id=roundtrip_08_1775835622108 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'client_stop'}
+2026-04-10 23:40:33,229 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_08_1775835622108 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'upstream_last_package'}
+2026-04-10 23:40:33,231 - INFO - [SAUC-WS] stage=upstream_loop_closed request_id=roundtrip_08_1775835622108 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'client_receive_none'}
+2026-04-10 23:40:33,235 - INFO - [SAUC-WS] stage=event_queue_closed request_id=roundtrip_08_1775835622108 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'upstream_loop_closed'}
+2026-04-10 23:40:33,235 - INFO - [SAUC-WS] stage=event_queue_closed request_id=roundtrip_08_1775835622108 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:33,235 - INFO - [SAUC-WS] disconnected request_id=roundtrip_08_1775835622108
+2026-04-10 23:40:33,235 - INFO - [SAUC-WS] stage=disconnected request_id=roundtrip_08_1775835622108 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'event_queue_closed'}
+2026-04-10 23:40:33,235 - INFO - 127.0.0.1 - - [10/Apr/2026 23:40:33] "GET /api/asr/sauc/ws?request_id=roundtrip_08_1775835622108&client_id=tts_asr_roundtrip_harness HTTP/1.1" 200 -
+2026-04-10 23:40:33,236 - INFO - 收到流式TTS请求
+2026-04-10 23:40:33,237 - INFO - 流式TTS请求数据(POST): {'text': '请记录一下，订单编号ABC12345，预计到货时间是四月二十五日下午三点半。', 'request_id': 'roundtrip_09_1775835633235', 'client_id': 'tts_asr_roundtrip_harness', 'tts_provider': 'modelscope'}
+2026-04-10 23:40:33,237 - INFO - [roundtrip_09_1775835633235] tts_request_received endpoint=/api/text_to_speech_stream method=POST chars=38 seg=None preview='请记录一下，订单编号ABC12345，预计到货时间是四月二十五日下午三点半。'
+2026-04-10 23:40:33,239 - INFO - [roundtrip_09_1775835633235] tts_request_seen endpoint=/api/text_to_speech_stream provider=modelscope seg=None count=1
+2026-04-10 23:40:33,239 - INFO - [roundtrip_09_1775835633235] tts_provider=modelscope response_mimetype=audio/wav remote=127.0.0.1 ua='Python-urllib/3.12'
+2026-04-10 23:40:33,239 - INFO - [roundtrip_09_1775835633235] tts_stream_start provider=modelscope
+2026-04-10 23:40:33,239 - INFO - [roundtrip_09_1775835633235] tts_provider_attempt provider=modelscope attempt=1
+2026-04-10 23:40:33,239 - INFO - [roundtrip_09_1775835633235] tts_request_seen endpoint=/api/text_to_speech_stream provider=modelscope seg=None count=2
+2026-04-10 23:40:33,239 - INFO - [roundtrip_09_1775835633235] tts_provider_select provider=modelscope(mapped_to=bailian)
+2026-04-10 23:40:33,239 - WARNING - [roundtrip_09_1775835633235] modelscope_unavailable_fallback err=tts.bailian.api_key is required for bailian dashscope mode
+2026-04-10 23:40:33,239 - WARNING - [roundtrip_09_1775835633235] modelscope_unavailable -> fallback_to=edge
+2026-04-10 23:40:33,239 - INFO - [roundtrip_09_1775835633235] edge_tts_request voice='zh-CN-XiaoxiaoNeural' format=riff-16khz-16bit-mono-pcm rate='+0%' volume='+0%' timeout_s=30.0
+2026-04-10 23:40:33,869 - INFO - [roundtrip_09_1775835633235] tts_first_audio_chunk dt=0.632s bytes=720 provider=modelscope
+2026-04-10 23:40:33,869 - INFO - 127.0.0.1 - - [10/Apr/2026 23:40:33] "POST /api/text_to_speech_stream HTTP/1.1" 200 -
+2026-04-10 23:40:33,869 - INFO - [roundtrip_09_1775835633235] tts_chunk #1 bytes=720 provider=modelscope
+2026-04-10 23:40:33,869 - INFO - [roundtrip_09_1775835633235] tts_chunk #2 bytes=720 provider=modelscope
+2026-04-10 23:40:33,871 - INFO - [roundtrip_09_1775835633235] tts_chunk #3 bytes=720 provider=modelscope
+2026-04-10 23:40:34,080 - INFO - [roundtrip_09_1775835633235] tts_stream_done total_dt=0.844s bytes=49968 chunks=70 provider=modelscope
+2026-04-10 23:40:34,128 - INFO - [SAUC-WS] connected hints={'REQUEST_METHOD': 'GET', 'HTTP_UPGRADE': 'websocket', 'HTTP_CONNECTION': 'Upgrade', 'HTTP_SEC_WEBSOCKET_KEY': 'nKA5ZLN9G9OpSnY5zOOB4g==', 'HTTP_SEC_WEBSOCKET_VERSION': '13', 'SERVER_SOFTWARE': 'Werkzeug/3.1.6', 'has_werkzeug_socket': True, 'has_gunicorn_socket': False, 'has_eventlet_input': False, 'has_wsgi_websocket': False}
+2026-04-10 23:40:34,128 - INFO - [SAUC-WS] stage=connected request_id=roundtrip_09_1775835633235 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'disconnected'}
+2026-04-10 23:40:34,128 - INFO - [SAUC-WS] connected request_id=roundtrip_09_1775835633235 client_id=tts_asr_roundtrip_harness
+2026-04-10 23:40:34,128 - INFO - [SAUC-WS] stage=config_ok request_id=roundtrip_09_1775835633235 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'connected'}
+2026-04-10 23:40:34,183 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_09_1775835633235 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'config_ok'}
+2026-04-10 23:40:34,286 - INFO - [SAUC-WS] stage=upstream_connected request_id=roundtrip_09_1775835633235 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'client_receive_none', 'connect_id': 'f7053a6d-ce83-4cb6-81e7-b44562ca5c9d'}
+2026-04-10 23:40:34,286 - INFO - [SAUC-WS] stage=upstream_full_request_sent request_id=roundtrip_09_1775835633235 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'upstream_connected'}
+2026-04-10 23:40:34,360 - INFO - [SAUC-WS] stage=upstream_ready request_id=roundtrip_09_1775835633235 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'upstream_full_request_sent'}
+2026-04-10 23:40:34,360 - INFO - [SAUC-WS] stage=upstream_warmup_sent request_id=roundtrip_09_1775835633235 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'upstream_ready'}
+2026-04-10 23:40:34,372 - INFO - [SAUC-WS] stage=ready_sent request_id=roundtrip_09_1775835633235 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'upstream_warmup_sent'}
+2026-04-10 23:40:34,373 - INFO - [SAUC-WS] stage=client_audio_frame request_id=roundtrip_09_1775835633235 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'ready_sent'}
+2026-04-10 23:40:34,428 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_09_1775835633235 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'client_audio_frame'}
+2026-04-10 23:40:34,627 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_09_1775835633235 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:34,827 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_09_1775835633235 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:35,026 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_09_1775835633235 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:35,241 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_09_1775835633235 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:35,442 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_09_1775835633235 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:35,643 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_09_1775835633235 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:35,844 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_09_1775835633235 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:36,042 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_09_1775835633235 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:36,244 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_09_1775835633235 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:36,443 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_09_1775835633235 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:36,642 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_09_1775835633235 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:36,842 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_09_1775835633235 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:37,041 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_09_1775835633235 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:37,243 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_09_1775835633235 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:37,442 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_09_1775835633235 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:37,642 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_09_1775835633235 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:37,843 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_09_1775835633235 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:38,044 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_09_1775835633235 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:38,245 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_09_1775835633235 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:38,443 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_09_1775835633235 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:38,644 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_09_1775835633235 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:38,847 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_09_1775835633235 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:39,047 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_09_1775835633235 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:39,261 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_09_1775835633235 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:39,461 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_09_1775835633235 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:39,663 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_09_1775835633235 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:39,849 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_09_1775835633235 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:40,052 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_09_1775835633235 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:40,253 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_09_1775835633235 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:40,453 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_09_1775835633235 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:40,668 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_09_1775835633235 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:40,869 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_09_1775835633235 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:41,068 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_09_1775835633235 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:41,269 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_09_1775835633235 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:41,470 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_09_1775835633235 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:41,674 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_09_1775835633235 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:41,861 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_09_1775835633235 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:42,076 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_09_1775835633235 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:42,276 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_09_1775835633235 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:42,476 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_09_1775835633235 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:42,676 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_09_1775835633235 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:42,875 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_09_1775835633235 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:43,080 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_09_1775835633235 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:43,266 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_09_1775835633235 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:43,297 - INFO - [SAUC-WS] stage=client_stop request_id=roundtrip_09_1775835633235 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'client_receive_none'}
+2026-04-10 23:40:43,359 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_09_1775835633235 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'client_stop'}
+2026-04-10 23:40:43,367 - INFO - [SAUC-WS] stage=upstream_last_package request_id=roundtrip_09_1775835633235 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'client_receive_none'}
+2026-04-10 23:40:43,421 - INFO - [SAUC-WS] stage=upstream_loop_closed request_id=roundtrip_09_1775835633235 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'upstream_last_package'}
+2026-04-10 23:40:43,426 - INFO - [SAUC-WS] stage=event_queue_closed request_id=roundtrip_09_1775835633235 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'upstream_loop_closed'}
+2026-04-10 23:40:43,426 - INFO - [SAUC-WS] stage=event_queue_closed request_id=roundtrip_09_1775835633235 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:43,426 - INFO - [SAUC-WS] disconnected request_id=roundtrip_09_1775835633235
+2026-04-10 23:40:43,426 - INFO - [SAUC-WS] stage=disconnected request_id=roundtrip_09_1775835633235 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'event_queue_closed'}
+2026-04-10 23:40:43,426 - INFO - 127.0.0.1 - - [10/Apr/2026 23:40:43] "GET /api/asr/sauc/ws?request_id=roundtrip_09_1775835633235&client_id=tts_asr_roundtrip_harness HTTP/1.1" 200 -
+2026-04-10 23:40:43,451 - INFO - 收到流式TTS请求
+2026-04-10 23:40:43,451 - INFO - 流式TTS请求数据(POST): {'text': '如果我们把语音合成的结果重新送回语音识别，理想情况下应该尽量保持原句含义、数字和专有名词不发生明显漂移。', 'request_id': 'roundtrip_10_1775835643426', 'client_id': 'tts_asr_roundtrip_harness', 'tts_provider': 'modelscope'}
+2026-04-10 23:40:43,451 - INFO - [roundtrip_10_1775835643426] tts_request_received endpoint=/api/text_to_speech_stream method=POST chars=52 seg=None preview='如果我们把语音合成的结果重新送回语音识别，理想情况下应该尽量保持原句含义、数字和专有名词不发生明显漂移。'
+2026-04-10 23:40:43,453 - INFO - [roundtrip_10_1775835643426] tts_request_seen endpoint=/api/text_to_speech_stream provider=modelscope seg=None count=1
+2026-04-10 23:40:43,453 - INFO - [roundtrip_10_1775835643426] tts_provider=modelscope response_mimetype=audio/wav remote=127.0.0.1 ua='Python-urllib/3.12'
+2026-04-10 23:40:43,453 - INFO - [roundtrip_10_1775835643426] tts_stream_start provider=modelscope
+2026-04-10 23:40:43,453 - INFO - [roundtrip_10_1775835643426] tts_provider_attempt provider=modelscope attempt=1
+2026-04-10 23:40:43,453 - INFO - [roundtrip_10_1775835643426] tts_request_seen endpoint=/api/text_to_speech_stream provider=modelscope seg=None count=2
+2026-04-10 23:40:43,453 - INFO - [roundtrip_10_1775835643426] tts_provider_select provider=modelscope(mapped_to=bailian)
+2026-04-10 23:40:43,453 - WARNING - [roundtrip_10_1775835643426] modelscope_unavailable_fallback err=tts.bailian.api_key is required for bailian dashscope mode
+2026-04-10 23:40:43,453 - WARNING - [roundtrip_10_1775835643426] modelscope_unavailable -> fallback_to=edge
+2026-04-10 23:40:43,454 - INFO - [roundtrip_10_1775835643426] edge_tts_request voice='zh-CN-XiaoxiaoNeural' format=riff-16khz-16bit-mono-pcm rate='+0%' volume='+0%' timeout_s=30.0
+2026-04-10 23:40:44,567 - INFO - [roundtrip_10_1775835643426] tts_first_audio_chunk dt=1.116s bytes=720 provider=modelscope
+2026-04-10 23:40:44,568 - INFO - 127.0.0.1 - - [10/Apr/2026 23:40:44] "POST /api/text_to_speech_stream HTTP/1.1" 200 -
+2026-04-10 23:40:44,568 - INFO - [roundtrip_10_1775835643426] tts_chunk #1 bytes=720 provider=modelscope
+2026-04-10 23:40:44,575 - INFO - [roundtrip_10_1775835643426] tts_chunk #2 bytes=720 provider=modelscope
+2026-04-10 23:40:44,575 - INFO - [roundtrip_10_1775835643426] tts_chunk #3 bytes=720 provider=modelscope
+2026-04-10 23:40:44,791 - INFO - [roundtrip_10_1775835643426] tts_stream_done total_dt=1.339s bytes=67680 chunks=94 provider=modelscope
+2026-04-10 23:40:44,847 - INFO - [SAUC-WS] connected hints={'REQUEST_METHOD': 'GET', 'HTTP_UPGRADE': 'websocket', 'HTTP_CONNECTION': 'Upgrade', 'HTTP_SEC_WEBSOCKET_KEY': 'Efg1RFL6Aa4GD5jwYTHMbw==', 'HTTP_SEC_WEBSOCKET_VERSION': '13', 'SERVER_SOFTWARE': 'Werkzeug/3.1.6', 'has_werkzeug_socket': True, 'has_gunicorn_socket': False, 'has_eventlet_input': False, 'has_wsgi_websocket': False}
+2026-04-10 23:40:44,847 - INFO - [SAUC-WS] stage=connected request_id=roundtrip_10_1775835643426 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'disconnected'}
+2026-04-10 23:40:44,847 - INFO - [SAUC-WS] connected request_id=roundtrip_10_1775835643426 client_id=tts_asr_roundtrip_harness
+2026-04-10 23:40:44,847 - INFO - [SAUC-WS] stage=config_ok request_id=roundtrip_10_1775835643426 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'connected'}
+2026-04-10 23:40:44,905 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_10_1775835643426 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'config_ok'}
+2026-04-10 23:40:45,027 - INFO - [SAUC-WS] stage=upstream_connected request_id=roundtrip_10_1775835643426 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'client_receive_none', 'connect_id': 'cf49ba76-4ea8-412c-8ae4-7da2ac1d249b'}
+2026-04-10 23:40:45,027 - INFO - [SAUC-WS] stage=upstream_full_request_sent request_id=roundtrip_10_1775835643426 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'upstream_connected'}
+2026-04-10 23:40:45,099 - INFO - [SAUC-WS] stage=upstream_ready request_id=roundtrip_10_1775835643426 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'upstream_full_request_sent'}
+2026-04-10 23:40:45,100 - INFO - [SAUC-WS] stage=upstream_warmup_sent request_id=roundtrip_10_1775835643426 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'upstream_ready'}
+2026-04-10 23:40:45,155 - INFO - [SAUC-WS] stage=ready_sent request_id=roundtrip_10_1775835643426 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'upstream_warmup_sent'}
+2026-04-10 23:40:45,157 - INFO - [SAUC-WS] stage=client_audio_frame request_id=roundtrip_10_1775835643426 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'ready_sent'}
+2026-04-10 23:40:45,211 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_10_1775835643426 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'client_audio_frame'}
+2026-04-10 23:40:45,413 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_10_1775835643426 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:45,612 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_10_1775835643426 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:45,814 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_10_1775835643426 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:46,013 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_10_1775835643426 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:46,213 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_10_1775835643426 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:46,414 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_10_1775835643426 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:46,629 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_10_1775835643426 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:46,827 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_10_1775835643426 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:47,028 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_10_1775835643426 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:47,229 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_10_1775835643426 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:47,429 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_10_1775835643426 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:47,630 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_10_1775835643426 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:47,832 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_10_1775835643426 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:48,033 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_10_1775835643426 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:48,234 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_10_1775835643426 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:48,435 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_10_1775835643426 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:48,633 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_10_1775835643426 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:48,833 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_10_1775835643426 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:49,033 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_10_1775835643426 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:49,235 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_10_1775835643426 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:49,436 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_10_1775835643426 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:49,636 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_10_1775835643426 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:49,837 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_10_1775835643426 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:50,039 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_10_1775835643426 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:50,239 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_10_1775835643426 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:50,437 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_10_1775835643426 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:50,635 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_10_1775835643426 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:50,836 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_10_1775835643426 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:51,037 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_10_1775835643426 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:51,239 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_10_1775835643426 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:51,441 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_10_1775835643426 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:51,642 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_10_1775835643426 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:51,844 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_10_1775835643426 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:52,042 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_10_1775835643426 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:52,243 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_10_1775835643426 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:52,444 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_10_1775835643426 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:52,659 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_10_1775835643426 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:52,845 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_10_1775835643426 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:53,060 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_10_1775835643426 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:53,260 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_10_1775835643426 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:53,460 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_10_1775835643426 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:53,662 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_10_1775835643426 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:53,863 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_10_1775835643426 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:54,065 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_10_1775835643426 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:54,266 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_10_1775835643426 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:54,465 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_10_1775835643426 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:54,669 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_10_1775835643426 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:54,870 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_10_1775835643426 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:55,070 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_10_1775835643426 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:55,267 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_10_1775835643426 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:55,468 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_10_1775835643426 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:55,672 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_10_1775835643426 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:55,874 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_10_1775835643426 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:56,076 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_10_1775835643426 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:56,278 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_10_1775835643426 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:56,465 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_10_1775835643426 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:56,665 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_10_1775835643426 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:56,878 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_10_1775835643426 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:57,077 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_10_1775835643426 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:57,097 - INFO - [SAUC-WS] stage=client_stop request_id=roundtrip_10_1775835643426 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'client_receive_none'}
+2026-04-10 23:40:57,153 - INFO - [SAUC-WS] stage=client_receive_none request_id=roundtrip_10_1775835643426 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'client_stop'}
+2026-04-10 23:40:57,160 - INFO - [SAUC-WS] stage=upstream_last_package request_id=roundtrip_10_1775835643426 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'client_receive_none'}
+2026-04-10 23:40:57,216 - INFO - [SAUC-WS] stage=upstream_loop_closed request_id=roundtrip_10_1775835643426 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'upstream_last_package'}
+2026-04-10 23:40:57,220 - INFO - [SAUC-WS] stage=event_queue_closed request_id=roundtrip_10_1775835643426 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'upstream_loop_closed'}
+2026-04-10 23:40:57,220 - INFO - [SAUC-WS] stage=event_queue_closed request_id=roundtrip_10_1775835643426 client_id=tts_asr_roundtrip_harness extra={}
+2026-04-10 23:40:57,220 - INFO - [SAUC-WS] disconnected request_id=roundtrip_10_1775835643426
+2026-04-10 23:40:57,220 - INFO - [SAUC-WS] stage=disconnected request_id=roundtrip_10_1775835643426 client_id=tts_asr_roundtrip_harness extra={'prev_stage': 'event_queue_closed'}
+2026-04-10 23:40:57,220 - INFO - 127.0.0.1 - - [10/Apr/2026 23:40:57] "GET /api/asr/sauc/ws?request_id=roundtrip_10_1775835643426&client_id=tts_asr_roundtrip_harness HTTP/1.1" 200 -

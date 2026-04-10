@@ -1,0 +1,25 @@
+2026-04-10 22:29:25,678 INFO tts_mvp_remote_style - starting tts mvp server host=0.0.0.0 port=8012 provider=modelscope model=cosyvoice-v3-plus voice=longxiaochun format=wav sample_rate=16000 edge_fallback=False sapi_fallback=False
+2026-04-10 22:29:30,707 INFO werkzeug - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8012
+ * Running on http://26.26.26.1:8012
+2026-04-10 22:29:30,708 INFO werkzeug - [33mPress CTRL+C to quit[0m
+2026-04-10 22:29:56,565 INFO werkzeug - 127.0.0.1 - - [10/Apr/2026 22:29:56] "GET /health HTTP/1.1" 200 -
+C:\Users\BJB110\AppData\Local\Programs\Python\Python312\Lib\site-packages\requests\__init__.py:113: RequestsDependencyWarning: urllib3 (2.6.3) or chardet (6.0.0.post1)/charset_normalizer (3.4.4) doesn't match a supported version!
+  warnings.warn(
+2026-04-10 22:29:57,295 INFO tts_mvp_remote_style - [cloud-only-check-2] dashscope_tts_call start chars=5 model=cosyvoice-v3-plus voice=longxiaochun format=wav sample_rate=16000 speech_rate=1.00
+2026-04-10 22:29:57,525 INFO websocket - Websocket connected
+2026-04-10 22:29:57,586 INFO tts_mvp_remote_style - [cloud-only-check-2] dashscope_tts_open
+2026-04-10 22:29:57,681 ERROR tts_mvp_remote_style - [cloud-only-check-2] dashscope_tts_error {"header":{"task_id":"4d26c969dda74c1bb31cfdb397f97161","event":"task-failed","error_code":"InvalidParameter","error_message":"[cosyvoice:]Engine return error code: 418","attributes":{}},"payload":{}}
+2026-04-10 22:29:57,681 INFO tts_mvp_remote_style - [cloud-only-check-2] dashscope_tts_close
+2026-04-10 22:29:57,681 WARNING tts_mvp_remote_style - [cloud-only-check-2] dashscope_failed err={"header":{"task_id":"4d26c969dda74c1bb31cfdb397f97161","event":"task-failed","error_code":"InvalidParameter","error_message":"[cosyvoice:]Engine return error code: 418","attributes":{}},"payload":{}}
+2026-04-10 22:29:57,681 ERROR websocket - close status: 1007
+2026-04-10 22:29:57,682 ERROR tts_mvp_remote_style - [cloud-only-check-2] tts_request_failed
+Traceback (most recent call last):
+  File "D:\ProjectPackage\MyLib\tools\tts_mvp_remote_style.py", line 486, in text_to_speech_stream
+    audio, mimetype, provider_used = synthesize_tts_bytes(
+                                     ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ProjectPackage\MyLib\tools\tts_mvp_remote_style.py", line 430, in synthesize_tts_bytes
+    raise RuntimeError(" ; ".join(errors) or "tts_failed")
+RuntimeError: dashscope:{"header":{"task_id":"4d26c969dda74c1bb31cfdb397f97161","event":"task-failed","error_code":"InvalidParameter","error_message":"[cosyvoice:]Engine return error code: 418","attributes":{}},"payload":{}}
+2026-04-10 22:29:57,684 INFO werkzeug - 127.0.0.1 - - [10/Apr/2026 22:29:57] "[35m[1mPOST /api/text_to_speech_stream HTTP/1.1[0m" 500 -
